@@ -82,12 +82,49 @@ def _relative_head(words: list[Word], rel: int, root: int, clauses: dict[int, li
         pick = pick if pick is not None else _nearest(_agreeing(words, rel, outside, None), rel)
         if pick is not None:
             return pick
+        wanting = _wanting_subject(words, rel, others)
+        if wanting:
+            return _nearest(wanting, root)
     elif form == "यथा":
         pick = _nearest([k for k in outside if words[k].form in CORRELATIVE_ADVERB[form]], rel)
         if pick is not None:
             return pick
     marked = [r for r in others if any(words[k].form in CORRELATIVE_ADVERB.get(form, ()) for k in clauses[r])]
     return _nearest(marked or others, root)
+
+
+def _correlative_after(words: list[Word], rel: int, root: int, clauses: dict[int, list[int]]) -> Optional[tuple[int, int]]:
+    """यदा … संसृजेत तदा … कार्या: a correlative adverb standing after the verb of the relative adverb's clause
+    opens the main clause (यत्तदोर्नित्यसम्बन्धः); only position put it with the nearer verb. Returns
+    (correlative, the first clause root after it), or None."""
+    form = words[rel].form
+    if words[rel].morph.kind != "avyaya" or form not in CORRELATIVE_ADVERB:
+        return None
+    corr = [k for k in clauses[root] if k > root and words[k].morph.kind == "avyaya"
+            and words[k].form in CORRELATIVE_ADVERB[form]]
+    after = [r for r in clauses if r != root and corr and r > corr[0] and _relative(words, clauses[r]) is None]
+    return (corr[0], min(after)) if after else None
+
+
+def _wanting_subject(words: list[Word], rel: int, roots: list[int]) -> list[int]:
+    """यः पठेत् … सर्वपापैः प्रमुच्यते: with no तद् in the text, a nominative relative stands for the subject of
+    the main clause that the correlative (सः, supplied by यत्तदोर्नित्यसम्बन्धः) would name. That clause is
+    one whose finite verb has no word for the kāraka its ending expresses (3.4.69: कर्ता in the active, कर्म
+    in the passive) and agrees with the relative in number, in the third person (1.4.105–108 leave the
+    third person for what is not अस्मद्/युष्मद्)."""
+    r = words[rel].morph
+    if r.vibhakti != "प्रथमा":
+        return []
+    out = []
+    for k in roots:
+        m = words[k].morph
+        if m.kind != "tinanta" or m.purusha not in (None, "प्रथमपुरुष") or m.vacana != r.vacana \
+                or m.prayoga == "भावे":
+            continue
+        want = "कर्म" if m.prayoga == "कर्मणि" else "कर्ता"
+        if not any(w.head == k and w.role == want for w in words):
+            out.append(k)
+    return out
 
 
 def _frame(words: list[Word], v: int) -> bool:
@@ -134,7 +171,13 @@ def link_clauses(words_in: list[Word]) -> tuple[list[Word], list[str]]:
     links: dict[int, int] = {}
     for r in roots:
         rel = _relative(words, clauses[r])
-        if rel is not None and words[r].role == "क्रिया":
+        moved = _correlative_after(words, rel, r, clauses) if rel is not None and words[r].role == "क्रिया" else None
+        if moved is not None:
+            corr, links[r] = moved
+            words[corr] = replace(words[corr], head=links[r])
+            notes.append(f"{words[corr].form}: correlative of {words[rel].form}; it opens the main clause of "
+                         f"{words[links[r]].form}, to which the clause of {words[r].form} is attached (8.1.66)")
+        elif rel is not None and words[r].role == "क्रिया":
             head = _relative_head(words, rel, r, clauses)
             if head is not None:
                 links[r] = head

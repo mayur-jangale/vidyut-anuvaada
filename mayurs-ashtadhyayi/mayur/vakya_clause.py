@@ -29,15 +29,73 @@ def _predicate_like(words: list[Word], j: int) -> bool:
         and is_case(m, PRATHAMA) and m.krt in KRT_PREDICATE
 
 
-def line_predicate(words: list[Word], i: int) -> Optional[int]:
-    """The nominative kṛt predicate of word ``i``'s half-verse when that half-verse has no finite
-    verb (choice among several: the last one, where the predicate of a clause usually stands)."""
-    line = words[i].line
+def agent_line(words: list[Word], line: int) -> bool:
+    """A half-verse with no finite verb whose nominatives belong to the agent of the active finite verb of the
+    next or the previous half-verse (कर्ता by agreement, 1.4.105–108, 2.3.46): either they name it and that
+    half-verse has no subject of its own (सः महाकपिः तेन विश्वस्तः । … जगाम), or they are only qualifiers with
+    no subject among them (पूजितः सर्वदैवतैः । … रामः … प्रमुमोद). Its kṛt (विश्वस्तः, पूजितः) then qualifies
+    that agent (समानाधिकरण) and is not the predicate of a clause of its own. Qualifiers must agree with the agent
+    named in the other half-verse; with no agent named anywhere, a neuter singular kṛt is left alone, since it may
+    be impersonal (भावे: तेन उक्तम्)."""
+    from mayur.shabdabodha import agrees, karta_agrees
     mates = [j for j, w in enumerate(words) if w.line == line]
     if any(is_finite(words[j].morph) for j in mates):
+        return False
+    noms = [j for j in mates if not words[j].in_compound and is_case(words[j].morph, PRATHAMA)]
+    mine = [j for j in noms if _subject(words, j)]
+    for w in words:
+        vm = w.morph
+        if abs(w.line - line) != 1 or not is_finite(vm) or vm.prayoga not in (None, "कर्तरि") \
+                or vm.purusha not in (None, "प्रथमपुरुष") or not any(karta_agrees(words[j].morph, vm) for j in noms) \
+                or not all(karta_agrees(words[j].morph, vm) for j in mine):  # (सः अहम् … गतः: अहम् is the subject
+            continue  # of its own kṛt, the verb's agent is another)
+        own = [j for j, o in enumerate(words) if o.line == w.line and not o.in_compound and is_case(o.morph, PRATHAMA)
+               and karta_agrees(o.morph, vm) and _subject(words, j)]
+        if mine and not own:
+            return True
+        if not mine and own and all(agrees(words[j].morph, words[own[0]].morph) for j in noms):
+            return True
+        if not mine and not own and not any(words[j].morph.linga == "नपुंसकलिङ्ग" and words[j].morph.vacana == "एकवचन"
+                                            for j in noms):
+            return True
+    return False
+
+
+def _subject(words: list[Word], j: int) -> bool:
+    """A noun or pronoun (कश्चित् too) that can name the agent."""
+    from mayur.shabdabodha import lemma_class
+    from mayur.vakya_nominal import can_be_subject
+
+    return can_be_subject(words, j) or lemma_class(words[j].morph.lemma) == "pronoun"
+
+
+def line_predicate(words: list[Word], i: int) -> Optional[int]:
+    """The nominative kṛt predicate of word ``i``'s half-verse when that half-verse has no finite
+    verb (choice among several: the last one, where the predicate of a clause usually stands) and does not
+    hold the agent of a neighbouring finite verb (``agent_line``)."""
+    line = words[i].line
+    mates = [j for j, w in enumerate(words) if w.line == line]
+    if any(is_finite(words[j].morph) for j in mates) or agent_line(words, line):
         return None
     preds = [j for j in mates if j != i and _predicate_like(words, j)]
     return preds[-1] if preds else None
+
+
+def kta_near(words: list[Word], i: int) -> Optional[int]:
+    """The क्त within two words of the instrumental ``i`` whose agent or instrument it names (2.3.18
+    कर्तृकरणयोस्तृतीया). A क्त in the instrumental itself qualifies the word (जर्जरीकृतेन … सारसेन: समानाधिकरण)
+    and governs nothing of it; a क्त that ends a compound (विषसंसृष्टम्) holds its own instrument or agent in
+    the compound (2.1.32 कर्तृकरणे कृता बहुलम्), so a free क्त within reach is taken first (त्वया … भाषितम्).
+    An agreeing क्त is passed over only when another governs: a क्त within reach or the क्त predicate of the
+    half-verse (``line_predicate``); otherwise it is kept, as before."""
+    near = [j for j in range(max(0, i - 2), min(len(words), i + 3))
+            if j != i and words[j].morph is not None and words[j].morph.krt == "क्त" and words[j].morph.kind == "subanta"]
+    other = [j for j in near if words[j].morph.vibhakti != words[i].morph.vibhakti]
+    pred = line_predicate(words, i)
+    if not other and (pred is None or words[pred].morph.krt != "क्त"):
+        other = near
+    free = [j for j in other if not (j > 0 and words[j - 1].in_compound)]
+    return _pick(free or other, words, i)
 
 
 def wanting_object(words: list[Word], i: int, verbs: list[int], has_karma: set[int]) -> Optional[int]:
@@ -72,12 +130,30 @@ def _connective_head(words: list[Word], i: int, near: list[int], verbs: list[int
     return finite or with_agent or ([_pick(later, words, i)] if later else near)
 
 
+def chain_absolutives(words: list[Word], notes: list[str]) -> None:
+    """An absolutive left without a main action (no finite verb or kṛt predicate took it: the sentence goes on in
+    the next verse) depends on the next absolutive or infinitive after it: क्त्वा names the earlier of two actions
+    of one agent (3.4.21 समानकर्तृकयोः पूर्वकाले), and the later one here is that verbal: … इष्ट्वा … दत्त्वा. The
+    last of the chain keeps no head. In place."""
+    for i, w in enumerate(words):
+        if w.head is not None or w.role != "पूर्वकालक्रिया" or w.morph is None:
+            continue
+        later = [j for j in range(i + 1, len(words)) if words[j].morph is not None and words[j].morph.kind == "avyaya"
+                 and words[j].morph.krt in ("क्त्वा", "ल्यप्", "तुमुन्") and not words[j].in_compound]
+        if later:
+            words[i] = replace(w, head=later[0])
+            notes.append(f"{w.form}: earlier action of {words[later[0]].form} (3.4.21); no main verb in the text")
+
+
 def _attach_orphans(words: list[Word], orphans: list[tuple[list[int], int]], verbs: list[int], has_karma: set[int],
                     notes: list[str]) -> None:
     """Accusative phrases left without a governor in their clause: कर्म of a verb in another half-verse
-    that still wants one (vakya_clause.wanting_object), else unlinked."""
+    that still wants one (vakya_clause.wanting_object); a phrase joined by च/वा may also be a further कर्म of a
+    verb that has one (शमीकम् च … तान् च ददर्श: A च B च, the objects share the verb); else unlinked."""
     for group, head in orphans:
         verb = wanting_object(words, head, verbs, has_karma)
+        if verb is None and any(k + 1 < len(words) and words[k + 1].form in ("च", "वा") for k in group):
+            verb = wanting_object(words, head, verbs, set())
         if verb is None:
             notes.append(f"{words[head].form}: accusative with no verb left to govern it")
         else:
@@ -87,3 +163,37 @@ def _attach_orphans(words: list[Word], orphans: list[tuple[list[int], int]], ver
         for j in group:
             if j != head:
                 words[j] = replace(words[j], role="विशेषण", head=head)
+
+
+QUOTE_PARTICLES = {"च", "वा", "एव", "अपि", "हि", "तु", "वै"}
+
+
+def quoted_krt(words: list[Word], group: list[int]) -> Optional[int]:
+    """दृष्टा सीता इति: a nominative phrase of one half-verse closed by इति (particles skipped) that holds a kṛt
+    predicate (क्त, क्तवतु, कृत्य) is a sentence of its own, the words reported; इति marks their end. Returns
+    that kṛt, or None (also when there are several). (Its link to the verb of saying is कर्म, 1.4.49.)"""
+    last = max(group)
+    j = last + 1
+    while j < len(words) and words[j].line == words[last].line and words[j].form in QUOTE_PARTICLES:
+        j += 1
+    if j >= len(words) or words[j].form != "इति" or len({words[k].line for k in group}) > 1:
+        return None
+    preds = [k for k in group if _predicate_like(words, k)]
+    return preds[0] if len(preds) == 1 else None  # (several kṛt: a list of sentences, not one)
+
+
+def quote_clause(words: list[Word], group: list[int], pred: int, verbs: list[int], notes: list[str]) -> None:
+    """Links of a reported kṛt sentence (``quoted_krt``), in place: the kṛt is its predicate (क्रिया), attached
+    to the nearest finite verb; the noun it agrees with is its subject (कर्ता, which ``karaka_links`` turns into
+    कर्म for a transitive क्त, 3.4.70); other words qualify that noun."""
+    from mayur.vakya_nominal import can_be_subject
+
+    nouns = [k for k in group if k != pred and can_be_subject(words, k)]
+    subject = _pick(nouns, words, pred) if nouns else None
+    words[pred] = replace(words[pred], role="क्रिया", head=_pick(verbs, words, pred))
+    for k in group:
+        if k != pred:
+            words[k] = replace(words[k], role="कर्ता" if k == subject else "विशेषण",
+                               head=pred if k == subject or subject is None else subject)
+    notes.append(f"{words[pred].form} … इति: reported words, a sentence of their own with {words[pred].form} "
+                 f"as predicate")

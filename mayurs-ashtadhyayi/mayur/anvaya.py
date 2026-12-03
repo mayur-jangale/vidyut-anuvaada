@@ -78,7 +78,9 @@ def _krt_clause_lines(words: list[Word]) -> set[int]:
         own_subject = any(o.lemma in ("अस्मद्", "युष्मद्") and o.vibhakti == "प्रथमा" and o.vacana == m.vacana for o in mates)
         if own_karaka or own_object or own_subject:
             out.add(w.line)
-    return out
+    from mayur.vakya_clause import agent_line  # (विश्वस्तः … जगाम: the kṛt qualifies the agent of the next line)
+
+    return {ln for ln in out if not agent_line(words, ln)}
 
 
 def _supplies_agent(words: list[Word], mine: list[Any], line: int, verbs: list[int]) -> bool:

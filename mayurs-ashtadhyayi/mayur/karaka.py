@@ -77,9 +77,11 @@ def expressed(gov: Optional[Morph]) -> list[tuple[Optional[str], tuple[str, ...]
     krt = gov.krt or ""
     if krt in AVYAYA_KRT or krt in BHAVA_KRT:
         return [(None, ())]  # agent shared with the main verb (3.4.21, 3.3.158) / action noun
-    if krt == "क्त":
+    if krt == "क्त":  # 3.4.72 names the roots of motion and the अकर्मक roots as a class (तुष्टम् त्रैलोक्यम्)
+        from mayur.vakya_clause import AKARMAKA
+
         out: list[tuple[Optional[str], tuple[str, ...]]] = [("कर्म", ("3.4.70",))]
-        return out + [("कर्ता", ("3.4.72",))] if _root(gov) in GATI_AKARMAKA else out
+        return out + [("कर्ता", ("3.4.72",))] if _root(gov) in GATI_AKARMAKA | AKARMAKA else out
     if krt in KRTYA:
         return [("कर्म", ("3.4.70",))]
     return [("कर्ता", ("3.4.67",))]

@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Optional
 
-from mayur.karaka_rules import DVIKARMAKA, GATI_AKARMAKA
+from mayur.karaka_rules import GATI_AKARMAKA
 from mayur.anvaya import pick as _pick, quoted as _quoted, regions as _region_map
 from mayur.model import Word
 from mayur.shabdabodha import (DVITIYA, FIRST_PERSON, KARAKA_OF_CASE, LOCAL, NONFINITE, POSSESSIVE,
@@ -184,12 +184,6 @@ def _set(words: list[Word], i: int, role: str, head: Optional[int]) -> None:
     words[i] = replace(words[i], role=role, head=head)
 
 
-def _kta_near(words: list[Word], i: int) -> Optional[int]:
-    near = [j for j in range(max(0, i - 2), min(len(words), i + 3))
-            if j != i and words[j].morph is not None and words[j].morph.krt == "क्त" and words[j].morph.kind == "subanta"]
-    return _pick(near, words, i)
-
-
 DEMONSTRATIVE = {"तद्", "एतद्", "इदम्", "अदस्"}
 from mayur.vakya_nominal import NUMERAL  # noqa: E402
 OWN = {"स्व", "स्वक", "स्वीय", "निज"}
@@ -293,6 +287,7 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
     kartas: dict[int, int] = {}  # verb → karta head
     genitives: list[list[int]] = []
     orphans: list[tuple[list[int], int]] = []  # accusative phrases with no governor in their clause
+    objects: list[tuple[list[int], int, list[int], list[int]]] = []  # accusative phrases, placed after the loop
     governed = {words[v].line for v in verbs + verbals}
     for group in _groups(words, region, governed):
         case = words[group[0]].morph.vibhakti
@@ -302,6 +297,9 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
         head = max(group, key=lambda i: _head_priority(words, i, rverbs))
         verb, sub_role, role = None, "विशेषण", ""
         conjuncts = _conjuncts(words, group, head)
+        if case == PRATHAMA and quoted_krt(words, group) is not None:  # दृष्टा सीता इति (vakya_clause)
+            quote_clause(words, group, quoted_krt(words, group), verbs, notes)
+            continue
         if case == PRATHAMA:
             agreeing = [v for v in rverbs if karta_agrees(words[head].morph, words[v].morph)
                         or _joint_agreement(words, [head] + conjuncts, v)]
@@ -366,28 +364,18 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
         elif case == DVITIYA and _next_governor(words, group[-1]) is not None:
             verb, role = _next_governor(words, group[-1]), "कर्म"  # the object stands right before its governor
             has_karma.add(verb)
-        elif case == DVITIYA:
-            governors = rverbs + [g for g in verbals + participles if region[words[g].line] == region[words[head].line]
-                                  and g not in group]
-            free = [v for v in governors if v not in has_karma]
-            verb = _pick(free, words, head)
-            coordinated = any(k + 1 < len(words) and words[k + 1].form in ("च", "वा") for k in group)
-            if verb is None and governors:
-                near = _pick(governors, words, head)
-                verb = near if coordinated or words[near].morph.root in DVIKARMAKA else None
-            if verb is None:  # decided after every phrase of the verse has taken its governor
-                orphans.append((group, head))
-                continue
-            if verb in has_karma:  # A च B च / द्विकर्मक: the governor takes another कर्म
-                notes.append(f"{words[head].form}: further कर्म of {words[verb].form} (choice: nearest governor)")
-            role = "कर्म"
-            has_karma.add(verb)
+        elif case == DVITIYA:  # placed together once every phrase is formed (vakya_object.place_all)
+            own = [v for v in verbs if words[v].line == words[head].line]  # two clauses in the half-verse:
+            rverbs = own if _segment(words, head) is not None else rverbs  # either verb (करिष्यामि प्रीतिम् … शपे)
+            objects.append((group, head, rverbs + [g for g in verbals + participles if g not in group
+                                                   and region[words[g].line] == region[words[head].line]], conjuncts))
+            continue
         elif case == TRITIYA:
-            kta = _kta_near(words, head)
+            kta = kta_near(words, head)
             own = line_predicate(words, head)  # सारसेन … क्षिप्तः: the क्त predicate of a half-verse with no
             kta = kta if kta is not None or own is None or words[own].morph.krt != "क्त" else own  # finite verb
             near = _line_verbal(words, head, verbs, verbals + participles)
-            kta = None if nearer_verbal(words, head, near, _kta_near(words, head)) else kta  # (vakya_oblique)
+            kta = None if nearer_verbal(words, head, near, kta_near(words, head)) else kta  # (vakya_oblique)
             verb = kta if kta is not None else near if near is not None else _pick(rverbs, words, head)
             passive = verb is not None and (kta is not None or words[verb].morph.prayoga in ("कर्मणि", "भावे"))
             furnished = kta is not None and ((words[kta].morph.stem or words[kta].form).startswith(FURNISHED)
@@ -416,6 +404,7 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
         if conjuncts and role:
             notes.append(f"{words[head].form} and {', '.join(words[j].form for j in conjuncts)}: joined by च/वा, "
                          f"the same {role}")
+    place_all(words, objects, has_karma, orphans, notes)
     _attach_orphans(words, orphans, verbs, has_karma, notes)
     attach_genitives(words, genitives, lambda h: _pick(in_region[region[words[h].line]] or verbs, words, h))
     for i, w in enumerate(words):
@@ -425,6 +414,7 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
     _attach_verbless(words, region, in_region, notes)
     oblique_governors(words, notes)  # vakya_oblique
     postposition_objects(words, notes)  # वालिवधम् प्रति: the accusative of a कर्मप्रवचनीय (vakya_avyaya)
+    chain_absolutives(words, notes)
     from mayur.vakya_personal import qualify_personal
 
     qualify_personal(words, _QUALIFYING, notes)
@@ -438,9 +428,11 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
 
 
 from mayur.vakya_nominal import _attach_verbless, _determiner, can_be_subject  # noqa: E402,F401
-from mayur.vakya_clause import _attach_orphans, agent_expressed, line_predicate  # noqa: E402
+from mayur.vakya_clause import (_attach_orphans, agent_expressed, chain_absolutives,  # noqa: E402
+                                kta_near, line_predicate, quote_clause, quoted_krt)
 from mayur.vakya_genitive import _adjacent_nominal, attach_genitives, enclitic_owner, genitive_after  # noqa: E402,F401
 from mayur.vakya_oblique import nearer_verbal, oblique_governors  # noqa: E402
 from mayur.vakya_head import following, head_bonus, passive_karma, pointer_stays, substantive  # noqa: E402
 from mayur.vakya_predicate import expressed_by, is_copula, pronoun_subject_of_copula  # noqa: E402
 from mayur.vakya_avyaya import particle_head as _particle_head, postposition_objects  # noqa: E402
+from mayur.vakya_object import place_all  # noqa: E402

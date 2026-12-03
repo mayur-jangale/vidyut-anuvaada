@@ -71,7 +71,8 @@ def _promote_predicates(words: list[Word], notes: list[str]) -> list[Word]:
                 or w.in_compound:
             continue
         preds = [j for j, p in enumerate(out) if p.head == i and p.role == "विधेय" and is_verbal(p.morph)
-                 and p.morph.krt in NISHTHA | KRTYA]
+                 and p.morph.krt in NISHTHA | KRTYA and not (j > 0 and out[j - 1].in_compound)]
+        # (लोकविश्रुतम्: a kṛt ending a compound is an epithet, as vakya_clause and vakya_nominal take it)
         for j in preds:
             lics = [lic for lic in licences(w.morph, out[j].morph) if lic.role in ("कर्ता", "कर्म")]
             if lics:
