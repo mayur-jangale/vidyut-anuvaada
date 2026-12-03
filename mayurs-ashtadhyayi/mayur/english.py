@@ -72,10 +72,17 @@ _PLURALS = {"man": "men", "woman": "women", "child": "children", "foot": "feet",
             "knife": "knives", "leaf": "leaves", "wolf": "wolves", "deer": "deer", "sheep": "sheep", "people": "people", "fish": "fish",
             "folk": "folk", "cattle": "cattle", "police": "police"}
 _VOWELS = "aeiou"
-_MAN_NOT_MEN = ("human", "shaman", "talisman", "caiman", "ottoman", "brahman", "atman", "ātman")
+# whole words in -man whose plural is -mans: English words that are no compound of "man", and Sanskrit stems
+# left in transliteration (a stem with a diacritic, pāpātman, never counts as English)
+_MAN_NOT_MEN = frozenset({"human", "inhuman", "superhuman", "shaman", "talisman", "caiman", "ottoman", "german",
+                          "brahman", "atman", "karman", "dharman", "marman", "bhasman", "vesman", "asman", "sarman",
+                          "varman", "naman", "dhaman", "saman", "loman", "animan", "laghiman", "gariman", "mahiman",
+                          "paramatman", "mahatman", "papatman", "aryaman", "hanuman"})
 _MAN_FIRST = frozenset({"horse", "fisher", "noble", "gentle", "chair", "boat", "ferry", "watch", "work", "fire", "sea",
                         "free", "foot", "post", "country", "bow", "spear", "wood", "door", "plough", "chariot", "sales",
-                        "herd", "fore", "every", "chess", "elder", "head", "sword", "hang", "show", "mad", "wise"})
+                        "herd", "fore", "every", "chess", "elder", "head", "sword", "hang", "show", "mad", "wise",
+                        "washer", "stable", "infantry", "milk", "police", "middle", "camel", "elephant", "cattle",
+                        "lay", "hench", "yeo", "alder", "council"})
 
 
 _PARTICLES = {"into", "to", "about", "on", "off", "up", "out", "over", "away", "down", "back", "with", "for", "of",
@@ -208,11 +215,12 @@ def third_singular(verb: str) -> str:
 
 
 def _english_man(n: str) -> bool:
-    """An English compound in -man (kinsman, horseman), not a Sanskrit stem left in transliteration (karman,
-    dharman, ātman, brahman), whose plural is -mans."""
-    if not n.endswith("man") or len(n) <= 4 or n.endswith(_MAN_NOT_MEN) or not n.isascii() or not n.islower():
+    """An English compound in -man or -woman (kinsman, boatman, kinswoman, noblewoman), not a Sanskrit stem left
+    in transliteration (karman, dharman, ātman, brahman), whose plural is -mans. The exclusions are whole words:
+    boatman is not ātman."""
+    if not n.endswith("man") or len(n) <= 4 or n in _MAN_NOT_MEN or not n.isascii() or not n.islower():
         return False
-    first = n[:-3]
+    first = n[:-5] if n.endswith("woman") else n[:-3]
     return first.endswith("s") or first in _MAN_FIRST
 
 

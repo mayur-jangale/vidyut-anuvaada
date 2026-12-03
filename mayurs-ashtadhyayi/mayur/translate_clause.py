@@ -14,6 +14,8 @@ from .translate_words import (PLACE_ADVERBS, TIME_PHRASES, TO_OBJECT, WITH_LEMMA
 Piece = tuple[str, Optional[int], str]
 _CONNECTIVES = {"and", "but", "or", "then", "now", "thus", "if", "when", "so", "as"}
 _NEGATIONS = {"not", "no"}
+_AUXILIARIES = frozenset({"will", "shall", "should", "would", "could", "may", "might", "must", "can", "is", "are",
+                          "am", "was", "were", "has", "have", "had"})
 _PP_STARTS = frozenset({"to", "in", "at", "on", "from", "as", "by", "with", "for", "into", "toward", "towards"})
 
 
@@ -216,6 +218,19 @@ class ClauseMixin:
             return adv, False
         return adv[:k] + [_p("never", adv[k][1])] + adv[k + 1:], True
 
+    def never_after_auxiliary(self, adv: list[Piece], vpieces: list[Piece]) -> tuple[list[Piece], list[Piece]]:
+        """"never" goes after the first auxiliary or form of "be": "he will never go", "it was never done", "he is
+        never angry"; before a verb said in one word it stays ("he never goes")."""
+        k = next((n for n, p in enumerate(adv) if p[0] == "never"), None)
+        if k is None or not vpieces:
+            return adv, vpieces
+        text, idx, sep = vpieces[0]
+        first, _, rest = text.partition(" ")
+        if first not in _AUXILIARIES:
+            return adv, vpieces
+        head = [_p(first, None, sep), adv[k], _p(rest, idx)] if rest else [vpieces[0], adv[k]]
+        return adv[:k] + adv[k + 1:], head + vpieces[1:]
+
     def kta_verb(self, v: int, vpieces: list[Piece], neg: Optional[int], subj: list[int], passive: bool):
         """A past participle as the verb: "was killed" (passive), "went" / "was born" (active)."""
         m = self.words[v].morph
@@ -242,10 +257,12 @@ class ClauseMixin:
         never = False
         if neg is not None and not no_subject:
             self.negative_objects(objs)  # "does not see anything"
-            adv, never = self.never(adv)  # "he never goes"
+            if d["q"] is None:  # "he never goes"; a question keeps its "not": "do [you] not ever go?"
+                adv, never = self.never(adv)
         vneg = None if no_subject or never else neg
         vpieces, let = self.verb(v, vneg)
         vpieces = self.kta_verb(v, vpieces, vneg, subj, passive) if kta else vpieces
+        adv, vpieces = self.never_after_auxiliary(adv, vpieces) if never else (adv, vpieces)
         self.used.add(neg) if neg is not None else None
         spieces, gap, be_preds = self.subject_pieces(v, subj, objs, rest, (let, passive or kta, neg, no_subject))
         prior = [k for k in rest if self.role(k) == "पूर्वकालक्रिया"]

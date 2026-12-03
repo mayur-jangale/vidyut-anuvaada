@@ -28,7 +28,7 @@ _ADJ_KINDS = {"adj"}
 # verbs of feeling or condition: their क्त is a state the subject comes into ("became angry")
 STATE_ROOTS = frozenset({"क्रुध्", "कुप्", "भी", "त्रस्", "विज्", "तुष्", "प्री", "हृष्", "मुद्", "नन्द्", "स्मि", "लज्ज्",
                          "शुच्", "मुह्", "खिद्", "श्रम्", "क्लम्", "तृप्", "शम्", "क्षुभ्", "व्यथ्", "दृप्", "मद्", "ग्लै",
-                         "सद्", "पॄ", "पूर्", "रुष्", "लुभ्"})
+                         "पॄ", "पूर्", "रुष्", "लुभ्"})  # (not सद्: निषण्णः अभवत् "was seated", not "became sitting")
 _RELATIVE = frozenset({"यद्"})
 _CONDITION = frozenset({"यदि", "चेत्", "चेद्", "यदा"})
 _QUESTION = frozenset({"किम्", "क"})
@@ -158,18 +158,37 @@ class VerbMixin:
         return "should"
 
     def relative_clause(self, v: int) -> bool:
-        """True when verb ``v`` is the verb of a relative clause: a यद् form stands in its clause, and ``v`` hangs on
-        another verb, or the यद् form is its own argument and no तद् correlative stands beside it. A यद् that only
-        qualifies an argument makes a verbless relative clause inside a main one: यत् सत्यं तत् वदेत् "should speak
-        that which is true"."""
-        if not self._clause_has(v, _RELATIVE):
-            return False
+        """True when verb ``v`` is the verb of a relative clause proper (3.3.155). A यद् form must stand in its clause
+        not said through a तद् correlative there: यत् सत्यं तत् वदेत् is a verbless relative clause inside a main one,
+        "should speak that which is true", also when that clause is joined to another (धर्मं चरेत् ... तत् च वदेत्)
+        or quoted with इति. A verb that hangs on another is relative with any such यद् (यो नरः विमुञ्चेत ... स
+        गच्छति "the man who would give up"); a verb on which nothing else hangs only when the यद् is its own
+        argument, or the possessor of one, and no तद् stands in its clause (यानि चान्यानि भूतानि जानीयुः "and
+        whatever other beings should know": a verbless relative again)."""
+        yads = self._relative_words(v)
         head = self.words[v].head
         if head is not None and 0 <= head < len(self.words):
-            return True
-        own = any(self.words[k].morph is not None and self.words[k].morph.lemma in _RELATIVE
-                  for k in self.children.get(v, []))
+            return bool(yads)
+        args = self.children.get(v, [])
+        own = any(k in args or (self.role(k) == "सम्बन्ध" and self.resolve(self.words[k].head) in args) for k in yads)
         return own and not self._clause_has(v, _CORRELATIVE)
+
+    def _relative_words(self, v: int) -> list[int]:
+        """The यद् forms in the clause of verb ``v`` not said through a तद् form (the correlative of a verbless
+        relative clause: यत् सत्यं तत्)."""
+        out: list[int] = []
+        todo = [(k, False) for k in self.children.get(v, [])]
+        seen: set[int] = set()
+        while todo:
+            k, through_tad = todo.pop()
+            if k in seen or self.role(k) == "क्रिया":
+                continue  # another verb's clause is its own
+            seen.add(k)
+            lemma = self.words[k].morph.lemma if self.words[k].morph is not None else ""
+            if lemma in _RELATIVE and not through_tad:
+                out.append(k)
+            todo += [(c, through_tad or lemma in _CORRELATIVE) for c in self.children.get(k, [])]
+        return out
 
     def asks(self, v: int) -> bool:
         """True when the clause of ``v`` is a question: a किम् / क form, not indefinite (किमपि, कश्चित्: followed by
@@ -187,13 +206,14 @@ class VerbMixin:
         return any(self.words[j].form in _INDEFINITE_PARTICLES for j in after + self.children.get(k, []))
 
     def condition_of(self, v: int) -> bool:
-        """True when an optative clause of supposition (relative or with यदि / चेत् / यदा) hangs on verb ``v``."""
+        """True when an optative clause of supposition (a relative clause proper, or one with यदि / चेत् / यदा)
+        hangs on verb ``v`` (3.3.156)."""
         for u, w in enumerate(self.words):
             um = w.morph
             if u == v or w.role != "क्रिया" or um is None or um.lakara != "विधिलिङ्" or w.head is None:
                 continue
             if 0 <= w.head < len(self.words) and self.clause_verb(self.resolve(w.head)) == v \
-                    and self._clause_has(u, _RELATIVE | _CONDITION):
+                    and (self.relative_clause(u) or self._clause_has(u, _CONDITION)):
                 return True
         return False
 

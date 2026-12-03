@@ -22,6 +22,7 @@ _COMPARATIVE_ENDS = ("तर", "ीयस्", "ेयस्", "ायस्", "
 _OTHER_THAN = frozenset({"अन्य", "इतर"})
 _COMPARATIVE_WORDS = frozenset({"more", "less", "better", "worse", "elder", "older", "younger", "superior",
                                 "inferior", "higher", "lower", "greater"})
+_NOT_COMPARATIVE = frozenset({"inner", "outer", "upper", "utter", "other", "under", "latter", "former"})  # आभ्यन्तर
 NEGATIONS = frozenset({"not", "no"})
 
 
@@ -49,7 +50,8 @@ def is_comparative(lemma: str) -> bool:
 
 def _comparative_gloss(gloss: str) -> bool:
     first = gloss.lower().split()[0] if gloss.strip() else ""
-    return first in _COMPARATIVE_WORDS or (first.endswith(("er", "ier")) and len(first) > 4)
+    return first in _COMPARATIVE_WORDS or (first.endswith(("er", "ier")) and len(first) > 4
+                                           and first not in _NOT_COMPARATIVE)
 
 
 class PolarityMixin:

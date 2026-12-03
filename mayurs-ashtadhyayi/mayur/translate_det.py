@@ -154,8 +154,13 @@ class DeterminerMixin:
         return [_p(self.noun_text(a), a), _p("after"), _p(self.noun_text(b), b)]
 
     def time_repeat(self, i: int) -> bool:
-        """A repeated noun of time takes no preposition: "month after month", not "in month after month"."""
-        return self.vipsa_partner(i) is not None and self.words[i].gloss in TIME_NOUNS
+        """A repeated noun of time takes no preposition: "month after month", not "in month after month". Only when
+        that rendering is used: the pair is still unsaid (शुभे दिने दिने keeps "in auspicious day in day", never
+        "in auspicious day day")."""
+        if i in self.used or self.words[i].gloss not in TIME_NOUNS:
+            return False
+        twin = self.vipsa_partner(i)
+        return twin is not None and twin not in self.used
 
     def stands_alone(self, i: int) -> bool:
         """An adjective, participle or बहुव्रीहि that is itself the noun of its phrase (it has a case role)."""

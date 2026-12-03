@@ -124,9 +124,11 @@ def possessive_names(toks, reading):
                     and reading.words[toks[j - 1].word].head == w.head and toks[j - 1].text != "-" \
                     and not (j > 1 and toks[j - 2].text == "-"):
                 j -= 1
-            if any(_pronoun(_w(reading, x)) for x in toks[j:i]):
+            dem = toks[j - 1] if j > 0 else None  # स रामस्य भ्राता: the noun qualifies the pronoun said before it
+            if any(_pronoun(_w(reading, x)) for x in toks[j:i]) or (
+                    dem is not None and dem.word == reading.words[w.head].head and _pronoun(_w(reading, dem))):
                 i += 1
-                continue  # "that wife of Rāma": a demonstrative keeps the possessor after the noun
+                continue  # "that wife of Rāma", "that brother of Rāma": a demonstrative keeps the possessor after
             toks[j:i + 2] = [Tok(t.text + "'s", t.word)] + toks[j:i]
         i += 1
     return toks

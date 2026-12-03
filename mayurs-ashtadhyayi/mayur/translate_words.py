@@ -76,20 +76,21 @@ SAYING = frozenset({"say", "speak", "tell", "reply", "answer", "ask", "declare",
 PLACE_ADVERBS = frozenset({"there", "here", "everywhere", "elsewhere", "hither", "thither"})
 ON_NOUNS = frozenset({"bank", "shore", "top", "surface", "peak", "summit", "ground", "roof", "hill", "mountain"})
 NOMINAL_SUFFIXES = {"ness": "ness", "hood": "hood", "ship": "ship"}  # तद्धित -ता / -त्व / -त्वम्
-_ADVERB_IRREGULAR = {"whole": "wholly", "good": "well", "public": "publicly"}
+# adverbs not made by adding -ly: the e dropped (true, due), -ll + y (full, dull, shrill), or a word of its own
+_ADVERB_IRREGULAR = {"whole": "wholly", "good": "well", "public": "publicly", "true": "truly", "untrue": "untruly",
+                     "due": "duly", "undue": "unduly", "full": "fully", "dull": "dully", "shrill": "shrilly"}
 
 
 def adverb(adjective: str) -> str:
-    """quick -> quickly, happy -> happily, gentle -> gently, full -> fully, true -> truly; a word already in -ly
-    stays."""
+    """quick -> quickly, happy -> happily, gentle -> gently, unique -> uniquely; full -> fully, true -> truly by the
+    table; any other word in -ll is already its own adverb (well, still, all, small), never "welly"; a word already
+    in -ly stays."""
     if adjective.endswith("ly") or " " in adjective:
         return adjective
     if adjective in _ADVERB_IRREGULAR:
         return _ADVERB_IRREGULAR[adjective]
     if adjective.endswith("ll"):
-        return adjective + "y"
-    if adjective.endswith("ue"):
-        return adjective[:-1] + "ly"
+        return adjective
     if adjective.endswith("y"):
         return adjective[:-1] + "ily"
     return adjective[:-1] + "y" if adjective.endswith("le") else adjective + "ly"
