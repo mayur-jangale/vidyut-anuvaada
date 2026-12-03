@@ -41,8 +41,8 @@ def is_comparative(lemma: str) -> bool:
     from .gloss import _draft as draft_glosses
     table = draft_glosses()
     own = table.get(lemma)
-    if own:
-        return _comparative_gloss(own[0])
+    if own:  # अन्यतर "either" is a pronoun, भूयस् "more" an indeclinable: no standard in the ablative
+        return _comparative_gloss(own[0]) and (len(own) < 2 or own[1] == "adj")
     base = table.get(lemma[:-2]) if lemma.endswith("तर") else None
     return base is None if not lemma.endswith("तर") else bool(base and len(base) > 1 and base[1] in ("adj", "noun"))
 

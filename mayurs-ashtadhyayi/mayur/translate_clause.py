@@ -210,7 +210,8 @@ class ClauseMixin:
     def never(self, adv: list[Piece]) -> tuple[list[Piece], bool]:
         """न ... कदाचिद् with the negation on the verb: "never" before an affirmative verb ("he never goes"), not
         "he ever does not go"; (adverbs, True when "never" took the negation)."""
-        k = next((n for n, p in enumerate(adv) if p[0] == "ever"), None)
+        k = next((n for n, p in enumerate(adv) if p[0] == "ever" and p[1] is not None
+                  and self.npi_adverb(p[1]) is not None), None)  # कदाचिद्, not a word glossed "ever"
         if k is None:
             return adv, False
         return adv[:k] + [_p("never", adv[k][1])] + adv[k + 1:], True

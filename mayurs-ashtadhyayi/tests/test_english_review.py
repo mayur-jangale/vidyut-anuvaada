@@ -156,6 +156,8 @@ def test_lexicalised_tara_stem_is_no_comparative():
     ws = [noun("forest", "अपादान", 1, vib=ABL, lemma="वन", linga=N), noun("holier", "विधेय", 2, lemma="पुण्यतर"),
           noun("hermitage", "कर्ता", None, lemma="आश्रम")]
     assert "holier than forest" in say(ws)[0]
+    from mayur.translate_polarity import is_comparative
+    assert not any(map(is_comparative, ("अन्तर", "कातर", "दुस्तर", "अन्यतर"))) and is_comparative("गुरुतर")
 
 
 def test_why_question_keeps_the_bare_verb_in_the_fluent_line():

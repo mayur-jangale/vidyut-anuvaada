@@ -175,9 +175,9 @@ class VerbMixin:
         """True when the clause of ``v`` is a question: a किम् / क form, not indefinite (किमपि, कश्चित्: followed by
         अपि / चित् / चन), in a clause without न or मा (a negated clause is an injunction, not a question)."""
         words = self.clause_words(v)
-        if any(self.words[k].form in _NEGATORS or (self.words[k].morph is not None
-                                                   and self.words[k].morph.lemma in _NEGATORS) for k in words):
-            return False
+        if any(self.role(k) == "अव्यय" and (self.words[k].form in _NEGATORS or (
+                self.words[k].morph is not None and self.words[k].morph.lemma in _NEGATORS)) for k in words):
+            return False  # (the particle मा, not the pronoun मा "me")
         return any(self.words[k].morph is not None and self.words[k].morph.lemma in _QUESTION
                    and not self.indefinite_particle(k) for k in words)
 
