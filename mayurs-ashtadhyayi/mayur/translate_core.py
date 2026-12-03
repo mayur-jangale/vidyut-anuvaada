@@ -9,9 +9,13 @@ from . import english, lipi
 from .translate_bahu import BahuvrihiMixin
 from .translate_clause import ClauseMixin
 from .translate_compound import CompoundMixin
+from .translate_coord import CoordinationMixin
 from .translate_det import DeterminerMixin
 from .translate_join import JoinMixin
+from .translate_nominal import NominalClauseMixin
 from .translate_np import NounPhraseMixin
+from .translate_polarity import PolarityMixin
+from .translate_question import QuestionMixin
 from .translate_sense import SenseMixin
 from .translate_verb import VerbMixin
 from .translate_words import ADJ_FIRST as _ADJ_FIRST, ADJ_SENSE, ON_NOUNS, WITH_LEMMAS, FINAL as _FINAL, PAIRED as _PAIRED, WITH_WORDS, is_latin_binomial, is_motion, is_question_lemma, name_plural
@@ -35,7 +39,7 @@ def _p(text: str, idx: Optional[int] = None, sep: str = " ") -> Piece:
 
 
 class _Renderer(NounPhraseMixin, DeterminerMixin, BahuvrihiMixin, CompoundMixin, JoinMixin, VerbMixin, ClauseMixin,
-                SenseMixin):
+                SenseMixin, PolarityMixin, NominalClauseMixin, CoordinationMixin, QuestionMixin):
     def __init__(self, reading: Reading) -> None:
         self.reading = reading
         self.words = reading.words
@@ -47,6 +51,8 @@ class _Renderer(NounPhraseMixin, DeterminerMixin, BahuvrihiMixin, CompoundMixin,
         self.order = order
         self.used: set[int] = set()
         self.acc: set[int] = set()
+        self.shared: set[int] = set()  # verbs that take the subject of the verb before them (translate_coord)
+        self.npi: dict[int, tuple[str, str]] = {}  # an indefinite under negation: (English, slot), see translate_polarity
         self.children: dict[int, list[int]] = {}
         for i in order:
             w = self.words[i]
@@ -72,6 +78,8 @@ class _Renderer(NounPhraseMixin, DeterminerMixin, BahuvrihiMixin, CompoundMixin,
         w = self.words[i]
         if w.morph is None or (w.arsha and not w.gloss):  # a labelled ārṣa form has its analysis and gloss
             return "⟨" + lipi.iast(w.form) + "⟩"
+        if i in self.npi:
+            return self.npi[i][0]
         if w.role == "विशेषण" and w.morph.lemma == "पर":
             return "supreme"
         if w.role == "विधेय" and w.gloss in ADJ_SENSE:
@@ -117,6 +125,8 @@ class _Renderer(NounPhraseMixin, DeterminerMixin, BahuvrihiMixin, CompoundMixin,
                                demonstrative=w.role == "विशेषण", force_acc=i in self.acc)
         if pron is not None:
             return "what" if m.lemma in ("किम्", "क") and w.form == "किम्" and i not in self.acc else pron
+        if i in self.npi:
+            return g  # under negation the polarity rules chose it: "no one", "anything", "at all"
         made = self.indefinite_text(i) or self.number_text(i, g)
         if made:
             return made

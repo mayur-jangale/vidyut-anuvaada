@@ -100,7 +100,7 @@ def test_plural_of_a_man_compound():
 def test_indefinite_is_some_or_any_and_someone_alone():
     ws = [ind("न", 3, "not"), n("कश्चित्", "कश्चित्", "विशेषण", 2, "someone"), n("पुरुषस्", "पुरुष", "कर्ता", 3, "man"),
           v("आगच्छति", "आगम्", "come")]
-    assert say(ws, [1, 2, 0, 3]) == ("Any man does not come.", "Any man does not come.")
+    assert say(ws, [1, 2, 0, 3]) == ("No man at all comes.", "No man at all comes.")  # न on the subject
     ws = [n("केचित्", "कश्चित्", "कर्ता", 2, "someone", vac=PL),
           n("धनम्", "धन", "कर्म", 2, "wealth", vib="द्वितीया", linga=N), v("इच्छन्ति", "इष्", "desire", vac=PL)]
     assert say(ws, [0, 1, 2])[0] == "Some desire wealth."

@@ -11,12 +11,13 @@ from typing import Optional
 
 from . import english
 from .translate_det import postpositive
-from .translate_words import FINAL as _FINAL, PERSON_NOUNS, TITLE_NOUNS, WITH_LEMMAS
+from .translate_words import FINAL as _FINAL, PERSON_NOUNS, TITLE_NOUNS, WITH_LEMMAS, WITH_WORDS
 
 Piece = tuple[str, Optional[int], str]
 _PAIRED = {"arm", "eye", "hand", "shoulder", "ear", "foot", "tooth", "leg", "thigh", "cheek"}
 _LIKE = {"सदृश", "सम", "तुल्य"}
 _TO = {"सम", "तुल्य"}
+_JOINERS = {"and", "or", "but"}
 
 
 def _p(text: str, idx: Optional[int] = None, sep: str = " ") -> Piece:
@@ -57,6 +58,43 @@ class NounPhraseMixin:
         return "adj"
 
     def np(self, i: int, kids: Optional[list[int]] = None) -> list[Piece]:
+        """The phrase of word ``i`` with the particles placed by it: च and a postposition lead it ("and the
+        birds", तया समम् "together with her"); a comparative's standard ("holier than this") and an indefinite
+        under negation ("no fear at all") follow the head; अपि, on it or on a qualifier of it, follows the whole
+        phrase ("I too", महान् अपि वृक्षः "great tree too"). A participle's object comes first ("producing joy")."""
+        if i in self.used:
+            return []
+        kidlist = self.children.get(i, []) if kids is None else kids
+        im = self.words[i].morph
+        if im is not None and im.krt in ("शतृ", "शानच्"):
+            kidlist = sorted(kidlist, key=lambda k: self.role(k) != "कर्म")
+        quals = [k for k in kidlist if self.role(k) == "विशेषण" and k not in self.used]
+        too = [k for k in kidlist + [c for q in quals for c in self.children.get(q, [])] if self.is_too(k)]
+        self.used.update(too)
+        lead = [x for k in kidlist if self.leads(k) for x in self.lead_piece(k)]
+        tails = [x for k in kidlist for x in self.trailing(i, k)]
+        body = self.np_body(i, [k for k in kidlist if k not in self.used])
+        return lead + body + tails + [_p("also" if self.text(i) == "and" else "too", k) for k in too]  # चापि
+
+    def is_too(self, k: int) -> bool:
+        m = self.words[k].morph
+        return (k not in self.used and self.role(k) == "अव्यय" and m is not None and m.lemma == "अपि"
+                and not self.children.get(k))
+
+    def leads(self, k: int) -> bool:
+        """च (or वा), or a postposition such as समम् with nothing of its own, stands before the phrase."""
+        m = self.words[k].morph
+        return (k not in self.used and self.role(k) == "अव्यय" and m is not None
+                and (self.text(k) in _JOINERS or (m.lemma in WITH_LEMMAS and not self.children.get(k))))
+
+    def lead_piece(self, k: int) -> list[Piece]:
+        g = self.text(k)
+        if g in _JOINERS:
+            return self.np(k)
+        self.used.add(k)  # तया समम् "together with her": the case is the postposition's "with"
+        return [_p(g if g in WITH_WORDS else g + " with", k)]
+
+    def np_body(self, i: int, kids: Optional[list[int]] = None) -> list[Piece]:
         if i in self.used:
             return []
         self.used.add(i)

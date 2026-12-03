@@ -6,7 +6,6 @@ from dataclasses import replace
 
 from . import english
 from .model import Alignment, Reading
-from .translate_words import SUBORDINATORS
 from .translate_core import _CONNECTIVES, _PREP, Piece, _p, _Renderer
 
 _KIM = {"किम्", "क", "कः", "कस्"}
@@ -84,11 +83,37 @@ def _copular(r: "_Renderer", top) -> list[Piece]:
     return out
 
 
+def _verbless(r: "_Renderer", top) -> list[Piece]:
+    """No finite verb: two or more subjects with predicates of their own are sentences of their own
+    ("Rāma [is] steady; Sītā [is] beautiful"), else one copular sentence."""
+    nominal = [i for i in r.order if r.own_clause(i, [])]
+    if len(nominal) < 2:
+        return _copular(r, top)
+    n = len(r.words)
+    roots = [i for i in r.order if top(i) and (r.words[i].head is None or not 0 <= r.words[i].head < n)]
+    out: list[Piece] = []
+    for i in roots:
+        if r.role(i) == "सम्बोधन":
+            out += [_p("O")] + r.np(i) + [_p(",", None, "")]
+    items: list[tuple[int, list[Piece]]] = []
+    for i in roots:  # the other roots stay in prose order, as a phrase between the sentences
+        if i in nominal:
+            items.append((i, r.nominal_clause(i, bool(items))))
+        elif r.role(i) != "सम्बोधन":
+            phrase = r.case_phrase(i) if r.role(i) in _PREP else r.np(i)
+            if items and items[-1][0] not in nominal:
+                items[-1] = (items[-1][0], items[-1][1] + phrase)
+            elif phrase:
+                items.append((i, phrase))
+    return out + r.join_clauses(items)
+
+
 def render(reading: Reading) -> Reading:
     """A copy of ``reading`` with ``translation`` and ``alignment`` filled in."""
     if not reading.words:
         return replace(reading, translation="", alignment=[])
     r = _Renderer(reading)
+    r.scope_conjunctions()
     verbs = [i for i in r.order if r.role(i) == "क्रिया" and not r.words[i].in_compound]
     pieces: list[Piece] = []
 
@@ -98,18 +123,21 @@ def render(reading: Reading) -> Reading:
 
     if verbs:
         first = verbs[0]
+        nominal = [i for i in r.order if r.own_clause(i, verbs)]  # न संशयः beside a verb: a clause of its own
         for i in r.order:  # orphans attach to the first verb
             w = r.words[i]
             unattached = w.head is None or not 0 <= w.head < len(r.words)
-            if top(i) and i not in verbs and unattached and r.role(i) not in ("", "पूर्वकालक्रिया"):
+            if top(i) and i not in verbs and i not in nominal and unattached and r.role(i) not in ("", "पूर्वकालक्रिया"):
                 r.children.setdefault(first, []).append(i)
         for ch in r.children.values():
             ch.sort(key=lambda k: r.pos[k])
-        items = [(v, r.clause(v, keep_conn=n > 0 and r.quote_of(v) is None))
-                 for n, v in enumerate(sorted(verbs, key=lambda k: r.pos[k]))]
+        heads = sorted(verbs + nominal, key=lambda k: r.pos[k])
+        r.shared = {b for a, b in zip(heads, heads[1:]) if a in verbs and b in verbs and r.shares_subject(a, b)}
+        items = [(v, r.nominal_clause(v, n > 0) if v in nominal else
+                  r.clause(v, keep_conn=n > 0 and r.quote_of(v) is None)) for n, v in enumerate(heads)]
         pieces += r.join_clauses(items)
     else:
-        pieces += _copular(r, top)
+        pieces += _verbless(r, top)
     for i in r.order:  # anything not yet consumed still appears, in prose order
         w = r.words[i]
         if i not in r.used and not w.in_compound:
@@ -119,8 +147,8 @@ def render(reading: Reading) -> Reading:
         if w.in_compound and i not in r.used:
             r.used.add(i)
             pieces.append(_p(r.text(i), i))
-    while pieces and (pieces[0][0] in _CONNECTIVES - SUBORDINATORS or not pieces[0][0]) and pieces[0][1] is not None:
-        pieces = pieces[1:]  # never open a sentence with a dangling conjunction
+    while pieces and (pieces[0][0] in ("and", "or") or not pieces[0][0]) and pieces[0][1] is not None:
+        pieces = pieces[1:]  # never open a sentence with a dangling "and" ("then", "thus", "but" may open it)
     text, alignment = _compose(pieces)
     if text:
         k = next((n for n, ch in enumerate(text) if ch.isalpha()), 0)

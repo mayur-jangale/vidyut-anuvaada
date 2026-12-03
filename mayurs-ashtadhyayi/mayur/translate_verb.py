@@ -87,7 +87,7 @@ class VerbMixin:
         no = [_p("not", neg)] if neg is not None else []
         bare = m is None or (w.arsha and not w.gloss)  # a labelled ārṣa form with a gloss is inflected by its analysis
         if bare or m.kind != "tinanta":
-            return [_p(g if (bare or not m.krt) else english.krt_form(m.krt, g), v)] + no, False
+            return self.nominal_verb(v, neg, bare), False
         g, comp, passive = split_be(self.copula_sense(v, g), self.finite_passive(v))
         isbe = g in ("be", "is", "are", "am")
         g = "be" if isbe else g
@@ -103,6 +103,16 @@ class VerbMixin:
         if neg is None:
             return [_p(_join(plain, comp), v)], let
         return ([_p(aux)] if aux and not let else []) + no + [_p(_join(main, comp), v)], let
+
+    def nominal_verb(self, v: int, neg: Optional[int], bare: bool) -> list[Piece]:
+        """A verb that is not finite: a participle in its English form, a noun or adjective with the copula
+        supplied (स्वर्गतः "[was] dead")."""
+        m = self.words[v].morph
+        g = self.text(v)
+        nots = [_p("not", neg)] if neg is not None else []
+        if not bare and m.kind == "subanta" and not m.krt:
+            return [_p(self.predicate_copula(v))] + nots + [_p(g, v)]
+        return [_p(g if (bare or not m.krt) else english.krt_form(m.krt, g), v)] + nots
 
     def prohibition(self, v: int, neg: Optional[int]) -> bool:
         """मा with the aorist or imperfect (3.3.175 माङि लुङ्, 3.3.176): a prohibition, not a past statement."""

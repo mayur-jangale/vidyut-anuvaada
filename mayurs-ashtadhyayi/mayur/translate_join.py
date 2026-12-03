@@ -9,6 +9,7 @@ from .translate_words import CORRELATIVES, SAYING, SUBORDINATORS
 
 Piece = tuple[str, "int | None", str]
 _PAST = {"लिट्", "लङ्", "लुङ्"}
+_SUPPLIED = frozenset({"[he]", "[she]", "[they]"})
 
 
 def _p(text: str, idx=None, sep: str = " ") -> Piece:
@@ -75,26 +76,58 @@ class JoinMixin:
         out: list[Piece] = []
         for n, (v, cl) in enumerate(items):
             cl = list(cl)
-            sep = _p(";", None, "")
-            if n:
-                prev = out
-                rel = next((x for x, p in enumerate(prev) if self.lemma_at(p[1]) == "यद्"), None)
-                tad = next((x for x, p in enumerate(cl) if p[1] is not None and self.lemma_at(p[1]) == "तद्"
-                            and not self.words[p[1]].in_compound), None)
-                adjectival = rel is not None and self.role(prev[rel][1]) == "विशेषण"  # "the man who ...": stays after its noun
-                if adjectival and tad is not None:
-                    sep = _p(",", None, "")  # "The man who gives up his body, he attains greatness"
-                elif rel is not None and tad is not None:  # "he who reads, obtains ...": the correlative leads
-                    piece = cl.pop(tad)
-                    out[rel:rel] = [(piece[0], piece[1], " ")]
-                    sep = _p(",", None, "")
-                    if tad == 0 and cl:
-                        cl[0] = (cl[0][0], cl[0][1], " ")
-                elif self.opens_with(prev, SUBORDINATORS) and self.opens_with(cl, CORRELATIVES):
-                    sep = _p(",", None, "")
-                out.append(sep)
+            embedded = self.embed_relative(out, cl, items[0][0], v) if n == 1 else None
+            if embedded is not None:
+                out = embedded
+                continue
+            if n and v not in self.shared:  # "danced and roared": one subject, no semicolon
+                sep = self.correlate(out, cl, items[n - 1][0], v)
+                if sep is not None:
+                    out.append(sep)
             out += cl
         return out
+
+    def embed_relative(self, rel_clause: list[Piece], cl: list[Piece], pv: int, v: int):
+        """ये ... बभूवुः ... तान् ददर्श: a relative clause hung on verb ``v`` whose correlative is an object or
+        oblique of ``v`` follows that correlative: "saw ... them, who were the king's ministers"; else None."""
+        rel = next((p[1] for p in rel_clause if self.lemma_at(p[1]) == "यद्"), None)
+        if rel is None:
+            return None
+        rm = self.words[rel].morph
+        tad = next((x for x, p in enumerate(cl) if p[1] is not None and self.lemma_at(p[1]) == "तद्"
+                    and self.role(p[1]) not in ("कर्ता", "विशेषण") and not self.words[p[1]].in_compound
+                    and self.words[p[1]].morph.vibhakti != "प्रथमा"  # (a passive's subject leads instead)
+                    and (self.words[p[1]].morph.linga, self.words[p[1]].morph.vacana) == (rm.linga, rm.vacana)), None)
+        h = self.words[pv].head  # the relative clause hangs on the verb or on the correlative itself
+        if tad is None or h is None or not 0 <= h < len(self.words) or self.clause_verb(rel) != pv:
+            return None
+        if self.clause_verb(self.resolve(h)) != v:
+            return None
+        return cl[:tad + 1] + [_p(",", None, "")] + rel_clause + [_p(",", None, "")] + cl[tad + 1:]
+
+    def correlate(self, out: list[Piece], cl: list[Piece], pv: int, v: int):
+        """The separator between the clause so far (``out``, last verb ``pv``) and clause ``cl`` of verb ``v``;
+        a correlative or supplied subject of ``cl`` moves before the relative pronoun of ``out``."""
+        rel = next((x for x, p in enumerate(out) if self.lemma_at(p[1]) == "यद्"), None)
+        tad = next((x for x, p in enumerate(cl) if p[1] is not None and self.lemma_at(p[1]) == "तद्"
+                    and self.role(p[1]) != "विशेषण" and not self.words[p[1]].in_compound), None)
+        adjectival = rel is not None and self.role(out[rel][1]) == "विशेषण"  # "the man who ...": stays after its noun
+        if adjectival and tad is not None:
+            return _p(",", None, "")  # "The man who gives up his body, he attains greatness"
+        if rel is not None and tad is not None:  # "he who reads, obtains ...": the correlative leads
+            piece = cl.pop(tad)
+            out[rel:rel] = [(piece[0], piece[1], " ")]
+            if tad == 0 and cl:
+                cl[0] = (cl[0][0], cl[0][1], " ")
+            return _p(",", None, "")
+        sub = next((x for x, p in enumerate(cl) if p[1] is None and p[0] in _SUPPLIED), None)
+        if rel is not None and sub is not None and self.role(out[rel][1]) == "कर्ता" and out[rel][0] == "who" \
+                and self.words[out[rel][1]].head == pv and self.words[pv].head == v:
+            out[rel:rel] = [cl.pop(sub)]  # यः पठेत् ... प्रमुच्यते "[he] who should read ... is released"
+            return None
+        if self.opens_with(out, SUBORDINATORS) and self.opens_with(cl, CORRELATIVES):
+            return _p(",", None, "")
+        return _p(";", None, "")
 
     def opens_with(self, pieces: list[Piece], words) -> bool:
         for t, idx, _ in pieces:

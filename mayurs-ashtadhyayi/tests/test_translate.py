@@ -239,7 +239,7 @@ def test_no_dangling_conjunction_and_semicolon_and():
                        verb("नमन्ति", "नम्", "bow", vac="बहुवचन")], anvaya=[0, 1, 2, 3, 4])
     out = translate.render(r)
     assert not out.translation.startswith("And")
-    assert out.translation == "Gods fear; and [they] bow."
+    assert out.translation == "Gods fear and bow."  # one subject: the second verb joins without "[they]"
     check(out)
 
 

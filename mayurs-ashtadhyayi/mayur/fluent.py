@@ -20,6 +20,7 @@ from .fluent_checks import Failure, Rendering, check_supplied, run_checks, unren
 from .fluent_more import coordination, drop_particles, questions, unglossed  # noqa: F401  (rules of RULES)
 from .fluent_tok import PUNCT, Tok, _is_name, _pronoun, _w
 from .model import Alignment, Reading, Word
+from .translate_polarity import is_comparative
 from .translate_words import KRT_NOUNS
 
 NOTE_OK = "rule-based; checks passed"
@@ -267,8 +268,9 @@ def articles(toks, reading):
         g = w.gloss.lower().split()[0]
         if (m.krt and (m.lemma, m.krt) not in KRT_NOUNS) or g in _ADJ_WORDS or (i and t.text[:1].isupper() and not _is_name(w)):
             continue  # (a participle used as a noun, गीतम् "a song", takes an article; a capital is a name: "Sanskrit")
-        if w.role == "विधेय" and (not t.text.lower().endswith(_AGENT_END) or m.lemma.endswith(_DEGREE)):
-            continue
+        if w.role == "विधेय" and (not t.text.lower().endswith(_AGENT_END) or m.lemma.endswith(_DEGREE)
+                                  or is_comparative(m.lemma)):
+            continue  # "a protector", never "a holier"
         plural_name = _is_name(w) and m.vacana == "बहुवचन"
         if plural_name:
             ins[_phrase_start(toks, i, t, reading)] = "the"
