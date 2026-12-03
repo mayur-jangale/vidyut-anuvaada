@@ -128,7 +128,7 @@ VERSE_2 = "एवमुक्त्वार्जुनः सङ्ख्य�
 def test_verse_one():
     r = read(VERSE_1)
     assert r.translation == ("If Dhārtarāṣṭras, with weapon in hand, should kill me, without resistance and without weapon, "
-                             "in battle; it should be my greater safety.")
+                             "in battle; it would be my greater safety.")  # 3.3.156: the consequence
     assert "the Dhārtarāṣṭras, with weapon in hand," in r.reworded and "-the" not in r.reworded
 
 

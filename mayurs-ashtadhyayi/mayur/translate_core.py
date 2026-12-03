@@ -12,6 +12,7 @@ from .translate_compound import CompoundMixin
 from .translate_join import JoinMixin
 from .translate_np import NounPhraseMixin
 from .translate_sense import SenseMixin
+from .translate_verb import VerbMixin
 from .translate_words import ADJ_FIRST as _ADJ_FIRST, ADJ_SENSE, ON_NOUNS, WITH_LEMMAS, FINAL as _FINAL, PAIRED as _PAIRED, WITH_WORDS, is_latin_binomial, is_motion, is_question_lemma, name_plural
 from .model import Alignment, Reading
 
@@ -32,7 +33,7 @@ def _p(text: str, idx: Optional[int] = None, sep: str = " ") -> Piece:
     return (text, idx, sep)
 
 
-class _Renderer(NounPhraseMixin, BahuvrihiMixin, CompoundMixin, JoinMixin, ClauseMixin, SenseMixin):
+class _Renderer(NounPhraseMixin, BahuvrihiMixin, CompoundMixin, JoinMixin, VerbMixin, ClauseMixin, SenseMixin):
     def __init__(self, reading: Reading) -> None:
         self.reading = reading
         self.words = reading.words
@@ -123,7 +124,7 @@ class _Renderer(NounPhraseMixin, BahuvrihiMixin, CompoundMixin, JoinMixin, Claus
         if m.krt and w.gloss_source != "own" and not lexical_adj:  # रम्य "delightful", not "to be delighted"
             if m.krt in ("तव्य", "अनीयर्", "यत्", "ण्यत्", "क्यप्") and self.members(i):
                 return g  # a noun that merely ends like a gerundive, inside a compound
-            g = english.krt_form(m.krt, g)
+            g = g if self.lexical_participle(i) else english.krt_form(m.krt, g)  # वित्त "wealth", not "wealthed"
             if m.krt not in _AGENT_KRT:
                 return g
         if g[:1].isupper() and m.vacana == "बहुवचन" and " " not in g:

@@ -12,8 +12,6 @@ from .translate_words import SUBORDINATORS, TIME_PHRASES, TO_OBJECT, WITH_LEMMAS
 Piece = tuple[str, Optional[int], str]
 _CONNECTIVES = {"and", "but", "or", "then", "now", "thus", "if", "when", "so", "as"}
 _NEGATIONS = {"not", "no"}
-_MODAL = {"लृट्": "will", "लुट्": "will", "विधिलिङ्": "should", "आशीर्लिङ्": "may", "लृङ्": "would",
-          "लेट्": "shall"}
 _PAST = {"लिट्", "लङ्", "लुङ्"}
 _PASSIVE = {"कर्मणि", "भावे"}
 
@@ -31,10 +29,8 @@ class ClauseMixin:
             word = g
         elif mode == "to":
             word = "to " + g
-        elif mode == "bare":
-            word = english.participle(g)  # the 2nd, 3rd... absolutive: "having said X and released Y"
-        else:
-            word = "having " + english.participle(g)
+        else:  # the 2nd, 3rd... absolutive is bare: "having said X and released Y"
+            word = english.perfect(g, bare=mode == "bare")
         return [_p(word, i)] + self.tail(i)
 
     def absolutives(self, ks: list[int]) -> list[Piece]:
@@ -66,65 +62,6 @@ class ClauseMixin:
             else:
                 out += self.case_phrase(k)
         return out
-
-    # ---- verbs ---------------------------------------------------------------------
-    def verb(self, v: int, neg: Optional[int]) -> tuple[list[Piece], bool]:
-        """Pieces for the verb; True when it is a 'let' clause (subject goes after 'let')."""
-        w = self.words[v]
-        m = w.morph
-        g = self.text(v)
-        bare = m is None or (w.arsha and not w.gloss)  # a labelled ārṣa form with a gloss is inflected by its analysis
-        if bare or m.kind != "tinanta":
-            txt = g if (bare or not m.krt) else english.krt_form(m.krt, g)
-            return ([_p(txt, v)] + ([_p("not", neg)] if neg is not None else [])), False
-        p = {"उत्तमपुरुष": 1, "मध्यमपुरुष": 2}.get(m.purusha or "", 3)
-        sg = m.vacana not in ("बहुवचन", "द्विवचन")
-        sg3 = p == 3 and sg
-        is_be = "am" if p == 1 and sg else "is" if sg3 else "are"
-        was = "was" if sg and p != 2 else "were"
-        passive = (m.prayoga or "") in _PASSIVE
-        parts = g.split()
-        if len(parts) == 2 and parts[0] == "be" and parts[1].endswith(("ed", "en")):
-            g, passive = parts[1], True  # "be bewildered": already a passive participle
-        isbe = g in ("be", "is", "are", "am")
-        g = "be" if isbe else g
-        aux, main, plain, let = "", g, "", False
-        lak = "लोट्" if self.prohibition(v, neg) else m.lakara or "लट्"  # मा शुचस्: "do not grieve" (3.3.175)
-        if lak in _MODAL:
-            aux = _MODAL[lak] + (" be" if passive and not isbe else "")
-            main = english.participle(g) if passive and not isbe else g
-            plain = f"{aux} {main}"
-        elif lak == "लोट्" and p != 2:
-            let, aux, plain = True, "", g
-        elif lak in ("लोट्",):
-            aux, plain = "do", g
-        elif lak in _PAST:
-            aux = "did" if not passive else was
-            main = english.participle(g) if passive else g
-            plain = f"{was} {main}" if passive and not isbe else (was if isbe else english.past(g))
-        else:
-            aux = ("does" if sg3 else "do") if not passive else is_be
-            main = english.participle(g) if passive else g
-            plain = f"{is_be} {main}" if passive and not isbe else (is_be if isbe else
-                                                                  english.third_singular(g) if sg3 else g)
-        if isbe and not passive and lak not in _MODAL:
-            piece = _p(plain.split()[0] if plain else is_be, v)
-            if lak == "लोट्":
-                return ([_p("not", neg)] if neg is not None else []) + [_p("be", v)], let
-            return [piece] + ([_p("not", neg)] if neg is not None else []), False
-        if neg is None:
-            return [_p(plain, v)], let
-        out = [_p(aux)] if aux and not let else []
-        out.append(_p("not", neg))
-        out.append(_p(main, v))
-        return out, let
-
-    def prohibition(self, v: int, neg: Optional[int]) -> bool:
-        """मा with the aorist or imperfect (3.3.175 माङि लुङ्, 3.3.176): a prohibition, not a past statement."""
-        m = self.words[v].morph
-        n = self.words[neg].morph if neg is not None else None
-        return (m is not None and n is not None and n.kind == "avyaya" and self.words[neg].form == "मा"
-                and m.lakara in ("लुङ्", "लङ्"))
 
     def goal_object(self, v: int, objs: list[int]) -> Optional[int]:
         """माम् ज्योतिस् गमय: of the two objects of a causative of going (1.4.52), the one that is the goal.
@@ -161,9 +98,8 @@ class ClauseMixin:
         rest: list[int] = []
         neg: Optional[int] = None
         motion = is_motion(self.text(v)) and m is not None
-        if kta:  # a past participle as the verb: passive with an agent, active when it only moves
-            passive = any(self.role(k) == "कर्ता" and (self.words[k].morph or m).vibhakti == "तृतीया"
-                          for k in self.children.get(v, [])) or not motion
+        if kta:  # a past participle as the verb: passive with an agent, active for motion or no object (3.4.72)
+            passive = self.kta_passive(v)
         for k in self.children.get(v, []):
             r = self.role(k)
             km = self.words[k].morph
@@ -204,7 +140,8 @@ class ClauseMixin:
             vpieces = ([_p(txt, v)] if neg is None else [_p("was" if not plural else "were", v), _p("not", neg),
                                                           _p(english.participle(self.text(v)))])
         elif kta and not passive and vpieces:
-            vpieces = [_p(english.past(self.text(v)), v)]
+            plural = bool(subj) and (self.words[subj[0]].morph or m).vacana in ("बहुवचन", "द्विवचन")
+            vpieces = self.kta_active(v, neg, plural)
         self.used.add(neg) if neg is not None else None
         spieces: list[Piece] = []
         if let:
@@ -224,7 +161,8 @@ class ClauseMixin:
         post: list[Piece] = []
         wh = next((k for k in objs if self.words[k].morph and is_question_lemma(self.words[k].morph.lemma)), None)
         ask = (wh is not None and m is not None and m.kind == "tinanta" and neg is None and not let and not passive
-               and (m.lakara or "लट्") in ("लट्", "लङ्", "लिट्", "लुङ्") and self.text(v) not in ("be", "is"))
+               and (m.lakara or "लट्") in ("लट्", "लङ्", "लिट्", "लुङ्", "लृट्", "विधिलिङ्")
+               and self.text(v).split()[:1] not in (["be"], ["is"]))  # never "what does he be able?"
         if ask:
             objs = [k for k in objs if k != wh]
         goal = self.goal_object(v, objs)
@@ -242,10 +180,11 @@ class ClauseMixin:
         post = after_verb + post + tail_adv
         if ask:  # "what did they do?": question word, auxiliary, subject, bare verb
             sg3 = m.vacana not in ("बहुवचन", "द्विवचन") and m.purusha not in ("उत्तमपुरुष", "मध्यमपुरुष")
-            aux = "did" if m.lakara in _PAST else "does" if sg3 else "do"
+            aux = self.mood_word(v, m.lakara or "लट्") or ("did" if m.lakara in _PAST else "does" if sg3 else "do")
             base = english.base(self.text(v))
             base = "do" if base == "make" and self.text(wh) == "what" else base
-            return voc + conn + self.np(wh) + [_p(aux)] + spieces + adv + pre + [_p(base, v)] + post
+            first = pre + [_p(",", None, "")] if pre else []  # "having reached his feet, what shall I say?"
+            return voc + conn + first + self.np(wh) + [_p(aux)] + spieces + adv + [_p(base, v)] + post
         existential = (subj and self.text(v) in ("be", "is", "are") and min(subj) > v and not let and not passive
                        and not any(self.role(k) == "विधेय" for k in objs))
         if existential:  # a sentence-initial अस्ति: "There is a tree on the bank"
