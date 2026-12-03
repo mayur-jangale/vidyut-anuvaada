@@ -7,7 +7,7 @@ from typing import Optional
 from mayur.anvaya import pick as _pick
 from mayur.model import Word
 from mayur.shabdabodha import (DVITIYA, LOCAL, POSSESSIVE, PRATHAMA, PRONOUNS, agrees, is_case, lemma_class)
-from mayur.vakya_predicate import participle_predicate
+from mayur.vakya_predicate import REFERENT_SARVANAMA, participle_predicate
 
 
 def _set(words: list[Word], i: int, role: str, head: Optional[int]) -> None:
@@ -34,8 +34,9 @@ def can_be_subject(words: list[Word], i: int, compound: bool = False) -> bool:
     if m.krt or m.lemma.endswith(POSSESSIVE) or i in vakya._QUALIFYING or (i > 0 and words[i - 1].in_compound
                                                                           and not compound):
         return False  # a बहुव्रीहि final qualifies (2.2.24 अनेकमन्यपदार्थे); a द्वन्द्व or तत्पुरुष final
-    return lemma_class(m.lemma) in ("noun", "pronoun") or m.lemma in HONORIFIC  # names its own referent (रामलक्ष्मणौ;
-    # a सर्वनाम, 1.1.27 सर्वादीनि सर्वनामानि, stands for one: सर्वम् निवेदितम्; a noun beside it is still preferred)
+    return lemma_class(m.lemma) == "noun" or m.lemma in REFERENT_SARVANAMA | HONORIFIC  # names its own referent
+    # (रामलक्ष्मणौ; a सर्वनाम of the सर्वादि list in its pronominal sense stands for one, vakya_predicate: सर्वम्
+    # निवेदितम्; a noun beside it is still preferred)
 
 
 HONORIFIC = {"भवत्"}  # भवान्: the second person spoken of in the third (a pronoun the corpus calls a noun)

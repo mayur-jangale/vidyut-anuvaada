@@ -72,9 +72,9 @@ def _segment(words: list[Word], i: int) -> Optional[int]:
     nxt = next((j for j in line if j >= i), line[-1])
     before = [j for j in line if j < i]
     m = words[i].morph
-    if before and m is not None and is_case(m, PRATHAMA) and not expressed_by(m, words[nxt].morph) \
-            and karta_agrees(m, words[before[-1]].morph):
-        return before[-1]  # वक्ष्यामि अहम्: the subject stands after its verb, as verse allows (not रथस् विधीयताम्)
+    if before and m is not None and is_case(m, PRATHAMA) and karta_agrees(m, words[before[-1]].morph) \
+            and not joins_next_verb(words, i, before[-1], nxt):  # (vakya_predicate: not रथस् विधीयताम्)
+        return before[-1]  # वक्ष्यामि अहम्, उवाच रामस्: the subject stands after its verb, as verse allows
     return nxt
 
 
@@ -411,7 +411,7 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
     for i, w in enumerate(words):
         if w.morph is not None and w.morph.kind == "avyaya" and not w.role:
             _set(words, i, "अव्यय", _particle_head(words, i, verbs, verbals, region))
-    pronoun_subject_of_copula(words, notes)
+    words = pronoun_subject_of_copula(words, notes)
     _attach_verbless(words, region, in_region, notes)
     oblique_governors(words, notes)  # vakya_oblique
     postposition_objects(words, notes)  # वालिवधम् प्रति: the accusative of a कर्मप्रवचनीय (vakya_avyaya)
@@ -433,7 +433,7 @@ from mayur.vakya_clause import (_attach_orphans, agent_expressed, chain_absoluti
                                 kta_near, line_predicate, quote_clause, quoted_krt)
 from mayur.vakya_genitive import _adjacent_nominal, attach_genitives, enclitic_owner, genitive_after  # noqa: E402,F401
 from mayur.vakya_oblique import nearer_verbal, oblique_governors  # noqa: E402
-from mayur.vakya_head import following, head_bonus, passive_karma, pointer_stays, substantive  # noqa: E402
-from mayur.vakya_predicate import expressed_by, is_copula, pronoun_subject_of_copula  # noqa: E402
+from mayur.vakya_head import following, head_bonus, pointer_stays, substantive  # noqa: E402
+from mayur.vakya_predicate import is_copula, joins_next_verb, pronoun_subject_of_copula  # noqa: E402
 from mayur.vakya_avyaya import particle_head as _particle_head, postposition_objects  # noqa: E402
 from mayur.vakya_object import place_all  # noqa: E402

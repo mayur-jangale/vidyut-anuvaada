@@ -8,7 +8,7 @@ from syntax_fixtures import hand, nom, verb
 
 from mayur import compounds, shabdabodha
 from mayur.model import Morph
-from mayur.vakya_predicate import expressed_by, is_copula
+from mayur.vakya_predicate import expressed_by, is_copula, passive_participle, pronoun_subject_of_copula
 
 NOM, ACC, INS, DAT = "प्रथमा", "द्वितीया", "तृतीया", "चतुर्थी"
 F, N, PL = "स्त्रीलिङ्ग", "नपुंसकलिङ्ग", "बहुवचन"
@@ -163,3 +163,76 @@ def test_first_person_after_its_verb_before_a_passive_verb_is_unchanged():
                        ("श्रूयते", False, [_v("श्रूयते", "श्रु", prayoga="कर्मणि")])]))
     assert _r(r, "अहम्") == ("कर्ता", "वक्ष्यामि")  # person decides: श्रूयते cannot express अहम्
     assert _r(r, "कथा") == ("कर्म", "श्रूयते")
+
+
+# joins_next_verb: the active verb keeps the one agent named beside it
+
+def _speech(*items):
+    words = {"उवाच": ("उवाच", False, [verb("उवाच", "वच्")]),
+             "गोपालस्": ("गोपालस्", False, [nom("गोपालस्", "गोपाल", NOM)]),
+             "बालकस्": ("बालकस्", False, [nom("बालकस्", "बालक", NOM)]),
+             "कथा": ("कथा", False, [nom("कथा", "कथा", NOM, F)]),
+             "गच्छति": ("गच्छति", False, [_v("गच्छति", "गम्")]),
+             "श्रूयताम्": ("श्रूयताम्", False, [_v("श्रूयताम्", "श्रु", "लोट्", "कर्मणि")]),
+             "इति": ("इति", False, [Morph(form="इति", lemma="इति", kind="avyaya")])}
+    return _resolve(hand([words[k] for k in items]))
+
+
+def test_speaker_after_the_verb_of_saying_stays_its_agent():
+    r = _speech("उवाच", "गोपालस्", "श्रूयताम्", "इति")
+    assert _r(r, "गोपालस्") == ("कर्ता", "उवाच")  # not the कर्म of श्रूयताम्: उवाच has no other agent
+    r = _speech("उवाच", "गोपालस्", "श्रूयताम्", "कथा")
+    assert _r(r, "गोपालस्") == ("कर्ता", "उवाच") and _r(r, "कथा") == ("कर्म", "श्रूयताम्")
+
+
+def test_second_nominative_is_the_karma_of_the_passive():
+    r = _speech("गच्छति", "गोपालस्", "कथा", "श्रूयताम्")
+    assert _r(r, "गोपालस्") == ("कर्ता", "गच्छति")
+    assert _r(r, "कथा") == ("कर्म", "श्रूयताम्")  # गोपालस् already names the one who goes
+
+
+def test_agent_named_in_the_half_verse_before_frees_the_nominative():
+    r = hand([("वचनम्", False, [nom("वचनम्", "वचन", ACC, N)]),
+              ("श्रुत्वा", False, [Morph(form="श्रुत्वा", lemma="श्रुत्वा", kind="avyaya", krt="क्त्वा", root="श्रु")]),
+              ("बालकस्", False, [nom("बालकस्", "बालक", NOM)]), ("उवाच", False, [verb("उवाच", "वच्")]),
+              ("गोपालस्", False, [nom("गोपालस्", "गोपाल", NOM)]),
+              ("श्रूयताम्", False, [_v("श्रूयताम्", "श्रु", "लोट्", "कर्मणि")])])
+    r = _resolve(replace(r, words=[replace(w, line=int(k > 2)) for k, w in enumerate(r.words)]))
+    assert _r(r, "गोपालस्") == ("कर्म", "श्रूयताम्")  # बालकस्, with no finite verb between, is the speaker
+
+
+# can_be_subject: the सर्वनाम list in its pronominal sense only
+
+def test_sama_and_para_are_not_subjects():
+    for form, lemma in (("समस्", "सम"), ("परस्", "पर"), ("पूर्वस्", "पूर्व")):
+        r = _resolve(hand([(form, False, [nom(form, lemma, NOM)]),
+                           ("शत्रौ", False, [nom("शत्रौ", "शत्रु", "सप्तमी")]),
+                           ("सुखी", False, [nom("सुखी", "सुखिन्", NOM)])]))
+        assert _r(r, form)[0] != "कर्ता", form  # "equal towards the enemy": a predicate, the subject unnamed
+
+
+# participle_predicate: a passive participle expresses the कर्म
+
+def test_passive_present_participle():
+    def ptc(form, stem, root):
+        return replace(nom(form, root, NOM, krt="शानच्", stem=stem), root=root)
+    assert passive_participle(ptc("हन्यमानस्", "हन्यमान", "हन्"))
+    assert not passive_participle(ptc("वर्धमानस्", "वर्धमान", "वृध्"))
+    assert not passive_participle(ptc("युध्यमानस्", "युध्यमान", "युध्"))  # युध्यते is also active: "fighting"
+
+
+def test_passive_participle_is_not_the_predicate():
+    r = _resolve(hand([("रामस्", False, [nom("रामस्", "राम", NOM)]),
+                       ("शत्रुभिस्", False, [nom("शत्रुभिस्", "शत्रु", INS, vacana=PL)]),
+                       ("हन्यमानस्", False, [replace(nom("हन्यमानस्", "हन्", NOM, krt="शानच्", stem="हन्यमान"),
+                                                     root="हन्")])]))
+    assert _r(r, "रामस्")[0] != "कर्ता" or _r(r, "रामस्")[1] != "हन्यमानस्"  # रामस् is the one killed
+
+
+def test_pronoun_subject_of_copula_returns_a_new_list():
+    words = [replace(w, role={"शिष्यास्": "कर्ता", "ये": "विशेषण"}.get(w.form), head={"शिष्यास्": 2, "ये": 0}.get(w.form))
+             for w in _relative("आसन्", "अस्").words]
+    before = list(words)
+    out = pronoun_subject_of_copula(words, [])
+    assert words == before  # the input is not changed
+    assert (out[1].role, out[1].head) == ("कर्ता", 2) and (out[0].role, out[0].head) == ("विधेय", 1)
