@@ -331,7 +331,7 @@ def _main(reading: Reading, members: Sequence[int], words: Sequence[Word], fcls:
             return _d(BAHUVRIHI, "उपमान-बहुव्रीहि", f"noun + part/quality noun qualifying another word ({sig}): "
                       "2.2.24 with the वार्त्तिक सप्तम्युपमानपूर्वपदस्य बहुव्रीहिरुत्तरपदलोपश्च")
     if prev.morph is not None and prev.morph.krt == "क्त" and (pcls == "participle" or pstem not in KTA_NOUNS) \
-            and fcls in ("noun", "adjective", "") and sig and ("agrees with" in sig or sig.startswith("gender shift")):
+            and fcls in ("noun", "") and sig and ("agrees with" in sig or sig.startswith("gender shift")):
         return _d(BAHUVRIHI, "बहुव्रीहि", f"क्त participle + noun {fstem}, the whole qualifying another word ({sig}): "
                   "2.2.24 अनेकमन्यपदार्थे, with the participle first by 2.2.36 निष्ठा")
     rel = _final_relation(fstem)
