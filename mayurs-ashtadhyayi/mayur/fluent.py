@@ -25,7 +25,7 @@ from .translate_words import KRT_NOUNS
 NOTE_OK = "rule-based; checks passed"
 _PIECE = re.compile(r"\[[^\]]*\]|[^\s,;.?!:\-\[\]“”]+|[,;.?!:\-“”]")
 _AUX = {"is", "are", "am", "was", "were", "will", "shall", "do", "did", "does", "has", "have"}
-_DET = {"such", "other", "same", "the", "a", "an", "this", "that", "these", "those", "my", "your", "his", "her", "its", "our", "their",
+_DET = {"such", "other", "same", "the", "a", "an", "this", "that", "these", "those", "my", "your", "his", "her", "its", "our", "their", "any",
         "all", "some", "no", "each", "every", "whose", "which"}
 _DANGLING = {"and", "or", "but", "of", "to", "in", "by", "with", "from", "as", "for", "at", "on", "who", "which"}
 _WH = {"who", "what", "whom", "whose", "which"}
@@ -35,6 +35,7 @@ _NO_ARTICLE = {"someone", "anyone", "everyone", "something", "anything", "nothin
 _NOUN_SKIP = {"विशेषण", "समासपूर्वपद", "सम्बोधन", "क्रिया", "अव्यय", "सम्बन्ध"}
 _ADJ = {"विशेषण", "विधेय"}
 _AGENT_END = ("er", "or", "ist")
+_DEGREE = ("तर", "तम", "ईयस्", "इष्ठ")  # 5.3.55-57: "holier" is a comparative, not an agent noun
 _ADJ_WORDS = {"like", "equal", "good", "best", "great", "other", "dear", "fine", "firm", "such", "same", "all", "only",
               "noble", "wise", "high", "low", "steadfast", "clean", "well", "mahat", "large", "small", "many", "much"}
 _PREP_START = ("of", "in", "by", "to", "from", "with", "for", "on", "at", "like", "as")
@@ -120,7 +121,7 @@ def possessive_names(toks, reading):
     while i < len(toks) - 1:
         t, w = toks[i + 1], _w(reading, toks[i + 1])
         if toks[i].text == "of" and toks[i].word is None and _is_name(w) and w.role == "सम्बन्ध" and w.head is not None \
-                and not t.text.endswith("'s"):
+                and not t.text.endswith("'s") and not _pronoun(w):  # "this worry of mine" stays
             if toks[i - 1].word != w.head or (i > 1 and toks[i - 2].text == "-") or _is_name(_w(reading, toks[i - 1])):
                 i += 1
                 continue
@@ -129,6 +130,9 @@ def possessive_names(toks, reading):
                     and reading.words[toks[j - 1].word].head == w.head and toks[j - 1].text != "-" \
                     and not (j > 1 and toks[j - 2].text == "-"):
                 j -= 1
+            if any(_pronoun(_w(reading, x)) for x in toks[j:i]):
+                i += 1
+                continue  # "that wife of Rāma": a demonstrative keeps the possessor after the noun
             toks[j:i + 2] = [Tok(t.text + "'s", t.word)] + toks[j:i]
         i += 1
     return toks
@@ -183,7 +187,10 @@ def vocatives(toks, reading):
                 out.append(Tok(","))
             out.append(t)
             nxt = toks[i + 1] if i + 1 < len(toks) else None
-            if nxt and nxt.text not in PUNCT and not (nxt.word is None and nxt.text in ("of", "in")) and not (nxt.word is not None and _w(reading, nxt).role == "सम्बोधन"):
+            nw = _w(reading, nxt) if nxt else None
+            own = nw is not None and (nw.role == "सम्बोधन" or nw.head == t.word
+                                      or (nw.compound is not None and nw.compound == w.compound))  # "O best of men"
+            if nxt and nxt.text not in PUNCT and not (nxt.word is None and nxt.text in ("of", "in")) and not own:
                 out.append(Tok(","))
             continue
         out.append(t)
@@ -252,12 +259,15 @@ def articles(toks, reading):
         m = w.morph if w else None
         if not (m and m.kind == "subanta" and w.gloss and not w.in_compound) or _pronoun(w):
             continue
+        if any(0 <= i + 2 * d < len(toks) and toks[i + d].text == "after" and toks[i + 2 * d].text == t.text
+               for d in (-1, 1)):
+            continue  # "month after month" (8.1.4): no article on either
         if _is_name(w) and not (m.vacana == "बहुवचन" and t.text.endswith("s") and " " not in t.text):
             continue  # a plural name takes "the" (the Pāṇḍavas); a single name never does
         g = w.gloss.lower().split()[0]
         if (m.krt and (m.lemma, m.krt) not in KRT_NOUNS) or g in _ADJ_WORDS or (i and t.text[:1].isupper() and not _is_name(w)):
             continue  # (a participle used as a noun, गीतम् "a song", takes an article; a capital is a name: "Sanskrit")
-        if w.role == "विधेय" and not t.text.lower().endswith(_AGENT_END):
+        if w.role == "विधेय" and (not t.text.lower().endswith(_AGENT_END) or m.lemma.endswith(_DEGREE)):
             continue
         plural_name = _is_name(w) and m.vacana == "बहुवचन"
         if plural_name:
@@ -275,8 +285,9 @@ def articles(toks, reading):
             and toks[j - 1].text.lower() not in ("with", "without"):
             j -= 1
         prev = toks[j - 1].text.lower() if j else ""
-        if prev in _DET or prev.endswith("'s") or prev in ("of", "-") or toks[j].text.lower() in _DET:
-            continue
+        if prev in _DET or prev.endswith("'s") or prev in ("of", "-", "own") or toks[j].text.lower() in _DET \
+                or toks[j].text.lower().split()[0] == "one":
+            continue  # "of own master", "by one great arrow": no article inside
         if j and toks[j - 1].word is not None and (toks[j - 1].text.lower().split()[0] in _PREP_START
                                                    or _is_name(_w(reading, toks[j - 1]))):
             continue

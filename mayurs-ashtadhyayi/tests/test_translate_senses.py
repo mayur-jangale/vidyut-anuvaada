@@ -13,7 +13,7 @@ CASES = [
     ("सा बालिका गीतं गायति", "sings song"),          # a participle used as a noun
     ("बालकः स्वगृहं गच्छति", "[his] own"),           # स्व refers to the subject
     ("सीता स्वपुत्रं पश्यति", "[her] own"),
-    ("रामः हस्ताभ्यां धनुः गृह्णाति", "[his] two hands"),  # a body part as instrument
+    ("रामः हस्ताभ्यां धनुः गृह्णाति", "[his] hands"),  # a body part as instrument (a pair: no "two")
     ("बालकः हस्तेन फलं खादति", "[his] hand"),
     ("मामकाः पाण्डवाश्चैव किमकुर्वत", "my [men]"),   # an adjective of possession as head
     ("रामे वनं गते सीता अरोदीत्", "had gone to forest"),  # the object of the absolute participle

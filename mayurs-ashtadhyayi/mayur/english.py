@@ -72,6 +72,7 @@ _PLURALS = {"man": "men", "woman": "women", "child": "children", "foot": "feet",
             "knife": "knives", "leaf": "leaves", "wolf": "wolves", "deer": "deer", "sheep": "sheep", "people": "people", "fish": "fish",
             "folk": "folk", "cattle": "cattle", "police": "police"}
 _VOWELS = "aeiou"
+_MAN_NOT_MEN = ("human", "shaman", "talisman", "caiman", "ottoman")
 
 
 _PARTICLES = {"into", "to", "about", "on", "off", "up", "out", "over", "away", "down", "back", "with", "for", "of",
@@ -205,6 +206,8 @@ def plural(noun: str) -> str:
         return pre + plural(n) + post
     if n in _PLURALS:
         return pre + _PLURALS[n]
+    if n.endswith("man") and len(n) > 4 and not n.endswith(_MAN_NOT_MEN) and n[:1].islower():
+        return pre + n[:-3] + "men"  # kinsman -> kinsmen, horseman -> horsemen
     if n.endswith(("s", "x", "z", "ch", "sh")):
         return pre + n + "es"
     if n.endswith("y") and len(n) > 1 and n[-2] not in _VOWELS:
@@ -251,7 +254,7 @@ def is_pronoun(lemma: str) -> bool:
     return lemma in _PRON or lemma in _THIRD_LEMMAS or lemma in _DEMONSTRATIVE
 
 
-_THIRD_LEMMAS = {"तद्", "एतद्", "इदम्", "अदस्"}
+_THIRD_LEMMAS = {"तद्", "एतद्", "इदम्", "अदस्", "एनद्"}  # एनद्: इदम् / एतद् spoken of again (2.4.34)
 
 
 def pronoun(lemma: str, linga: str | None, vacana: str | None, vibhakti: str | None,
@@ -269,7 +272,9 @@ def pronoun(lemma: str, linga: str | None, vacana: str | None, vibhakti: str | N
         return text + " two" if dual and idx != 2 else text
     if lemma in ("किम्", "क", "यद्"):
         return "what" if lemma != "यद्" else "which"
-    if lemma in ("तद्",):
+    personal = lemma == "एनद्" or (lemma in ("एतद्", "इदम्", "अदस्") and idx != 0
+                                   and linga in ("पुंलिङ्ग", "स्त्रीलिङ्ग"))  # "told him", not "told to this"
+    if lemma == "तद्" or personal:
         if plural_ or dual:
             return ("they", "them", "their")[idx]
         return _THIRD.get(linga or "", _THIRD["पुंलिङ्ग"])[idx]

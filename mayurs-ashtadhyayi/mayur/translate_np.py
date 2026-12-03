@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Optional
 
 from . import english
+from .translate_det import postpositive
 from .translate_words import FINAL as _FINAL, PERSON_NOUNS, TITLE_NOUNS, WITH_LEMMAS
 
 Piece = tuple[str, Optional[int], str]
@@ -51,12 +52,17 @@ class NounPhraseMixin:
             return "dem"
         if head_name and g in TITLE_NOUNS and not (km and km.krt):
             return "title"
+        if postpositive(g) and not self.members(k):
+            return "post"  # "demons furnished with harness": an adjective with a complement follows its noun
         return "adj"
 
     def np(self, i: int, kids: Optional[list[int]] = None) -> list[Piece]:
         if i in self.used:
             return []
         self.used.add(i)
+        twin = self.vipsa_partner(i)
+        if twin is not None and twin not in self.used:
+            return self.vipsa_pieces(i, twin)  # मासि मासि "month after month"
         mem = self.members(i)
         poss: list[Piece] = []
         dems: list[Piece] = []
@@ -70,6 +76,10 @@ class NounPhraseMixin:
         participle = im is not None and im.krt in ("क्त", "क्तवतु")
         std: list[Piece] = []
         kidlist = self.children.get(i, []) if kids is None else kids
+        noun_kid = self.demonstrative_noun(i, kidlist)
+        if noun_kid is not None:
+            return self.demonstrative_phrase(i, noun_kid, kidlist)  # स ... वानरर्षभः "that monkey-bull"
+        alone_bv = self.bahuvrihi(i) and self.stands_alone(i)
         quals = [k for k in kidlist if self.role(k) == "विशेषण" and k not in self.used]
         plain = [k for k in quals if self.qual_slot(k, head_name) in ("adj", "title")]
         appose = len(plain) > 2 and head_name and not pron_head
@@ -101,9 +111,13 @@ class NounPhraseMixin:
             if r == "विशेषण" and self.bahuvrihi(k):
                 (adjs if self.noun_text(k) in _PAIRED else after).extend(self.np(k))
                 continue
+            named = self.unglossed_name(k, i) if r == "विशेषण" else []
+            if named:
+                after += named  # "vulture Jaṭāyuṣa"
+                continue
             if r == "विशेषण" and self.words[k].gloss[:1].isupper() and not head_name and not self.heavy(k) \
                     and not self.members(k):
-                after += self.np(k)  # a name in apposition follows a common noun: "king Daśaratha"
+                after += ([_p(",", None, "")] if alone_bv else []) + self.np(k)  # "king Daśaratha"
                 continue
             if r == "विशेषण" and self.words[k].gloss[:1].isupper() and any(
                     self.role(c) == "अव्यय" and self.text(c) == "and" for c in self.children.get(k, [])):
@@ -111,7 +125,7 @@ class NounPhraseMixin:
                 continue
             if r == "अव्यय" and km is not None and km.lemma == "एव":
                 self.used.add(k)
-                after.append(_p("indeed", k))
+                after.append(_p("very" if pron_head and self.role(i) == "विशेषण" else "indeed", k))  # "that very grief"
                 continue
             if im is not None and im.lemma in WITH_LEMMAS and r in ("सम्बन्ध", "करण", "कर्म"):
                 std += self.np(k)  # "with Sītā": the dependent of सह / विना takes no preposition of its own
@@ -128,7 +142,9 @@ class NounPhraseMixin:
             if r == "सम्बन्ध" and km is not None and english.is_pronoun(km.lemma):
                 self.used.add(k)
                 poss.append(_p(english.pronoun(km.lemma, km.linga, km.vacana, "षष्ठी") or self.text(k), k))
-            elif r == "सम्बन्ध" and self.is_person(k) and not self.heavy(k) and not self.children.get(k):
+                trail += self.owner_qualifiers(k)  # "my anger, [of me] wishing to eat,"
+            elif r == "सम्बन्ध" and self.is_person(k) and not self.heavy(k) and not self.children.get(k) \
+                    and not self.group_of(k):  # "best of men", not "men's best"
                 if mem and self.samasa(i) == "तत्पुरुष" and len(mem) == 1:
                     inner += possessive(self.np(k))  # "command of father's word"
                 else:
@@ -148,6 +164,8 @@ class NounPhraseMixin:
                     piece = self.own_prefix(k) + piece  # स्व "own": "[his] own"
                 if slot == "trail":
                     trail += [_p(",", None, "")] + piece + [_p(",", None, "")]
+                elif slot == "post":
+                    after += piece
                 elif slot == "dem":
                     dems += piece
                 elif slot == "title":
@@ -158,11 +176,12 @@ class NounPhraseMixin:
                 adjs += self.np(k)
             else:
                 after += self.case_phrase(k)
-        after = after + trail
+        poss, owned = self.owner_after(poss, dems)  # "this worry of mine"
+        after = owned + after + trail
         owner = self.supplied_possessive(i)
         if owner and not poss:
             poss.append(_p(f"[{owner}]"))  # "with [his] hand": the hand of the one who acts
-        front = poss + dems + adjs + titles
+        front = poss + dems + self.with_adjective_head(i, dems, adjs) + titles  # "[those] learned"
         core: list[Piece] = []
         pat = self.final_pattern(i)
         if pat is not None:
@@ -185,12 +204,16 @@ class NounPhraseMixin:
             core.append(_p(self.noun_text(i), i))
             return front + core + std + after
         ctype = self.samasa(i)
+        own = self.compound_owner(i, mem)
+        if own:
+            return front + own + [_p(self.noun_text(i), i)] + std + after  # मत्कोप "my anger"
         if mem and not bv and ctype in ("तत्पुरुष", "कर्मधारय", "द्वन्द्व", "तद्धित") and (self.nominal(i) or ctype == "तद्धित"):
             made = self.compound_pieces(i, mem, ctype, inner)
             if made:
                 return front + made + std + after
         glue = " " if bv else "-"
         ed = bv and self.noun_text(i) in _PAIRED
+        pre_head, post_head = self.bahu_head(i, bv, ed)
         if bv and not ed:
             core.append(_p("of"))
         for j in mem:
@@ -204,4 +227,4 @@ class NounPhraseMixin:
         stands_for = self.possessed_noun(i)
         if stands_for:
             core.append(_p(f"[{stands_for}]"))  # मामकाः "my [men]": the noun an adjective of possession leaves out
-        return inner + front + core + std + after
+        return inner + front + pre_head + core + post_head + std + after

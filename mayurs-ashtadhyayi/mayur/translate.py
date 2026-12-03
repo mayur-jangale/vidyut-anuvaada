@@ -20,6 +20,7 @@ def _compose(pieces: list[Piece]) -> tuple[str, list[Alignment]]:
         if not text or (idx is not None and idx in spans):
             continue
         if text in (",", ";") and out.endswith((",", ";")):
+            out = out[:-1] + ";" if text == ";" else out  # a clause boundary outranks a phrase's closing comma
             continue  # a participial phrase closes with a comma that another comma already supplies
         if out:
             out += sep

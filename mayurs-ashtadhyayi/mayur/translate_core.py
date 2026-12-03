@@ -9,6 +9,7 @@ from . import english, lipi
 from .translate_bahu import BahuvrihiMixin
 from .translate_clause import ClauseMixin
 from .translate_compound import CompoundMixin
+from .translate_det import DeterminerMixin
 from .translate_join import JoinMixin
 from .translate_np import NounPhraseMixin
 from .translate_sense import SenseMixin
@@ -33,7 +34,8 @@ def _p(text: str, idx: Optional[int] = None, sep: str = " ") -> Piece:
     return (text, idx, sep)
 
 
-class _Renderer(NounPhraseMixin, BahuvrihiMixin, CompoundMixin, JoinMixin, VerbMixin, ClauseMixin, SenseMixin):
+class _Renderer(NounPhraseMixin, DeterminerMixin, BahuvrihiMixin, CompoundMixin, JoinMixin, VerbMixin, ClauseMixin,
+                SenseMixin):
     def __init__(self, reading: Reading) -> None:
         self.reading = reading
         self.words = reading.words
@@ -74,7 +76,7 @@ class _Renderer(NounPhraseMixin, BahuvrihiMixin, CompoundMixin, JoinMixin, VerbM
             return "supreme"
         if w.role == "विधेय" and w.gloss in ADJ_SENSE:
             return ADJ_SENSE[w.gloss]
-        sense = self.context_sense(i)
+        sense = self.context_sense(i) or self.noun_sense(i)
         if sense:
             return sense
         if w.gloss and not is_latin_binomial(w.gloss):
@@ -115,6 +117,9 @@ class _Renderer(NounPhraseMixin, BahuvrihiMixin, CompoundMixin, JoinMixin, VerbM
                                demonstrative=w.role == "विशेषण", force_acc=i in self.acc)
         if pron is not None:
             return "what" if m.lemma in ("किम्", "क") and w.form == "किम्" and i not in self.acc else pron
+        made = self.indefinite_text(i) or self.number_text(i, g)
+        if made:
+            return made
         noun = self.krt_noun(i)
         if noun:
             return noun if m.vacana not in ("बहुवचन", "द्विवचन") or noun[:1].isupper() else english.plural(noun)
@@ -129,6 +134,8 @@ class _Renderer(NounPhraseMixin, BahuvrihiMixin, CompoundMixin, JoinMixin, VerbM
                 return g
         if g[:1].isupper() and m.vacana == "बहुवचन" and " " not in g:
             return name_plural(g)
+        if self.adjective_head(i):
+            return g  # "[those] learned": the bracketed head carries the number
         if (w.role in ("विशेषण", "विधेय") or g[:1].isupper() or g in _NO_PLURAL or " of " in g
                 or m.vacana not in ("बहुवचन", "द्विवचन") or (g.endswith("s") and not g.endswith("ss"))):
             return g
@@ -136,13 +143,18 @@ class _Renderer(NounPhraseMixin, BahuvrihiMixin, CompoundMixin, JoinMixin, VerbM
 
     def case_phrase(self, i: int) -> list[Piece]:
         r = self.role(i)
-        prep = _PREP.get(r)
-        if r == "अधिकरण" and self.words[i].morph and self.words[i].morph.vacana == "बहुवचन":
+        prep = None if self.time_repeat(i) else _PREP.get(r)
+        m = self.words[i].morph
+        if prep and m is not None and english.is_pronoun(m.lemma):
+            self.acc.add(i)  # "to you", "of me": a pronoun after a preposition is in the object form
+        if prep and r == "अधिकरण" and self.words[i].morph and self.words[i].morph.vacana == "बहुवचन":
             prep = "among"
-        elif r == "अधिकरण" and self.text(i).lower().split()[-1:] and self.text(i).lower().split()[-1] in ON_NOUNS:
+        elif prep and r == "अधिकरण" and self.text(i).lower().split()[-1:] and self.text(i).lower().split()[-1] in ON_NOUNS:
             prep = "on"
         head = [_p(prep)] if prep else []
         body = self.np(i)
+        if not body:
+            return []  # already said: no preposition left standing alone
         lead = 0
         while lead < len(body) and body[lead][1] is not None and self.role(body[lead][1]) == "अव्यय" \
                 and body[lead][0] in _CONNECTIVES:
@@ -150,4 +162,7 @@ class _Renderer(NounPhraseMixin, BahuvrihiMixin, CompoundMixin, JoinMixin, VerbM
         if lead < len(body) and body[lead][1] is not None and self.role(body[lead][1]) == "अव्यय" \
                 and body[lead][0] in WITH_WORDS:
             head = []  # सह / विना are the preposition: "with Sītā", never "by with Sītā"
+        elif lead < len(body) and body[lead][1] is not None and self.role(body[lead][1]) == "अव्यय" \
+                and (self.words[body[lead][1]].morph and self.words[body[lead][1]].morph.lemma in WITH_LEMMAS):
+            head, body = [], body[:lead + 1] + [_p("with")] + body[lead + 1:]  # समम् "together with her"
         return body[:lead] + head + body[lead:]  # "and" goes before the whole phrase
