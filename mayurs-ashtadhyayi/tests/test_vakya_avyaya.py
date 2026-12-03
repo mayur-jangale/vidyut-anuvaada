@@ -247,3 +247,50 @@ def test_adverb_beside_the_copula_with_a_noun_predicate_is_unchanged():
     r = _resolve(hand([RAMA, ("वीरस्", False, [nom("वीरस्", "वीर", NOM)]), ("आसीत्", False, [_v("आसीत्", "अस्", lakara="लङ्")]),
                        ("सदा", False, [avyaya("सदा")])]))
     assert _head(r, "सदा") == "आसीत्"
+
+
+# What the rules must leave alone (review of the particle rules)
+
+def test_tatas_before_a_word_of_difference_is_the_narrative_then():
+    r = _resolve(hand([("ततस्", False, [avyaya("ततस्")]), ("अपरे", False, [nom("अपरे", "अपर", NOM, vacana=PL)]),
+                       ("दानवास्", False, [nom("दानवास्", "दानव", NOM, vacana=PL)]),
+                       ("आययुस्", False, [_v("आययुस्", "या", lakara="लिट्", vacana=PL)])]))
+    assert _head(r, "ततस्") == "आययुस्"  # "then other Dānavas came", not "others than that"
+
+
+def test_comparative_is_known_by_its_suffix():
+    from mayur.vakya_compare import comparative
+
+    assert comparative(nom("पुण्यतरम्", "पुण्यतर", NOM, N)) and comparative(nom("गरीयान्", "गरीयस्", NOM))
+    for form, lemma in (("निरुत्तरस्", "निरुत्तर"), ("अनन्तरम्", "अनन्तर"), ("अन्तरम्", "अन्तर"), ("अश्वतरस्", "अश्वतर")):
+        assert not comparative(nom(form, lemma, NOM, N if form.endswith("म्") else "पुंलिङ्ग")), form
+
+
+def test_tatas_before_a_comparative_is_its_standard():
+    r = _resolve(hand([("ततस्", False, [avyaya("ततस्")]),
+                       ("पुण्यतरम्", False, [nom("पुण्यतरम्", "पुण्यतर", NOM, N)]),
+                       ("दानम्", False, [nom("दानम्", "दान", NOM, N)])]))
+    assert _head(r, "ततस्") == "पुण्यतरम्"  # 2.3.42: "more meritorious than that"
+
+
+def test_particle_goes_to_the_first_word_of_the_next_half_verse():
+    r = _resolve(_lines(hand([("ततस्", False, [avyaya("ततस्")]), ("रामेण", False, [nom("रामेण", "राम", INS)]),
+                              ("हतस्", False, [_kta("हतस्", "हत", "हन्")]),
+                              ("रावणस्", False, [nom("रावणस्", "रावण", NOM)])]), 2))
+    assert _head(r, "ततस्") == "हतस्"  # the predicate stands first in its half-verse
+
+
+def test_nama_follows_the_particle_where_it_is_settled():
+    r = _resolve(hand([("यथा", False, [avyaya("यथा")]), ("नाम", False, [avyaya("नाम")]),
+                       ("पिता", False, [nom("पिता", "पितृ", NOM)]),
+                       ("तथा", False, [avyaya("तथा")]), ("पुत्रस्", False, [nom("पुत्रस्", "पुत्र", NOM)])]))
+    assert _head(r, "यथा") == "तथा" and _head(r, "नाम") == "तथा"
+
+
+def test_postposition_makes_no_cycle():
+    from mayur.vakya_avyaya import postposition_objects
+
+    words = hand([("वनम्", False, [nom("वनम्", "वन", ACC, N)]), ("प्रति", False, [avyaya("प्रति")])]).words
+    words = [replace(words[0], role="कर्म"), replace(words[1], role="अव्यय", head=0)]
+    postposition_objects(words, [])
+    assert words[0].head != 1  # प्रति already depends on वनम्

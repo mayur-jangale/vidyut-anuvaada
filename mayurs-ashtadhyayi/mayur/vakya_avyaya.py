@@ -7,7 +7,8 @@ class of particle (निपात, 1.4.57 चादयोऽसत्त्व�
 * ``particle_head`` (first pass, vakya.assign_roles): enclitics to the word they follow, negation to what it
   negates, the rest to the nearest verbal form of the half-verse.
 * ``postposition_objects`` (vakya.assign_roles): the accusative of प्रति/अनु (1.4.90, 2.3.8).
-* ``settle`` (karaka_links.license_words, on the final clause roles): comparison, quotation, companion,
+* ``settle`` (karaka_links.license_words, on the final clause roles): comparison (vakya_compare), quotation,
+  companion,
   co-ordinating तथा, correlatives, तु, connectives, copula, and particles of nominal clauses.
 
 Where the reference is not consistent the majority is followed and the rest stays wrong: an enclitic after
@@ -24,6 +25,7 @@ from typing import Optional
 from mayur.anvaya import pick as _pick
 from mayur.model import Word
 from mayur.shabdabodha import PRATHAMA, lemma_class
+from mayur.vakya_compare import compared_head
 
 # Particles of the whole sentence (वै, हि, ह, किल, खलु, स्म, नु): they stand second in the clause but
 # say something of its action, so they go to its predicate, not to the word they lean on (reference
@@ -39,8 +41,7 @@ def particle_head(words: list[Word], i: int, verbs: list[int], verbals: list[int
     absolutive or participle), else to a verb of their clause. ``settle`` revisits them by class."""
     from mayur.vakya import ENCLITIC, NEGATION
 
-    if words[i].form == "नाम" and i > 0 and words[i - 1].line == words[i].line and words[i - 1].role == "अव्यय" \
-            and words[i - 1].morph is not None and words[i - 1].morph.kind == "avyaya":
+    if after_particle(words, i) and words[i - 1].head is not None:
         return words[i - 1].head  # मा नाम … भवेत्: after a particle नाम strengthens it and goes where it goes
     if words[i].form in ENCLITIC and words[i].form not in SENTENCE and i > 0:
         j = i - 1
@@ -52,6 +53,18 @@ def particle_head(words: list[Word], i: int, verbs: list[int], verbals: list[int
         if negated is not None:
             return negated
     return _verbal_head(words, i, verbs, verbals, region)
+
+
+def after_particle(words: list[Word], i: int) -> bool:
+    """नाम right after another particle of its half-verse (मा नाम, किं नाम is not one: किम् is a pronoun)."""
+    return words[i].form == "नाम" and i > 0 and words[i - 1].line == words[i].line \
+        and words[i - 1].role == "अव्यय" and words[i - 1].morph is not None and words[i - 1].morph.kind == "avyaya"
+
+
+def nama_head(words: list[Word], i: int) -> Optional[int]:
+    """Second pass: नाम after a particle goes where that particle went in the end (``settle`` takes the particles
+    in text order, so the one before is already settled)."""
+    return words[i - 1].head if after_particle(words, i) else None
 
 
 def _verbal_head(words: list[Word], i: int, verbs: list[int], verbals: list[int],
@@ -67,7 +80,8 @@ def _verbal_head(words: list[Word], i: int, verbs: list[int], verbals: list[int]
         return _segment(words, i)
     verbal_in_line = any(words[j].line == line for j in verbs + verbals)
     near = [j for j, w in enumerate(words) if j != i and w.line == line and not w.in_compound
-            and (j in verbs or j in verbals or (w.morph is not None and w.morph.kind == "subanta" and w.morph.krt in PREDICATE_KRT
+            and (j in verbs or j in verbals or (w.morph is not None and w.morph.kind == "subanta"
+                                                and w.morph.krt in PREDICATE_KRT
                                                 and not (verbal_in_line and lemma_class(w.morph.lemma) == "noun")))]
     # (ददौ नित्यम् वित्तम्: beside a verb, a participle that has become a noun is no predicate)
     near = _main_actions(words, near)
@@ -98,13 +112,15 @@ def _next_predicate(words: list[Word], i: int) -> Optional[int]:
     its region belongs to the clause that the next half-verse completes: it goes to that half-verse's
     finite verb, else to its nominative kṛt predicate (vakya_clause.line_predicate)."""
     from mayur.shabdabodha import is_finite
-    from mayur.vakya_clause import line_predicate
+    from mayur.vakya_clause import _predicate_like, agent_line
 
-    nxt = [j for j, w in enumerate(words) if w.line == words[i].line + 1]
+    line = words[i].line + 1
+    nxt = [j for j, w in enumerate(words) if w.line == line]
     finite = [j for j in nxt if is_finite(words[j].morph)]
     if finite:
         return finite[0]
-    return line_predicate(words, nxt[0]) if nxt else None
+    preds = [j for j in nxt if _predicate_like(words, j)]  # (any word of it, the first too: ततः रामेण । हतः …)
+    return preds[-1] if preds and not agent_line(words, line) else None
 
 
 def _main_actions(words: list[Word], near: list[int]) -> list[int]:
@@ -187,28 +203,6 @@ def nominal_clause_head(words: list[Word], i: int) -> Optional[int]:
     return after[0] if after else _pick(roots, words, i) if roots else None
 
 
-# तसिल् ablatives of pronouns (5.3.7 पञ्चम्यास्तसिल्): अतस् 'than this, after this', इतस्, ततस्, यतस्, कुतस्
-ABLATIVE_ADVERB = {"अतस्", "इतस्", "ततस्", "यतस्", "कुतस्"}
-# words that take the ablative of what they are compared with or differ from: अन्य, इतर, ऋते, आरात् and the
-# words of direction and time (2.3.29 अन्यारादितरर्तेदिक्छब्दाञ्चूत्तरपदाजाहियुक्ते), and the distinguished
-# (2.3.42 पञ्चमी विभक्ते); comparatives by suffix (5.3.57 तरप्, ईयसुन्; 5.3.60-64 श्रेयस्, ज्यायस् …)
-DIFFERENCE = {"अन्य", "इतर", "ऋते", "आरात्", "पूर्व", "पर", "अपर", "उत्तर", "दक्षिण", "अवर", "विशिष्ट",
-              "भिन्न", "अधिक", "श्रेयस्", "ज्यायस्", "भूयस्", "प्रेयस्", "कनीयस्"}
-
-
-def compared_head(words: list[Word], i: int) -> Optional[int]:
-    """न अतः पुण्यतरम् दानम्, वीर्याणि अतः परम्: a तसिल् ablative right before a comparative or a word of
-    difference is the standard of comparison of that word (2.3.42, 2.3.29), not an adverb of the verb."""
-    j = i + 1
-    if words[i].form not in ABLATIVE_ADVERB or j >= len(words) or words[j].line != words[i].line \
-            or words[j].in_compound or words[j].morph is None or words[j].morph.kind != "subanta":
-        return None
-    m = words[j].morph
-    names = {m.lemma, m.stem}
-    comparative = any(n.endswith(("तर", "ईयस्")) for n in names if n)
-    return j if comparative or names & DIFFERENCE else None
-
-
 def quote_head(words: list[Word], i: int) -> Optional[int]:
     """इति closes the words quoted before it (इति, a निपात 1.4.57, of the end of what is said or named): it
     goes to their predicate, a finite verb or a nominative kṛt before it in its half-verse (दृष्टा सीता इति),
@@ -231,15 +225,17 @@ def quote_head(words: list[Word], i: int) -> Optional[int]:
 
 
 WITH = {"सह", "साकम्", "सार्धम्", "समम्"}  # 2.3.19 सहयुक्तेऽप्रधाने: they take the तृतीया of the companion
-REACH = 2  # words, as karaka_links.UPAPADA_REACH
 
 
 def companion_head(words: list[Word], i: int) -> Optional[int]:
     """सह परस्त्रिया, तया समम्: सह and its synonyms mark the instrumental beside them as the companion, the
-    subordinate partner of the action (2.3.19). When that instrumental took a role of the verb (beside a passive
-    verb: नरः सह स्त्रिया दृश्यते), the particle goes to it, as the reference attaches it. When licensing already
-    made the instrumental the सम्बन्ध of the particle (सीतया सह गच्छति), the particle governs it and keeps its
-    verb: attaching it to its own dependent would make a cycle."""
+    subordinate partner of the action (2.3.19). When that instrumental took a role of a verb instead (as beside a
+    passive verb, नरः सह स्त्रिया दृश्यते, where it may be read as the agent), the particle goes to it, as the
+    reference attaches it; the voice of the verb is not checked. When licensing already made the instrumental the
+    सम्बन्ध of the particle (सीतया सह गच्छति), the particle governs it and keeps its verb: attaching it to its own
+    dependent would make a cycle."""
+    from mayur.karaka_links import UPAPADA_REACH as REACH
+
     if words[i].form not in WITH:
         return None
     near = [j for j in range(max(0, i - REACH), min(len(words), i + REACH + 1))
@@ -275,8 +271,9 @@ def likewise_head(words: list[Word], i: int) -> Optional[int]:
 
 def correlative_head(words: list[Word], i: int) -> Optional[int]:
     """यदा … संसृजेत तदा … कार्या: the correlative adverb belongs to the main clause, so it goes to the first
-    predicate after it that is not the verb of its relative (यत्तदोर्नित्यसम्बन्धः; 8.1.66 names the relative
-    clause subordinate). यथा कृतयुगे तथा: a relative adverb with no verb before its correlative goes to it."""
+    predicate after it that is not the verb of its relative (यत्तदोर्नित्यसम्बन्धः; 8.1.66 यद्वृत्तान्नित्यम् sets the
+    verb of the relative clause apart, for its accent). यथा कृतयुगे तथा: a relative adverb with no verb before its
+    correlative goes to it."""
     from mayur.vakya_link import CORRELATIVE_ADVERB
 
     form, line = words[i].form, words[i].line
@@ -347,8 +344,8 @@ def copula_head(words: list[Word], i: int) -> Optional[int]:
     return _pick(preds, words, i) if preds else None
 
 
-CLASS_RULES = (compared_head, quote_head, companion_head, likewise_head, correlative_head, contrast_head,
-               connective_head, copula_head)
+CLASS_RULES = (nama_head, compared_head, quote_head, companion_head, likewise_head, correlative_head,
+               contrast_head, connective_head, copula_head)
 
 
 def postposition_objects(words: list[Word], notes: list[str]) -> None:
@@ -360,7 +357,8 @@ def postposition_objects(words: list[Word], notes: list[str]) -> None:
     for i in _particles(words):
         j = i - 1
         if words[i].form not in KARMAPRAVACANIYA or j < 0 or words[j].line != words[i].line or words[j].in_compound \
-                or words[j].morph is None or words[j].morph.kind != "subanta" or words[j].morph.vibhakti != "द्वितीया":
+                or words[j].morph is None or words[j].morph.kind != "subanta" or words[j].morph.vibhakti != "द्वितीया" \
+                or _below(words, i, j):  # (the particle depends on the accusative: no cycle)
             continue
         words[j] = replace(words[j], role="कर्म", head=i)
         notes.append(f"{words[j].form}: द्वितीया with the कर्मप्रवचनीय {words[i].form} (1.4.90, 2.3.8)")
