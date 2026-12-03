@@ -32,12 +32,12 @@ def _head_priority(words: list[Word], i: int, verbs: list[int]) -> float:
         return 0.2  # दृढव्रतस्, पापात्मानस्: an adjective by formation, whatever its last member is
     if m.lemma in FIRST_PERSON | SECOND_PERSON:
         return 4.0  # अस्मद्/युष्मद् never qualify another word
-    cls = lemma_class(m.lemma)
-    nxt = words[i + 1] if i + 1 < len(words) else None
+    cls = (used_as := substantive(words[i])) or lemma_class(m.lemma)  # भूतानि "beings": the use (vakya_head)
+    nxt = words[k] if (k := following(words, i)) is not None else None  # (सस् महा-कपिस्: a compound is one word)
     points = m.lemma in DEMONSTRATIVE and nxt is not None and nxt.line == words[i].line and nxt.morph is not None \
         and not nxt.in_compound and agrees(m, nxt.morph) and nxt.morph.lemma not in PRONOUNS
     to_noun = points and not any(
-        agrees(m, w.morph) for w in words[i + 2:] if w.line == words[i].line and w.morph is not None
+        agrees(m, w.morph) for w in words[k + 1:] if w.line == words[i].line and w.morph is not None
         and not w.in_compound)  # (इदम् पवित्रम् पापघ्नम् पुण्यम्: a list of predicates; इदम् is the subject)
     if not verbs and m.vibhakti == PRATHAMA and m.lemma in PRONOUNS and not to_noun:
         return 3.0  # verbless clause: the pronoun (कस्) is the subject (not कश्चित्, अन्य: they delimit a noun;
@@ -50,10 +50,11 @@ def _head_priority(words: list[Word], i: int, verbs: list[int]) -> float:
         score = min(score, 0.3)  # पञ्च बालकाः: a संख्या (1.1.23) counts the noun it stands with
     if m.lemma in OWN:
         score = 0.05  # तत् स्वम्: "that, his own"
-    if m.krt and cls != "noun":  # (वित्तम्, a noun in its own right, heads यत् वित्तम्); below a demonstrative:
+    if m.krt and not used_as and cls != "noun":  # (वित्तम् "wealth" heads यत् वित्तम्); below a demonstrative:
         score -= 0.6  # चङ्क्रम्यमाणौ तौ, the participle says something of the one तौ points at
     if i > 0 and words[i - 1].in_compound:
         score -= 0.5
+    score = head_bonus(words, i, cls, score, bool(verbs))  # proper names, नाम, a resumed तद् (vakya_head)
     if verbs:
         same = [abs(v - i) for v in verbs if words[v].line == words[i].line]  # tie-breaks only: nearest the
         score -= 0.001 * min(same) if same else 0.01 + 0.0001 * i  # verb in its half-verse, else the first noun
@@ -71,8 +72,8 @@ def _segment(words: list[Word], i: int) -> Optional[int]:
     before = [j for j in line if j < i]
     m = words[i].morph
     if before and m is not None and is_case(m, PRATHAMA) and not karta_agrees(m, words[nxt].morph) \
-            and karta_agrees(m, words[before[-1]].morph):
-        return before[-1]  # वक्ष्यामि अहम्: the subject stands after its verb, as verse allows
+            and karta_agrees(m, words[before[-1]].morph) and not passive_karma(m, words[nxt].morph):
+        return before[-1]  # वक्ष्यामि अहम्: the subject stands after its verb, as verse allows (not रथस् विधीयताम्)
     return nxt
 
 
@@ -136,7 +137,7 @@ def _apart_locatives(words: list[Word], group: list[int]) -> list[list[int]]:
         parts[-1].append(j)
         if j in nouns and j != nouns[-1]:
             parts.append([])
-    return [part for part in parts if part]
+    return pointer_stays(words, [part for part in parts if part])  # लोके ऽस्मिन्: vakya_head
 
 
 def _joined_segment(words: list[Word], line: int, anchor: int) -> Optional[int]:
@@ -499,3 +500,4 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
 from mayur.vakya_nominal import _attach_verbless, _determiner, can_be_subject  # noqa: E402,F401
 from mayur.vakya_clause import _attach_orphans, _connective_head, agent_expressed, line_predicate  # noqa: E402
 from mayur.vakya_genitive import _adjacent_nominal, enclitic_owner, genitive_after  # noqa: E402
+from mayur.vakya_head import following, head_bonus, passive_karma, pointer_stays, substantive  # noqa: E402
