@@ -44,6 +44,13 @@ def analysis_count(m: Morph) -> int:
     for lm, upos, fs, n in _parsed(m.form):
         if lm == want_lemma and ud.feats_agree(want_feats, fs):
             total += n
-        elif upos in ud.INDECLINABLE_UPOS and lm == as_word:
-            total += n
+        elif upos in ud.INDECLINABLE_UPOS and lm == as_word and (m.kind == "avyaya" or not _own_indeclinable(m.form)):
+            total += n  # (not for सहसा as "by strength": the lexicon has the indeclinable itself)
     return total
+
+
+def _own_indeclinable(form: str) -> bool:
+    """``form`` has an indeclinable reading of its own (mayur.lexicon_avyaya), which takes its adverb tokens."""
+    from mayur.lexicon_avyaya import listed
+
+    return listed(form)

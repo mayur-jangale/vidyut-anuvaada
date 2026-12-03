@@ -314,6 +314,10 @@ def _base_padas(form: str) -> tuple[Morph, ...]:
     from mayur.lexicon_closed import closed_forms
 
     found.extend(closed_forms(form))
+    from mayur.lexicon_avyaya import indeclinables
+
+    if not any(m.kind == "avyaya" and m.lemma == form for m in found):
+        found.extend(indeclinables(form))  # शनैस्, सहसा, विना: indeclinables the kosha does not list
     if not any(m.quality >= 2 for m in found):
         from mayur.lexicon_closed import kap_padas
         from mayur.lexicon_dict import dictionary_padas
