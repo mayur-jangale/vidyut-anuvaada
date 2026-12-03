@@ -190,3 +190,89 @@ def test_oblique_stays_with_the_participle_of_its_own_half_verse():
                               ("शंसन्", False, [_shatr("शंसन्", "शंस्")]),
                               ("रामस्", False, [nom("रामस्", "राम", NOM)])]), 2))
     assert _r(r, "सुग्रीवाय") == ("सम्प्रदान", "शंसन्")
+
+
+# What the rules must leave alone (review of the genitive and oblique rules)
+
+def test_salutation_does_not_take_a_dative_of_another_clause():
+    r = _resolve(_lines(hand([("नमस्", False, [nom("नमस्", "नमस्", NOM, N)]),
+                              ("ते", False, [nom("ते", "युष्मद्", DAT, None)]),
+                              ("ब्राह्मणाय", False, [nom("ब्राह्मणाय", "ब्राह्मण", DAT)]),
+                              ("फलम्", False, [nom("फलम्", "फल", ACC, N)]),
+                              ("ददामि", False, [_v("ददामि", "दा", purusha="उत्तमपुरुष")])]), 2))
+    assert _r(r, "ब्राह्मणाय") == ("सम्प्रदान", "ददामि")  # "I give the fruit to the Brahmin", no epithet of ते
+
+
+def test_salutation_does_not_take_a_dative_of_purpose():
+    r = _resolve(hand([("नमस्", False, [nom("नमस्", "नमस्", NOM, N)]),
+                       ("ते", False, [nom("ते", "युष्मद्", DAT, None)]),
+                       ("जगतस्", False, [nom("जगतस्", "जगत्", GEN, N)]),
+                       ("रक्षणाय", False, [replace(nom("रक्षणाय", "रक्षण", DAT, N, krt="ल्युट्"), root="रक्ष्")])]))
+    assert _r(r, "रक्षणाय")[1] != "ते"  # "for the protection of the world": तादर्थ्य, not "you, the protection"
+
+
+def test_alam_names_no_one_saluted():
+    from mayur.karaka import upapada
+
+    assert {lic.role for lic in upapada(avyaya("अलम्"))} == {"सम्बन्ध"}
+    assert {lic.role for lic in upapada(Morph(form="नमस्", lemma="नमस्", kind="avyaya"))} == {"सम्प्रदान"}
+    r = _resolve(hand([("सस्", False, [nom("सस्", "तद्", NOM)]), ("युद्धाय", False, [nom("युद्धाय", "युद्ध", DAT, N)]),
+                       ("अलम्", False, [avyaya("अलम्")])]))
+    assert _r(r, "युद्धाय")[0] != "सम्प्रदान"
+
+
+def test_dative_roots_match_the_lexicon_analyses():
+    from mayur import lexicon
+    from mayur.vakya_genitive import takes_dative
+
+    def finite(form):
+        return next(m for m in lexicon.padas(form) if m.kind == "tinanta")
+    assert takes_dative(finite("धारयति"))  # 1.4.35 धारेरुत्तमर्णः: the causative of धृ
+    assert takes_dative(finite("स्पृहयति"))  # 1.4.36
+    assert takes_dative(finite("ददाति")) and not takes_dative(finite("पचति"))
+
+
+def test_enclitic_dative_takes_the_lexicon_analysis():
+    from mayur import lexicon
+
+    r = _resolve(hand([("शतम्", False, [nom("शतम्", "शत", ACC, N)]),
+                       ("ते", False, [nom("ते", "युष्मद्", GEN, M, quality=1)]),
+                       ("ददामि", False, [_v("ददामि", "दा", purusha="उत्तमपुरुष")])]))
+    w = next(w for w in r.words if w.form == "ते")
+    assert (w.role, w.morph.vibhakti) == ("सम्प्रदान", DAT)
+    assert w.morph in lexicon.padas("ते") and w.proof is None  # the lexicon's चतुर्थी, not a made-up analysis
+
+
+def test_kta_of_present_sense_keeps_its_genitive_agent():
+    r = _resolve(hand([("राज्ञाम्", False, [nom("राज्ञाम्", "राजन्", GEN, vacana="बहुवचन")]),
+                       ("पूजितस्", False, [_kta("पूजितस्", "पूज्")]),
+                       ("ब्राह्मणस्", False, [nom("ब्राह्मणस्", "ब्राह्मण", NOM)]),
+                       ("आगच्छति", False, [_v("आगच्छति", "गम्")])]))
+    assert _r(r, "राज्ञाम्")[1] == "पूजितस्"  # 3.2.188, 2.3.67: "honoured by kings"
+
+
+def test_agent_of_a_kta_with_and_without_the_copula():
+    def clause(*copula):
+        return hand([("रावणस्", False, [nom("रावणस्", "रावण", NOM)]), ("हतस्", False, [_kta("हतस्", "हन्")]),
+                     *copula, ("वीरेण", False, [nom("वीरेण", "वीर", INS)])])
+    bare = _resolve(clause())
+    with_copula = _resolve(clause(("आसीत्", False, [_v("आसीत्", "अस्", "लङ्")])))
+    assert _r(bare, "वीरेण") == _r(with_copula, "वीरेण") == ("कर्ता", "हतस्")  # 2.3.18, 3.4.70
+
+
+def test_instrumental_of_a_kta_of_fearing_is_the_cause():
+    r = _resolve(hand([("सुग्रीवस्", False, [nom("सुग्रीवस्", "सुग्रीव", NOM)]),
+                       ("शङ्कितस्", False, [_kta("शङ्कितस्", "शङ्क्")]),
+                       ("आसीत्", False, [_v("आसीत्", "अस्", "लङ्")]),
+                       ("वीर्येण", False, [nom("वीर्येण", "वीर्य", INS, N)])]))
+    assert _r(r, "वीर्येण") == ("करण", "शङ्कितस्")  # 1.4.25: शङ्कित names the one who fears; the तृतीया is the cause
+
+
+def test_genitive_owning_the_next_genitive_is_no_conjunct():
+    from mayur.vakya_genitive import joined_genitive
+
+    r = _resolve(hand([("पितुस्", False, [nom("पितुस्", "पितृ", GEN)]),
+                       ("पुत्रस्य", False, [nom("पुत्रस्य", "पुत्र", GEN)]),
+                       ("गृहम्", False, [nom("गृहम्", "गृह", NOM, N)]),
+                       ("अस्ति", False, [_v("अस्ति", "अस्")])]))
+    assert joined_genitive(r.words, 0) is None  # no च/वा: पितुस् owns पुत्रस्य ("the father's son's house")

@@ -33,8 +33,11 @@ PARTICIPLES = NISHTHA | LA_ADESHA
 VERBAL_KRT = PARTICIPLES | AVYAYA_KRT | KRTYA
 # The role an उपपदविभक्ति is labelled with. 2.3.16 नमःस्वस्ति… gives the चतुर्थी of the one saluted or
 # blessed (रामाय नमः); the अष्टाध्यायी does not make it a कारक, but the one the salutation is meant for is
-# labelled सम्प्रदान, as the reference sets do (an annotation convention, cf. 1.4.32). Other उपपद cases: सम्बन्ध.
-UPAPADA_ROLE = {P4: "सम्प्रदान"}
+# labelled सम्प्रदान, as the reference sets do (an annotation convention, cf. 1.4.32). Keyed on the words of
+# salutation: अलम् 'enough, a match for', in the same sūtra, names no one (युद्धाय अलम्: सम्बन्ध). Other उपपद
+# cases: सम्बन्ध.
+SALUTATION = frozenset({"नमस्", "स्वस्ति", "स्वाहा", "स्वधा", "वषट्"})
+UPAPADA_ROLE = {w: "सम्प्रदान" for w in SALUTATION}
 
 
 @dataclass(frozen=True)
@@ -143,11 +146,12 @@ def _dedupe(lics: list[Licence]) -> list[Licence]:
 
 
 def upapada(gov: Optional[Morph]) -> list[Licence]:
-    """Cases an indeclinable/adjectival governor (नमस्, सह, विना, तुल्य …) assigns (role सम्बन्ध)."""
+    """Cases an indeclinable/adjectival governor (नमस्, सह, विना, तुल्य …) assigns: role सम्बन्ध, सम्प्रदान for
+    the one saluted (UPAPADA_ROLE)."""
     if gov is None:
         return []
     names = {gov.lemma, gov.form, gov.stem}
-    out = [Licence(UPAPADA_ROLE.get(UPAPADA_WORDS[n][0], "सम्बन्ध"), UPAPADA_WORDS[n][0], UPAPADA_WORDS[n][1],
+    out = [Licence(UPAPADA_ROLE.get(n, "सम्बन्ध"), UPAPADA_WORDS[n][0], UPAPADA_WORDS[n][1],
                    "उपपदविभक्ति") for n in names if n in UPAPADA_WORDS]
     if names & SEPARATION:
         out += [Licence("सम्बन्ध", P3, ("2.3.32",), "उपपदविभक्ति"), Licence("सम्बन्ध", P5, ("2.3.32",), "पक्षे पञ्चमी")]

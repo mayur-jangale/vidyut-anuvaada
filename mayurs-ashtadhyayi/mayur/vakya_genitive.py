@@ -18,7 +18,7 @@ from dataclasses import replace
 from typing import Callable, Optional
 
 from mayur.karaka import NO_GENITIVE
-from mayur.model import Word
+from mayur.model import Morph, Word
 from mayur.shabdabodha import (FEAR, FIRST_PERSON, PRATHAMA, PRONOUNS, SAMBODHANA, SECOND_PERSON, SHASHTHI,
                                is_finite, lemma_class)
 
@@ -49,16 +49,24 @@ def genitive_after(words: list[Word], g: int, group: list[int]) -> Optional[int]
     return j if _noun(words, j) and words[j].morph.vibhakti == SHASHTHI else None
 
 
+# मतिबुद्धिपूजार्थेभ्यश्च (3.2.188): the क्त of roots of thinking, wishing, knowing and honouring has present sense
+# (राज्ञां मतः, इष्टः, बुद्धः, ज्ञातः, विदितः, पूजितः, अर्चितः), and its agent stands in the genitive (2.3.67)
+PRESENT_KTA_ROOTS = frozenset({"मन्", "इष्", "बुध्", "ज्ञा", "विद्", "पूज्", "पूजि", "अर्च्", "अर्चि"})  # (पूजि, अर्चि: चुरादि)
+
+
 def _passed_over(words: list[Word], j: int, over_verb: bool) -> bool:
     """Words a genitive reaches across to its owner: particles, compound members (a compound is reached at
     its final member), an address (it stands outside the clause, 2.3.47 / 8.1.19: नाघम् प्रजेश बालानाम्), with
-    ``over_verb`` a finite verb, and the words that cannot own it (see attach_genitives): a pronoun (तस्य सा
-    प्रिया, धनुषः अहम् अनृणः) and a participle qualifying a noun (अस्य सम्भूतं नेत्रम्, 2.3.69)."""
+    ``over_verb`` a finite verb, and the words that do not own it (see attach_genitives): a pronoun (तस्य सा
+    प्रिया, धनुषः अहम् अनृणः) and a participle qualifying a noun (अस्य सम्भूतं नेत्रम्): 2.3.69 denies such a kṛt
+    the genitive of its agent and object (2.3.65), and the owner the reference sets give is the noun. Not a क्त
+    of present sense (3.2.188), which takes the genitive of its agent (2.3.67: राज्ञां पूजितः ब्राह्मणः)."""
     w = words[j]
     m = w.morph
     return m.kind == "avyaya" or (over_verb and is_finite(m)) or w.in_compound or m.vibhakti == SAMBODHANA \
         or m.lemma in PRONOUNS or (m.krt in NO_GENITIVE and w.role in ("विशेषण", "विधेय") and w.head is not None
-                                   and words[w.head].morph is not None and words[w.head].morph.kind == "subanta")
+                                   and words[w.head].morph is not None and words[w.head].morph.kind == "subanta"
+                                   and not (m.krt == "क्त" and (m.root or "") in PRESENT_KTA_ROOTS))
 
 
 def _adjacent_nominal(words: list[Word], g: int, over_verb: bool = False,
@@ -102,31 +110,57 @@ def _apart(words: list[Word], genitives: list[list[int]]) -> list[list[int]]:
 
 
 # Roots whose action is directed at a सम्प्रदान (a list by the rules' meaning classes, not a rule): giving and
-# telling (1.4.32), रुच्यर्थ (1.4.33), श्लाघ्/ह्नु/स्था/शप् (1.4.34), धारि (1.4.35), स्पृह् (1.4.36), क्रुध् … (1.4.37)
-DATIVE_ROOTS = frozenset({"दा", "यम्", "कथ्", "कथि", "वच्", "ब्रू", "शंस्", "ख्या", "शप्", "श्लाघ्", "ह्नु", "धारि",
-                          "स्पृह्", "रुच्", "क्रुध्", "द्रुह्", "ईर्ष्य्", "असूय्"})
+# telling (1.4.32), रुच्यर्थ (1.4.33), श्लाघ्/ह्नु/शप् (1.4.34), स्पृह (1.4.36: the चुरादि root, स्पृहि in the
+# lexicon), क्रुध् … (1.4.37); and the causative of धृ, धारि 'owe' (1.4.35 धारेरुत्तमर्णः), matched on
+# bridge.base_root (धृ) with bridge.is_causative
+DATIVE_ROOTS = frozenset({"दा", "यम्", "कथ्", "कथि", "वच्", "ब्रू", "शंस्", "ख्या", "शप्", "श्लाघ्", "ह्नु",
+                          "स्पृह्", "स्पृहि", "रुच्", "क्रुध्", "द्रुह्", "ईर्ष्य्", "असूय्"})
+CAUSATIVE_DATIVE_ROOTS = frozenset({"धृ"})
+
+
+def takes_dative(m: Morph) -> bool:
+    """The verb ``m`` is of a root that DATIVE_ROOTS lists (its base root; for धारि the causative of धृ)."""
+    from mayur import bridge
+
+    root = bridge.base_root(m)
+    return root in DATIVE_ROOTS or (root in CAUSATIVE_DATIVE_ROOTS and bridge.is_causative(m))
 
 
 def dative_enclitic(words: list[Word], g: int, verb: Optional[int]) -> bool:
     """सुकृतेनापि ते शपे: ते/मे (8.1.22 तेमयावेकवचनस्य) and वः/नः (8.1.21) are the षष्ठी and the चतुर्थी alike.
     With no noun before it to own it, beside a verb of its half-verse that takes a सम्प्रदान (DATIVE_ROOTS) and
     has none yet, it is that verb's सम्प्रदान (1.4.32, 2.3.13)."""
-    from mayur import bridge
-
     w = words[g]
     if w.form not in ENCLITIC_PRONOUN or verb is None or enclitic_owner(words, g) is not None:
         return False
     v = words[verb]
-    if v.line != w.line or not is_finite(v.morph) or bridge.base_root(v.morph) not in DATIVE_ROOTS:
+    if v.line != w.line or not is_finite(v.morph) or not takes_dative(v.morph) or _dative_analysis(w) is None:
         return False
     return not any(o.head == verb and o.role == "सम्प्रदान" for o in words)
 
 
-def _as_dative(word: Word, verb: int) -> Word:
+def _dative_analysis(word: Word) -> Optional[Morph]:
+    """The lexicon's चतुर्थी analysis of the enclitic (same lemma and number): among the word's analyses, else
+    from the lexicon (a reading built from other sources may hold the षष्ठी alone). None when there is none."""
     m = word.morph
-    k = next((k for k, a in enumerate(word.analyses) if a.vibhakti == "चतुर्थी" and a.lemma == m.lemma), None)
-    analyses = word.analyses if k is not None else word.analyses + [replace(m, vibhakti="चतुर्थी")]
-    return replace(word, analyses=analyses, chosen=len(word.analyses) if k is None else k, role="सम्प्रदान", head=verb)
+
+    def fits(a: Morph) -> bool:
+        return a.vibhakti == "चतुर्थी" and a.lemma == m.lemma and a.vacana == m.vacana
+    found = next((a for a in word.analyses if fits(a)), None)
+    if found is None:
+        from mayur import lexicon
+
+        found = next((a for a in lexicon.padas(word.form) if fits(a)), None)
+    return found
+
+
+def _as_dative(word: Word, verb: int) -> Word:
+    """The enclitic read as the चतुर्थी (its lexicon analysis, ``_dative_analysis``), सम्प्रदान of ``verb``. A proof
+    made for the षष्ठी is dropped, so that the gate proves the analysis now chosen."""
+    a = _dative_analysis(word)
+    k = word.analyses.index(a) if a in word.analyses else len(word.analyses)
+    analyses = word.analyses if k < len(word.analyses) else word.analyses + [a]
+    return replace(word, analyses=analyses, chosen=k, role="सम्प्रदान", head=verb, proof=None)
 
 
 def attach_genitives(words: list[Word], genitives: list[list[int]], verb_of: Callable[[int], Optional[int]]) -> None:

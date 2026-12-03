@@ -2,7 +2,8 @@
 (part of mayur.vakya; ``oblique_governors`` is run by assign_roles after the nominal clauses are built).
 
 1. ``own_line_verbal``: सुग्रीवाय … शंसन् — an oblique कारक followed in its half-verse by a verbal form that
-   takes कारक (absolutive, infinitive, participle: 3.4.67 कर्तरि कृत्) stays with it.
+   names an action (absolutive, infinitive, participle: 1.4.23 कारके, a कारक is so with respect to a क्रिया)
+   stays with it.
 2. ``attach_unlinked``: a कारक is named only with respect to an action (1.4.23 कारके), so one left without a
    governor because its half-verse has no verbal belongs to an action of the verse: दशमे अहनि … ।
    अवर्तत … — the nearest verbal form.
@@ -10,10 +11,12 @@
    the कर्म (3.4.70 तयोरेव कृत्यक्तखलर्थाः), so the agent is not expressed (2.3.1 अनभिहिते) — युद्धशौण्डेन … हतः.
    Not with the क्त of a root of motion or an intransitive root, which may express the agent itself (3.4.72
    गत्यर्थाकर्मक…: कर्मणा तुष्टम्, सुग्रीवेण समागतः), nor with a क्त of being furnished or parted (युक्त, हीन:
-   vakya.FURNISHED), whose तृतीया is the means.
+   vakya.FURNISHED), whose तृतीया is the means, nor with a क्त of a root of fearing (1.4.25 भीत्रार्थानाम्: शङ्कित
+   'apprehensive', भीत 'afraid' name the one who fears), whose तृतीया is the cause (2.3.23 हेतौ). It is run
+   again after step 4, so a क्त takes its agent alike with and without the copula.
 4. ``copula_obliques``: सुग्रीवः शङ्कितः आसीत् … राघवे — with अस् / भू as copula and a कृत् predicate the action
    is the कृत्'s (शङ्क्); the copula states only being (सत्ता), so the oblique कारक of the clause are the कृत्'s.
-5. ``salutation``: नमस्, स्वस्ति … (2.3.16) with a dative अस्मद् / युष्मद् — see that function.
+5. ``salutation``: नमस्, स्वस्ति … (2.3.16) with a dative अस्मद् / युष्मद् in its half-verse — see that function.
 
 ``nearer_verbal`` is used by vakya.assign_roles for the तृतीया. Where several governors are allowed, taking
 the nearest is a choice, not a rule.
@@ -24,6 +27,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Optional
 
+from mayur.karaka import BHAVA_KRT, SALUTATION
 from mayur.model import Word
 from mayur.shabdabodha import COPULA, PRATHAMA, is_case, is_finite
 
@@ -31,7 +35,6 @@ OBLIQUE_KARAKA = ("करण", "सम्प्रदान", "अपादा�
 VERBAL_ROLES = ("क्रिया", "पूर्वकालक्रिया", "तुमर्थ")
 PREDICATE_KRT = {"क्त", "क्तवतु", "शतृ", "शानच्", "तव्य", "अनीयर्", "यत्", "ण्यत्", "क्यप्"}
 OWN_KARAKA_KRT = {"क्त्वा", "ल्यप्", "तुमुन्", "शतृ", "शानच्", "चानश्", "क्तवतु", "क्वसु", "कानच्", "तृच्", "णिनि"}
-SALUTATION = {"नमस्", "स्वस्ति", "स्वाहा", "स्वधा", "वषट्"}  # 2.3.16 (closed list; अलम् 'enough' names no one)
 PERSONAL = {"अस्मद्", "युष्मद्"}
 
 
@@ -40,7 +43,8 @@ def oblique_governors(words: list[Word], notes: list[str]) -> None:
     own_line_verbal(words, notes)
     attach_unlinked(words, notes)
     kta_agents(words, notes)
-    copula_obliques(words, notes)  # (after 3: वीर्येण शङ्कितः आसीत्, a state of the subject, keeps its करण)
+    copula_obliques(words, notes)
+    kta_agents(words, notes)  # (again: the obliques the copula handed to its क्त predicate)
     salutation(words, notes)
 
 
@@ -52,9 +56,9 @@ def nearer_verbal(words: list[Word], i: int, near: Optional[int], kta: Optional[
 
 
 def own_line_verbal(words: list[Word], notes: list[str]) -> None:
-    """सुग्रीवाय च तत्सर्वं शंसन्: an oblique कारक followed in its half-verse by a verbal form of its own stays with
-    the nearest such form, as the clause rules chose it (vakya._line_verbal); it is not handed to the predicate
-    of the verbless clause or to a verb of another half-verse. Only a form after the word counts (कुक्कुटेन
+    """सुग्रीवाय च तत्सर्वं शंसन्: an oblique कारक followed in its half-verse by a verbal form of its own goes to
+    the nearest such form, when the governor it has is no finite verb: the predicate of a verbless clause or a
+    form of another half-verse (a finite verb keeps its कारक). Only a form after the word counts (कुक्कुटेन
     आगत्य … शरीरे … कृतः: the कारक stands before its governor, the order of prose). In place."""
     for i, w in enumerate(words):
         h = w.head
@@ -83,7 +87,7 @@ def attach_unlinked(words: list[Word], notes: list[str]) -> None:
 
 def kta_agents(words: list[Word], notes: list[str]) -> None:
     """A तृतीया governed by a क्त is its agent (2.3.18, 3.4.70), save the exceptions of the module doc."""
-    from mayur.karaka_rules import GATI_AKARMAKA
+    from mayur.karaka_rules import BHI_ARTHA, GATI_AKARMAKA
     from mayur.vakya import FURNISHED
     from mayur.vakya_clause import AKARMAKA
 
@@ -92,7 +96,7 @@ def kta_agents(words: list[Word], notes: list[str]) -> None:
         if w.role != "करण" or h is None or w.in_compound or w.morph is None or w.morph.vibhakti != "तृतीया":
             continue
         m = words[h].morph
-        if m is None or m.kind != "subanta" or m.krt != "क्त" or (m.root or "") in GATI_AKARMAKA | AKARMAKA \
+        if m is None or m.kind != "subanta" or m.krt != "क्त" or (m.root or "") in GATI_AKARMAKA | AKARMAKA | BHI_ARTHA \
                 or (m.stem or words[h].form).startswith(FURNISHED):
             continue
         words[i] = replace(w, role="कर्ता")
@@ -125,8 +129,12 @@ def copula_obliques(words: list[Word], notes: list[str]) -> None:
 def salutation(words: list[Word], notes: list[str]) -> None:
     """तुभ्यं सर्वात्मने नमः: with नमस्, स्वस्ति … (2.3.16) the one saluted is one person; when a dative अस्मद् /
     युष्मद् names him, it is the सम्प्रदान of the salutation (karaka.UPAPADA_ROLE) and the other datives of its
-    number in the verse are his epithets (समानाधिकरण: विशेषण of the pronoun, which has no gender of its own).
-    The reading of the datives as one person follows the reference sets' convention. In place."""
+    number in its clause are his epithets (समानाधिकरण: विशेषण of the pronoun, which has no gender of its own).
+    The clause is the pronoun's half-verse with a verbless half-verse that joins it (anvaya.regions: अव्यक्ताय च
+    महते … । … तुभ्यं सर्वात्मने नमः), not a half-verse with a verb of its own. Only datives not yet linked
+    elsewhere (no head, or the salutation or the pronoun as head) are taken, and not a verbal noun, whose dative
+    is the purpose (जगतः रक्षणाय: तादर्थ्य). The reading of the datives as one person follows the reference sets'
+    convention. In place."""
     said = [k for k, w in enumerate(words) if not w.in_compound and w.morph is not None
             and {w.morph.lemma, w.form, w.morph.stem} & SALUTATION]
     pron = [k for k, w in enumerate(words) if not w.in_compound and w.morph is not None and w.morph.lemma in PERSONAL
@@ -134,10 +142,22 @@ def salutation(words: list[Word], notes: list[str]) -> None:
     if not said or len(pron) != 1:
         return
     p = pron[0]
-    words[p] = replace(words[p], role="सम्प्रदान", head=min(said, key=lambda k: abs(k - p)))
-    for j, w in enumerate(words):
-        m = w.morph
-        if j != p and not w.in_compound and m is not None and m.kind == "subanta" and m.vibhakti == "चतुर्थी" \
-                and m.vacana == words[p].morph.vacana:
-            words[j] = replace(w, role="विशेषण", head=p)
-            notes.append(f"{w.form}: epithet of {words[p].form}, the one saluted (2.3.16)")
+    s = min(said, key=lambda k: abs(k - p))
+    words[p] = replace(words[p], role="सम्प्रदान", head=s)
+    clause = _clause_lines(words, words[p].line)
+    datives = {j for j, w in enumerate(words) if j != p and not w.in_compound and w.morph is not None
+               and w.morph.kind == "subanta" and w.morph.vibhakti == "चतुर्थी" and w.line in clause
+               and w.morph.vacana == words[p].morph.vacana and (w.morph.krt or "") not in BHAVA_KRT}
+    for j in sorted(datives):  # (a dative qualifying another of them is taken with it)
+        if words[j].head in (None, s, p) or words[j].head in datives:
+            words[j] = replace(words[j], role="विशेषण", head=p)
+            notes.append(f"{words[j].form}: epithet of {words[p].form}, the one saluted (2.3.16)")
+
+
+def _clause_lines(words: list[Word], line: int) -> set[int]:
+    """The half-verses of the clause region of ``line`` (vakya's map: a verbless half-verse joins its neighbour)."""
+    from mayur.anvaya import quoted, regions
+    from mayur.shabdabodha import agrees
+
+    region = regions(words, [k for k, w in enumerate(words) if is_finite(w.morph) and not quoted(words, k)], agrees)
+    return {ln for ln, r in region.items() if r == region[line]}
