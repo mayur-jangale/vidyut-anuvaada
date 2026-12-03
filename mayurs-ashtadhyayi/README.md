@@ -142,7 +142,7 @@ scored separately because the corpus itself is not consistent about splitting le
 | The same 46 sentences: readable English equal to the hand-written one (articles ignored). The English rules were tuned on these sentences, so this is not an independent score | 45/46 | `python eval/eval_simple.py` |
 | 120 everyday lines the rules were not tuned on (40 prose sentences, 40 well-known verse lines, 40 sandhi-heavy lines; written by Claude, not human-verified): split right as first choice / right split among the kept readings | 110/120, 118/120 | `python eval/eval_everyday.py` |
 | The same 120: every lemma right / every grammar tag right (per line) | 97/120, 93/120 | `python eval/eval_everyday.py` |
-| The same: every listed role and head right (prose 29/40, verse lines 11/35, sandhi-heavy 18/34) | 58/109 | `python eval/eval_everyday.py` |
+| The same: every listed role and head right (prose 29/40, verse lines 11/35, sandhi-heavy 19/34) | 59/109 | `python eval/eval_everyday.py` |
 | The same: status `verified` | 115/120 | `python eval/eval_everyday.py` |
 | `श्वेतो धावति` | both `श्वेतः धावति` and `श्वा इतः धावति` are returned, each proof-verified | `mayur analyze "श्वेतो धावति"` |
 
@@ -157,10 +157,10 @@ out of tuning altogether.
 
 | Measure | Rāmāyaṇa 1.41–79 (tuning) | 60 verses, other books (tuning) | 40 verses, other books (validation) |
 |---|---|---|---|
-| Role right, whole pipeline from raw text | 353/435 = 81.1% | 586/763 = 76.8% | 384/510 = 75.3% |
-| Head right, whole pipeline | 323/435 = 74.3% | 480/763 = 62.9% | 302/510 = 59.2% |
-| Role right when the corpus's split and grammar are given | 372/451 = 82.5% | 612/795 = 77.0% | 411/523 = 78.6% |
-| Head right when the corpus's split and grammar are given | 351/451 = 77.8% | 538/795 = 67.7% | 325/523 = 62.1% |
+| Role right, whole pipeline from raw text | 380/435 = 87.4% | 623/765 = 81.4% | 390/510 = 76.5% |
+| Head right, whole pipeline | 358/435 = 82.3% | 559/765 = 73.1% | 305/510 = 59.8% |
+| Role right when the corpus's split and grammar are given | 399/451 = 88.5% | 658/795 = 82.8% | 416/523 = 79.5% |
+| Head right when the corpus's split and grammar are given | 395/451 = 87.6% | 634/795 = 79.7% | 335/523 = 64.1% |
 | Compound type right when the split is given | 59/60 = 98.3% | 95/111 = 85.6% | 56/71 = 78.9% |
 | Agreement of two annotation passes with each other (roles / heads) | 98% / 99% | 89% / 87% | not annotated twice |
 
@@ -170,6 +170,16 @@ last round these read 182/215 = 84.7% and 158/215 = 73.5%: those rules raised ev
 validation number and the everyday set, and lowered this held-out set by about one point on roles
 and two on heads. They were kept on the strength of the validation set; which of them costs the
 held-out links was not examined, so that these verses stay unseen.
+
+The role and head rows were re-taken after the sentence-structure round of 2026-12-03 (heads of agreeing
+groups, predicate against attribute, genitives and obliques, indeclinables, clause links); the held-out
+Rāmāyaṇa 1.1–20 line above was not re-taken in that round. The validation column was taken before the
+round's last change (the genitive of a word of selection, 2.3.41, and an enclitic in a genitive phrase),
+which repaired three dev300b words and gained one tuning head; the validation set was not run again. On
+the validation set, with the split given, the clause-link rules (vakya_object, vakya_clause, vakya_link)
+together cost 2 roles and gain 1 head (418/523 and 334/523 without them); which of them costs the roles
+was narrowed down but not found: not the intransitive क्त rule, the verbless-kṛt rule or the
+compound-final kṛt rule.
 
 `python eval/eval_roles.py --claude <file> [--gold-words]`, `python eval/eval_compounds.py --claude <file> [--gold-words]`.
 
