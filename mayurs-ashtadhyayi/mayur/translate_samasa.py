@@ -56,7 +56,8 @@ def _p(text: str, idx: Optional[int] = None, sep: str = " ") -> Piece:
 
 
 def _agent_noun(text: str) -> bool:
-    return text.endswith(("er", "or", "ist")) and " " not in text
+    """"knower", "knowers": an agent noun takes its object with "of"."""
+    return text.endswith(("er", "or", "ist", "ers", "ors", "ists")) and " " not in text
 
 
 def _doing(text: str) -> bool:
@@ -92,8 +93,8 @@ class SamasaMixin:
     def quality(self, i: int) -> bool:
         """The word names a quality (प्रिय "dear", निपुण "skilled"), not a thing, a number or an action."""
         m, g = self.words[i].morph, (self.words[i].gloss or "").lower()
-        if m is None or m.krt or not g or " " in g or g in NUMERALS:
-            return False
+        if m is None or m.krt or not g or " " in g or g in NUMERALS or self.gloss_kind(i) == "noun":
+            return False  # वेग "speed" is a noun, though it ends like a participle
         return g in ADJ_FIRST or g.endswith(ADJ_ENDINGS) or self.gloss_kind(i) == "adj"
 
     def gloss_kind(self, i: int) -> str:

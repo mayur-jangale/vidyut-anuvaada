@@ -116,10 +116,16 @@ class DeterminerMixin:
         if m is None or m.lemma not in INDEFINITE:
             return ""
         neg = self.negated(i)
-        if self.role(i) == "विशेषण" or m.vacana == "बहुवचन":
-            return "any" if neg else "some"
+        if (self.role(i) == "विशेषण" and not self.pronoun_head(i)) or m.vacana == "बहुवचन":
+            return "any" if neg else "some"  # "some men"; with a pronoun for its head it stands alone: यत् किंचित्
         thing = m.linga == "नपुंसकलिङ्ग"
         return ("anything" if thing else "anyone") if neg else ("something" if thing else "someone")
+
+    def pronoun_head(self, i: int) -> bool:
+        """True when the head of word ``i`` is a pronoun (यद्, तद्, किम्), before which no determiner stands."""
+        h = self.words[i].head
+        hm = self.words[h].morph if h is not None and 0 <= h < len(self.words) else None
+        return hm is not None and english.is_pronoun(hm.lemma)
 
     def vipsa_partner(self, i: int) -> Optional[int]:
         """The word that repeats noun ``i`` next to it (मासि मासि), or None (8.1.4 नित्यवीप्सयोः)."""
@@ -133,8 +139,13 @@ class DeterminerMixin:
                 o = self.words[j]
                 if o.form == w.form and o.gloss == w.gloss and o.morph is not None and o.morph.lemma == m.lemma \
                         and o.morph.vibhakti == m.vibhakti and not o.in_compound and o.compound is None:
-                    return j
+                    return None if self.has_dependents(i) or self.has_dependents(j) else j
         return None
+
+    def has_dependents(self, i: int) -> bool:
+        """True when word ``i`` has a dependent not yet said: महति गृहे गृहे keeps "in great house in house", not
+        "in house after house great"."""
+        return any(c not in self.used for c in self.children.get(i, []))
 
     def vipsa_pieces(self, i: int, j: int) -> list[Piece]:
         """"month after month": the repeated noun, each word aligned to its own rendering."""
@@ -185,12 +196,30 @@ class DeterminerMixin:
         """The supplied head of a plural adjective or participle used as a noun ("[those] learned"), else ''."""
         w = self.words[i]
         m = w.morph
-        if not self.stands_alone(i) or m.vacana not in _PLURAL or self.members(i) or self.krt_noun(i):
+        if not self.stands_alone(i) or m.vacana not in _PLURAL or self.members(i) or self.krt_noun(i) \
+                or self.own_noun(i):
             return ""
         verbal = bool(m.krt) and w.gloss_source != "own"  # the gloss is the root's: "bewildered", not "son"
         if (verbal and m.krt in _PARTICIPLES) or (not verbal and adjective_gloss(w.gloss, m.lemma)):
             return supplied_head(m.vacana)
         return ""
+
+    def said_of_noun(self, i: int) -> bool:
+        """An adjective or participle with its own noun hanging on it (योधेषु विमुखेषु): its number is the
+        noun's, so it is not made plural ("averse", not "averses")."""
+        w = self.words[i]
+        m = w.morph
+        if m is None or not w.gloss or not self.own_noun(i):
+            return False
+        return m.krt in _PARTICIPLES or adjective_gloss(w.gloss, m.lemma)
+
+    def own_noun(self, i: int) -> bool:
+        """True when a nominal in the same case hangs on word ``i`` (अमात्येषु भिन्नेषु, an absolute construction):
+        the adjective is said of that noun and stands for no other."""
+        m = self.words[i].morph
+        return any(self.role(c) not in ("विशेषण", "अव्यय") and self.words[c].morph is not None
+                   and self.words[c].morph.kind == "subanta" and self.words[c].morph.vibhakti == m.vibhakti
+                   for c in self.children.get(i, []))
 
     def compound_owner(self, i: int, mem: list[int]) -> list[Piece]:
         """[('my', member)] when the one member before ``i`` in a तत्पुरुष is अस्मद् / युष्मद् (मत्कोप "my anger")."""
@@ -256,11 +285,12 @@ class DeterminerMixin:
         return nouns[0] if len(nouns) == 1 else self.agreeing_neighbour(i)
 
     def agreeing_neighbour(self, i: int) -> Optional[int]:
-        """A common noun next to the demonstrative ``i`` with the same head, role, case, number and gender
-        (स शब्दः, both subjects of one verb): the two name one thing, "that sound"; else None."""
+        """A common noun next to the demonstrative subject ``i`` with the same head, case, number and gender (स
+        शब्दः, both subjects of one verb): the two name one thing, "that sound"; else None. Only the nominative
+        subject: two objects of one verb are two things (1.4.51 अकथितं च: तं ग्रामं नयति "leads him to the village")."""
         m = self.words[i].morph
         h = self.words[i].head
-        if h is None or not 0 <= h < len(self.words):
+        if h is None or not 0 <= h < len(self.words) or self.role(i) != "कर्ता" or m.vibhakti != "प्रथमा":
             return None
         for k in (i - 1, i + 1):
             if not 0 <= k < len(self.words) or k in self.used or self.words[k].head != h:
@@ -285,7 +315,8 @@ class DeterminerMixin:
                 continue
             body = self.np(x) if self.role(x) == "विशेषण" else self.case_phrase(x)
             rest += ([_p(",", None, "")] + body) if body else []
-        body = [_p(dem, i)] + self.np(k)
+        self.dem_of[k] = _p(dem, i)  # np_body of the noun puts it first and a possessive after: "that son of his"
+        body = self.np(k)
         return conn + body + (rest + [_p(",", None, "")] if rest else [])
 
     def unglossed_name(self, k: int, i: int) -> list[Piece]:
@@ -308,13 +339,21 @@ class DeterminerMixin:
         head = [_p(supplied_head(self.words[i].morph.vacana))]
         return ([], head) if ed else (head, [])
 
-    def with_adjective_head(self, i: int, dems: list[Piece], adjs: list[Piece]) -> list[Piece]:
+    def with_adjective_head(self, i: int, dems: list[Piece], adjs: list[Piece], poss=()) -> list[Piece]:
         """The qualifiers of a plural adjective used as a noun with its bracketed head before them, after a
-        quantifier: "[those] wicked", "all [those] learned"; unchanged when a demonstrative heads it."""
-        made = "" if dems else self.adjective_head(i)
+        quantifier: "[those] wicked", "all [those] learned"; unchanged when a demonstrative heads it, or a
+        possessive (the head then follows: ``owned_head``)."""
+        made = "" if dems or poss else self.adjective_head(i)
         if not made:
             return adjs
         k = 0
         while k < len(adjs) and (adjs[k][0] in QUANTIFIERS or adjs[k][0] in CONNECTIVES):
             k += 1  # "and all [those] learned"
         return adjs[:k] + [_p(made)] + adjs[k:]
+
+    def owned_head(self, i: int, dems: list[Piece], poss: list[Piece]) -> list[Piece]:
+        """The bracketed head after a plural adjective used as a noun that a possessive owns: मम प्रियाः "my dear
+        [ones]", never "my [those] dear"; [] otherwise."""
+        if dems or not poss or not self.adjective_head(i):
+            return []
+        return [_p("[ones]" if self.words[i].morph.vacana == "बहुवचन" else "[two]")]

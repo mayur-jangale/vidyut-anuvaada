@@ -26,15 +26,10 @@ Piece = tuple[str, Optional[int], str]  # (text, word index or None, separator b
 
 _PREP = {"करण": "by", "सम्प्रदान": "to", "अपादान": "from", "अधिकरण": "in", "सम्बन्ध": "of"}
 _CONNECTIVES = {"and", "but", "or", "then", "now", "thus", "if", "when", "so", "as"}
-_NEGATIONS = {"not", "no"}
 _NO_PLURAL = {"all", "this", "that", "other", "much", "many", "one", "who", "which"}
-_MODAL = {"लृट्": "will", "लुट्": "will", "विधिलिङ्": "should", "आशीर्लिङ्": "may", "लृङ्": "would",
-          "लेट्": "shall"}
-_PAST = {"लिट्", "लङ्", "लुङ्"}
-_PASSIVE = {"कर्मणि", "भावे"}
-_LIKE = {"सदृश", "सम", "तुल्य"}  # take their standard in the instrumental/genitive: "like X", "equal to X"
-_TO = {"सम", "तुल्य"}
 _AGENT_KRT = {"तृच्", "तृन्", "तृ"}
+
+
 def _p(text: str, idx: Optional[int] = None, sep: str = " ") -> Piece:
     return (text, idx, sep)
 
@@ -53,6 +48,7 @@ class _Renderer(NounPhraseMixin, DeterminerMixin, BahuvrihiMixin, CompoundMixin,
         self.used: set[int] = set()
         self.acc: set[int] = set()
         self.shared: set[int] = set()  # verbs that take the subject of the verb before them (translate_coord)
+        self.dem_of: dict[int, Piece] = {}  # a noun's demonstrative pronoun, said as its determiner (translate_det)
         self.npi: dict[int, tuple[str, str]] = {}  # an indefinite under negation: (English, slot), see translate_polarity
         self.children: dict[int, list[int]] = {}
         for i in order:
@@ -145,8 +141,8 @@ class _Renderer(NounPhraseMixin, DeterminerMixin, BahuvrihiMixin, CompoundMixin,
                 return g
         if g[:1].isupper() and m.vacana == "बहुवचन" and " " not in g:
             return name_plural(g)
-        if self.adjective_head(i):
-            return g  # "[those] learned": the bracketed head carries the number
+        if self.adjective_head(i) or self.said_of_noun(i):
+            return g  # "[those] learned": the bracketed head (or the adjective's own noun) carries the number
         if (w.role in ("विशेषण", "विधेय") or g[:1].isupper() or g in _NO_PLURAL or " of " in g
                 or m.vacana not in ("बहुवचन", "द्विवचन") or (g.endswith("s") and not g.endswith("ss"))):
             return g

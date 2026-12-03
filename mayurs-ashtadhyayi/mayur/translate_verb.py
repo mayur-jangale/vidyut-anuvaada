@@ -25,9 +25,16 @@ INTRANSITIVE = frozenset({"arise", "depend", "die", "sleep", "sit", "stand", "dw
                           "bloom", "thrive", "prosper", "flourish", "resound", "sparkle", "glow", "spring",
                           "result", "succeed", "grieve", "despair", "sprout", "set out", "go out", "come out"})
 _ADJ_KINDS = {"adj"}
+# verbs of feeling or condition: their क्त is a state the subject comes into ("became angry")
+STATE_ROOTS = frozenset({"क्रुध्", "कुप्", "भी", "त्रस्", "विज्", "तुष्", "प्री", "हृष्", "मुद्", "नन्द्", "स्मि", "लज्ज्",
+                         "शुच्", "मुह्", "खिद्", "श्रम्", "क्लम्", "तृप्", "शम्", "क्षुभ्", "व्यथ्", "दृप्", "मद्", "ग्लै",
+                         "सद्", "पॄ", "पूर्", "रुष्", "लुभ्"})
 _RELATIVE = frozenset({"यद्"})
 _CONDITION = frozenset({"यदि", "चेत्", "चेद्", "यदा"})
 _QUESTION = frozenset({"किम्", "क"})
+_CORRELATIVE = frozenset({"तद्"})
+_NEGATORS = frozenset({"न", "मा", "नहि", "नैव", "नो"})
+_INDEFINITE_PARTICLES = frozenset({"अपि", "चित्", "चिद्", "चन"})
 
 
 def _p(text: str, idx: Optional[int] = None, sep: str = " ") -> Piece:
@@ -144,11 +151,40 @@ class VerbMixin:
         if lak != "विधिलिङ्":
             return MODAL.get(lak, "")
         m = self.words[v].morph
-        if self._clause_has(v, _RELATIVE) or self.condition_of(v):
+        if self.relative_clause(v) or self.condition_of(v):
             return "would"
-        if m.purusha not in ("उत्तमपुरुष", "मध्यमपुरुष") and self._clause_has(v, _QUESTION):
+        if m.purusha not in ("उत्तमपुरुष", "मध्यमपुरुष") and self.asks(v):
             return "could"
         return "should"
+
+    def relative_clause(self, v: int) -> bool:
+        """True when verb ``v`` is the verb of a relative clause: a यद् form stands in its clause, and ``v`` hangs on
+        another verb, or the यद् form is its own argument and no तद् correlative stands beside it. A यद् that only
+        qualifies an argument makes a verbless relative clause inside a main one: यत् सत्यं तत् वदेत् "should speak
+        that which is true"."""
+        if not self._clause_has(v, _RELATIVE):
+            return False
+        head = self.words[v].head
+        if head is not None and 0 <= head < len(self.words):
+            return True
+        own = any(self.words[k].morph is not None and self.words[k].morph.lemma in _RELATIVE
+                  for k in self.children.get(v, []))
+        return own and not self._clause_has(v, _CORRELATIVE)
+
+    def asks(self, v: int) -> bool:
+        """True when the clause of ``v`` is a question: a किम् / क form, not indefinite (किमपि, कश्चित्: followed by
+        अपि / चित् / चन), in a clause without न or मा (a negated clause is an injunction, not a question)."""
+        words = self.clause_words(v)
+        if any(self.words[k].form in _NEGATORS or (self.words[k].morph is not None
+                                                   and self.words[k].morph.lemma in _NEGATORS) for k in words):
+            return False
+        return any(self.words[k].morph is not None and self.words[k].morph.lemma in _QUESTION
+                   and not self.indefinite_particle(k) for k in words)
+
+    def indefinite_particle(self, k: int) -> bool:
+        """True when अपि / चित् / चन / चिद् follows the interrogative ``k`` or hangs on it (किमपि "anything")."""
+        after = [k + 1] if k + 1 < len(self.words) else []
+        return any(self.words[j].form in _INDEFINITE_PARTICLES for j in after + self.children.get(k, []))
 
     def condition_of(self, v: int) -> bool:
         """True when an optative clause of supposition (relative or with यदि / चेत् / यदा) hangs on verb ``v``."""
@@ -219,16 +255,20 @@ class VerbMixin:
         kids = self.children.get(v, [])
         preds = [k for k in kids if self.role(k) == "विधेय"]
         preds += [c for k in kids if self.role(k) == "कर्ता" for c in self.children.get(k, []) if self.role(c) == "विधेय"]
-        return "become" if any(self.adjectival(k) for k in preds) else g
+        return "become" if any(self.state_predicate(k) for k in preds) else g
 
-    def adjectival(self, k: int) -> bool:
-        """True for a participle, or a word the drafted gloss table marks as an adjective."""
+    def state_predicate(self, k: int) -> bool:
+        """True for a predicate one comes into: an adjective of the drafted gloss table (महान् "great") or the क्त of
+        a verb of feeling or condition (क्रुद्ध "angry", भीत "afraid", तुष्ट "pleased"); another participle stays
+        with "was" (भग्नः अभवत् "was broken")."""
         km = self.words[k].morph
         if km is None or km.kind != "subanta":
             return False
+        if km.krt:
+            return km.krt == "क्त" and bridge.base_root(km) in STATE_ROOTS
         draft = gloss._draft()  # read only: lemma -> [gloss, kind]
         row = draft.get(km.lemma) or draft.get(km.stem or "") or ["", ""]
-        return bool(km.krt) or row[1] in _ADJ_KINDS
+        return row[1] in _ADJ_KINDS
 
     def lexical_participle(self, i: int) -> bool:
         """True when the gloss of participle ``i`` is its stem's own sense as a word (वित्त "wealth", वात "wind",

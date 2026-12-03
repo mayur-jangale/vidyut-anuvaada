@@ -18,7 +18,7 @@ from typing import Callable, Optional
 from . import english
 from .fluent_checks import Failure, Rendering, check_supplied, run_checks, unrendered
 from .fluent_more import coordination, drop_particles, questions, unglossed  # noqa: F401  (rules of RULES)
-from .fluent_tok import PUNCT, Tok, _is_name, _pronoun, _w
+from .fluent_tok import PUNCT, Tok, _asked_with_do, _is_name, _pronoun, _sentence_start, _w
 from .model import Alignment, Reading, Word
 from .translate_polarity import is_comparative
 from .translate_words import KRT_NOUNS
@@ -70,13 +70,6 @@ def render(toks: list[Tok]) -> tuple[str, list[Alignment]]:
             spans.append(Alignment(t.word, len(out), len(out) + len(t.text)))
         out += t.text
     return out, spans
-
-
-def _sentence_start(toks: list[Tok], i: int) -> int:
-    k = i
-    while k > 0 and toks[k - 1].text not in (".", "?", "!", ";"):
-        k -= 1
-    return k
 
 
 # ---------------------------------------------------------------- rules
@@ -158,7 +151,8 @@ def verb_agreement(toks, reading):
         before = toks[i - 1].text.lower() if i else ""
         if m and m.kind == "tinanta" and m.lakara == "लट्" and m.purusha == "प्रथमपुरुष" and m.vacana == "एकवचन" \
                 and w.gloss and t.text.lower() == english.base(w.gloss.split()[0]) \
-                and before not in ("not", "does", "do", "did", "to", "will", "should", "may", "would", "shall"):
+                and before not in ("not", "does", "do", "did", "to", "will", "should", "may", "would", "shall") \
+                and not _asked_with_do(toks, i, reading):
             toks[i] = Tok(english.third_singular(t.text.lower()), t.word)
     return toks
 
@@ -243,13 +237,36 @@ def _hyphen_start(toks, j: int) -> int:
     return j
 
 
-def _phrase_start(toks, i, t, reading) -> int:
-    j = i
-    while j > 0 and toks[j - 1].word is not None and reading.words[toks[j - 1].word].head == t.word \
-            and (reading.words[toks[j - 1].word].role == "विशेषण" or reading.words[toks[j - 1].word].in_compound) \
-            and toks[j - 1].text.lower() not in ("with", "without"):
+def _qualifier_start(toks, i, t, reading) -> int:
+    """The first token of the qualifiers before the noun ``t`` (at ``i``): its own qualifiers and compound members,
+    and theirs ("supremely pleased king": the member qualifies the qualifier)."""
+    j, inside = i, {t.word}
+    while j > 0 and toks[j - 1].word is not None and toks[j - 1].text.lower() not in ("with", "without"):
+        w = reading.words[toks[j - 1].word]
+        if w.head not in inside or not (w.role == "विशेषण" or w.in_compound):
+            break
         j -= 1
-    return _hyphen_start(toks, j)
+        inside.add(toks[j].word)
+    return j
+
+
+def _phrase_start(toks, i, t, reading) -> int:
+    return _hyphen_start(toks, _qualifier_start(toks, i, t, reading))
+
+
+def _no_article_context(toks, i: int, j: int, w, reading) -> bool:
+    """True when the phrase from ``j`` to the noun at ``i`` takes no article: after a determiner, a possessive,
+    "of" or "own" ("of own master"), before "one" ("by one great arrow"), after a preposition or a name, or with
+    a name or genitive inside."""
+    prev = toks[j - 1].text.lower() if j else ""
+    if prev in _DET or prev.endswith("'s") or prev in ("of", "-", "own") or toks[j].text.lower() in _DET \
+            or toks[j].text.lower().split()[0] == "one":
+        return True
+    if j and toks[j - 1].word is not None and (toks[j - 1].text.lower().split()[0] in _PREP_START
+                                               or _is_name(_w(reading, toks[j - 1]))):
+        return True
+    return any(_is_name(_w(reading, x)) or (x.word is not None and reading.words[x.word].role == "सम्बन्ध")
+               for x in toks[j:i])
 
 
 def articles(toks, reading):
@@ -281,20 +298,8 @@ def articles(toks, reading):
             continue
         if t.text.lower() in _NO_ARTICLE or t.text.lower().endswith(("ness", "hood", "ship")):
             continue
-        j = i
-        while j > 0 and toks[j - 1].word is not None and reading.words[toks[j - 1].word].head == t.word \
-                and (reading.words[toks[j - 1].word].role == "विशेषण" or reading.words[toks[j - 1].word].in_compound) \
-            and toks[j - 1].text.lower() not in ("with", "without"):
-            j -= 1
-        prev = toks[j - 1].text.lower() if j else ""
-        if prev in _DET or prev.endswith("'s") or prev in ("of", "-", "own") or toks[j].text.lower() in _DET \
-                or toks[j].text.lower().split()[0] == "one":
-            continue  # "of own master", "by one great arrow": no article inside
-        if j and toks[j - 1].word is not None and (toks[j - 1].text.lower().split()[0] in _PREP_START
-                                                   or _is_name(_w(reading, toks[j - 1]))):
-            continue
-        if any(_is_name(_w(reading, x)) or (x.word is not None and reading.words[x.word].role == "सम्बन्ध")
-               for x in toks[j:i]):
+        j = _qualifier_start(toks, i, t, reading)
+        if _no_article_context(toks, i, j, w, reading):
             continue
         first = toks[j].text.lstrip("[").lower()
         ins[j] = ("an" if first[:1] in "aeiou" else "a") if w.role == "विधेय" else "the"

@@ -58,7 +58,7 @@ _IRREGULAR: dict[str, tuple[str, str]] = {
     "sling": ("slung", "slung"), "slit": ("slit", "slit"), "stink": ("stank", "stunk"), "cleave": ("cleft", "cleft"),
 }
 # past participles that are glosses in their own right ("done", "born"): never inflected again
-_PARTICIPLES = frozenset(pp for _, pp in _IRREGULAR.values() if pp not in _IRREGULAR) | {"born", "borne"} \
+_PARTICIPLES = (frozenset(pp for _, pp in _IRREGULAR.values() if pp not in _IRREGULAR) | {"born", "borne"}) \
     - {"found", "wound", "ground", "bound"}  # also verbs of their own ("found a city")
 # verbs stressed on a final short syllable double its consonant: begetting, forgotten, admitted
 _STRESSED_FINAL = frozenset({"begin", "beget", "forget", "regret", "admit", "commit", "permit", "omit", "submit", "emit",
@@ -72,7 +72,10 @@ _PLURALS = {"man": "men", "woman": "women", "child": "children", "foot": "feet",
             "knife": "knives", "leaf": "leaves", "wolf": "wolves", "deer": "deer", "sheep": "sheep", "people": "people", "fish": "fish",
             "folk": "folk", "cattle": "cattle", "police": "police"}
 _VOWELS = "aeiou"
-_MAN_NOT_MEN = ("human", "shaman", "talisman", "caiman", "ottoman")
+_MAN_NOT_MEN = ("human", "shaman", "talisman", "caiman", "ottoman", "brahman", "atman", "ātman")
+_MAN_FIRST = frozenset({"horse", "fisher", "noble", "gentle", "chair", "boat", "ferry", "watch", "work", "fire", "sea",
+                        "free", "foot", "post", "country", "bow", "spear", "wood", "door", "plough", "chariot", "sales",
+                        "herd", "fore", "every", "chess", "elder", "head", "sword", "hang", "show", "mad", "wise"})
 
 
 _PARTICLES = {"into", "to", "about", "on", "off", "up", "out", "over", "away", "down", "back", "with", "for", "of",
@@ -98,6 +101,9 @@ def _head(phrase: str) -> tuple[str, str]:
 
 _LEADING = frozenset({"not", "well", "again", "also", "thus"})
 _NOT_A_VERB = frozenset({"a", "an", "the", "various", "some", "any", "all", "no"})
+# words in -ly that are verbs or nouns, not leading adverbs: "apply ointment", "sally forth", "assembly ..."
+_LY_WORDS = frozenset({"apply", "reply", "supply", "multiply", "imply", "comply", "rally", "sally", "tally", "dally",
+                       "bully", "ally", "rely", "assembly", "family", "belly", "folly", "jelly", "lily"})
 
 
 def _verb_split(phrase: str) -> tuple[str, str, str]:
@@ -105,7 +111,8 @@ def _verb_split(phrase: str) -> tuple[str, str, str]:
     ("make known" -> "made known", "be angry" -> "was angry", "laugh aloud" -> "laughing aloud")."""
     words = phrase.split(" ")
     k = 0
-    while k < len(words) - 1 and (words[k] in _LEADING or (words[k].endswith("ly") and len(words[k]) > 4)):
+    while k < len(words) - 1 and (words[k] in _LEADING or (words[k].endswith("ly") and len(words[k]) > 4
+                                                            and words[k] not in _LY_WORDS)):
         k += 1
     if words[k] in _NOT_A_VERB:  # not a verb phrase at all ("a part"): its last word, as before
         return _split(phrase)
@@ -200,13 +207,22 @@ def third_singular(verb: str) -> str:
     return pre + v + "s" + post
 
 
+def _english_man(n: str) -> bool:
+    """An English compound in -man (kinsman, horseman), not a Sanskrit stem left in transliteration (karman,
+    dharman, ātman, brahman), whose plural is -mans."""
+    if not n.endswith("man") or len(n) <= 4 or n.endswith(_MAN_NOT_MEN) or not n.isascii() or not n.islower():
+        return False
+    first = n[:-3]
+    return first.endswith("s") or first in _MAN_FIRST
+
+
 def plural(noun: str) -> str:
     pre, n, post = _split(noun)
     if post:
         return pre + plural(n) + post
     if n in _PLURALS:
         return pre + _PLURALS[n]
-    if n.endswith("man") and len(n) > 4 and not n.endswith(_MAN_NOT_MEN) and n[:1].islower():
+    if _english_man(n):
         return pre + n[:-3] + "men"  # kinsman -> kinsmen, horseman -> horsemen
     if n.endswith(("s", "x", "z", "ch", "sh")):
         return pre + n + "es"
@@ -266,7 +282,7 @@ def pronoun(lemma: str, linga: str | None, vacana: str | None, vibhakti: str | N
     if demonstrative and lemma in _DEMONSTRATIVE:
         return _DEMONSTRATIVE[lemma][1 if plural_ else 0]
     idx = 1 if force_acc else _CASES.get(vibhakti or "", 1)
-    if lemma in _PRON and not (lemma in ("किम्", "क", "यद्") and linga == "नपुंसकलिङ्ग" and idx == 0):
+    if lemma in _PRON and not (lemma in ("किम्", "क", "यद्") and linga == "नपुंसकलिङ्ग" and idx != 2):  # "in what"
         forms = _PRON[lemma][1 if (plural_ or dual) else 0]
         text = forms[idx]
         return text + " two" if dual and idx != 2 else text

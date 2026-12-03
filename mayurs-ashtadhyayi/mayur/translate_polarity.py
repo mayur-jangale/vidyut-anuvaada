@@ -20,6 +20,8 @@ NPI_ADVERBS = {"क्वचिद्": ("anywhere", True), "क्वचन": (
                "किंचन": ("at all", True), "किञ्चिद्": ("at all", True)}
 _COMPARATIVE_ENDS = ("तर", "ीयस्", "ेयस्", "ायस्", "ूयस्")
 _OTHER_THAN = frozenset({"अन्य", "इतर"})
+_COMPARATIVE_WORDS = frozenset({"more", "less", "better", "worse", "elder", "older", "younger", "superior",
+                                "inferior", "higher", "lower", "greater"})
 NEGATIONS = frozenset({"not", "no"})
 
 
@@ -28,8 +30,26 @@ def _p(text: str, idx: Optional[int] = None, sep: str = " ") -> Piece:
 
 
 def is_comparative(lemma: str) -> bool:
-    """A comparative stem (-तर, -ईयस्: 5.3.57) or अन्य / इतर, which take an ablative standard."""
-    return lemma.endswith(_COMPARATIVE_ENDS) or lemma in _OTHER_THAN
+    """A comparative stem (-तर, -ईयस्: 5.3.57) or अन्य / इतर, which take an ablative standard. A stem that only
+    ends so is no comparative when the glossary gives it another sense (उत्तर "northern", अन्तर "interval",
+    कातर "timid", दुस्तर "hard to cross"); one it does not gloss is a comparative when its stem without तर is a
+    word the glossary knows as an adjective or a noun of quality (बलवत्तर: बलवत् "powerful"; सुखतर: सुख)."""
+    if lemma in _OTHER_THAN:
+        return True
+    if not lemma.endswith(_COMPARATIVE_ENDS):
+        return False
+    from .gloss import _draft as draft_glosses
+    table = draft_glosses()
+    own = table.get(lemma)
+    if own:
+        return _comparative_gloss(own[0])
+    base = table.get(lemma[:-2]) if lemma.endswith("तर") else None
+    return base is None if not lemma.endswith("तर") else bool(base and len(base) > 1 and base[1] in ("adj", "noun"))
+
+
+def _comparative_gloss(gloss: str) -> bool:
+    first = gloss.lower().split()[0] if gloss.strip() else ""
+    return first in _COMPARATIVE_WORDS or (first.endswith(("er", "ier")) and len(first) > 4)
 
 
 class PolarityMixin:
@@ -70,8 +90,10 @@ class PolarityMixin:
         return []
 
     def _indefinite_head(self, k: int) -> str:
+        """"thing" / "one" after "no" ("nothing", "no one"); a plural is "none" ("no" + "ne"): न केचित् आगच्छन्ति
+        "none come", never "no one come"."""
         m = self.words[k].morph
-        return "thing" if m.linga == "नपुंसकलिङ्ग" else "one"
+        return "thing" if m.linga == "नपुंसकलिङ्ग" else "ne" if m.vacana == "बहुवचन" else "one"
 
     def negative_subject(self, subj: list[int]) -> bool:
         """True when a negated clause's subject is or has an indefinite; the negation then goes on the subject
@@ -97,7 +119,7 @@ class PolarityMixin:
 
     def no_phrase(self, neg: int, pieces: list[Piece]) -> list[Piece]:
         """'no' (the न) before a noun phrase; 'no' + 'thing' are written as one word."""
-        if pieces and pieces[0][0] == "thing":
+        if pieces and pieces[0][0] in ("thing", "ne"):
             pieces = [(pieces[0][0], pieces[0][1], "")] + pieces[1:]
         return [_p("no", neg)] + pieces
 

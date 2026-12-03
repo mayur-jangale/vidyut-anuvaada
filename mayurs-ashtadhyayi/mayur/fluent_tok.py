@@ -30,3 +30,22 @@ def _is_name(w: Optional[Word]) -> bool:
 
 def _pronoun(w: Optional[Word]) -> bool:
     return bool(w and w.morph and english.is_pronoun(w.morph.lemma))
+
+
+def _sentence_start(toks: list[Tok], i: int) -> int:
+    k = i
+    while k > 0 and toks[k - 1].text not in (".", "?", "!", ";"):
+        k -= 1
+    return k
+
+
+def _asked_with_do(toks, i: int, reading) -> bool:
+    """True when do / does / did stands before the verb at ``i`` in its own clause (no finite verb between):
+    "why does Rāma go?", "what does he do?" keep the bare verb."""
+    for x in reversed(toks[_sentence_start(toks, i):i]):
+        xm = reading.words[x.word].morph if x.word is not None else None
+        if xm is not None and xm.kind == "tinanta":
+            return False
+        if x.text.lower() in ("does", "do", "did"):
+            return True
+    return False

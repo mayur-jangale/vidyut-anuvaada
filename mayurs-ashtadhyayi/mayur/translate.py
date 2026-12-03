@@ -73,8 +73,6 @@ def _copular(r: "_Renderer", top) -> list[Piece]:
         has_conn = any(r.role(c) == "अव्यय" and r.text(c) in _CONNECTIVES for c in r.children.get(k, []))
         if piece and n_ and (has_conn or not prev_pron):
             piece[0] = (piece[0][0], piece[0][1], ", ")
-            if piece[0][1] is None:
-                piece[0] = (piece[0][0], None, ", ")
         out += piece
         prev_pron = bool(pm and english.is_pronoun(pm.lemma))
     for i in roots:

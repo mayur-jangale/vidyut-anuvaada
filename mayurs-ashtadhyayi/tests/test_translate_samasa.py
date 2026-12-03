@@ -59,6 +59,26 @@ def test_plural_member_from_the_vigraha():
     assert r.translation == "Sugrīva, king of monkeys, went to forest."
 
 
+def test_plural_agent_noun_takes_its_object_with_of():
+    r = with_vigraha("वेदविदः ब्राह्मणाः यजन्ति", "वेदान् विदन्ति इति", "उपपद-तत्पुरुष")
+    assert r.translation == "Brahmins, knowers of Vedas, sacrifice."
+
+
+def test_a_noun_in_ed_is_no_quality():
+    assert with_vigraha("अश्ववेगः वर्धते", "अश्वानां वेगः").translation == "Speed of horses grows."  # not "speed to"
+
+
+def test_article_goes_before_the_adverb_of_a_qualifier():
+    from mayur import fluent
+    assert fluent.rewrite(read("परमप्रीतः राजा हसति"))[0].reworded == "The supremely pleased king laughs."
+
+
+def test_adverbs_of_adjectives():
+    from mayur.translate_words import adverb
+    assert [adverb(a) for a in ("full", "true", "whole", "happy", "gentle", "supreme")] == \
+        ["fully", "truly", "wholly", "happily", "gently", "supremely"]
+
+
 def test_locative_relation():
     r = with_vigraha("धर्मनिपुणः राजा प्रजाः पालयति", "धर्मे निपुणः")
     assert r.translation == "King, skilled in dharma, guards people."
