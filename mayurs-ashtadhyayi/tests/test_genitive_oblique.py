@@ -276,3 +276,21 @@ def test_genitive_owning_the_next_genitive_is_no_conjunct():
                        ("गृहम्", False, [nom("गृहम्", "गृह", NOM, N)]),
                        ("अस्ति", False, [_v("अस्ति", "अस्")])]))
     assert joined_genitive(r.words, 0) is None  # no च/वा: पितुस् owns पुत्रस्य ("the father's son's house")
+
+
+def test_genitive_of_the_class_goes_to_the_word_of_selection_in_an_address():
+    r = _resolve(hand([("कुरु", False, [_v("कुरु", "कृ", "लोट्", "मध्यमपुरुष")]),
+                       ("मह्यम्", False, [nom("मह्यम्", "अस्मद्", DAT, None)]),
+                       ("धन्विनाम्", False, [nom("धन्विनाम्", "धन्विन्", GEN, vacana="बहुवचन")]),
+                       ("वर", False, [nom("वर", "वर", "सम्बोधन")])]))
+    assert _r(r, "धन्विनाम्")[1] == "वर"  # 2.3.41: "best of bowmen", not the pronoun before it
+
+
+def test_enclitic_with_an_agreeing_genitive_stays_genitive():
+    r = _resolve(hand([("तत्", False, [nom("तत्", "तद्", ACC, N)]),
+                       ("नस्", False, [nom("नस्", "अस्मद्", GEN, M, vacana="बहुवचन")]),
+                       ("ब्रूहि", False, [_v("ब्रूहि", "ब्रू", "लोट्", "मध्यमपुरुष")]),
+                       ("पृच्छताम्", False, [Morph(form="पृच्छताम्", lemma="प्रच्छ्", kind="subanta", vibhakti=GEN,
+                                                    vacana="बहुवचन", linga=M, krt="शतृ", root="प्रच्छ्")])]))
+    w = next(w for w in r.words if w.form == "नस्")
+    assert w.morph.vibhakti == GEN and w.role != "सम्प्रदान"  # "of us who ask": पृच्छताम् agrees with नस्

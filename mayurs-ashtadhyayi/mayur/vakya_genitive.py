@@ -63,10 +63,20 @@ def _passed_over(words: list[Word], j: int, over_verb: bool) -> bool:
     of present sense (3.2.188), which takes the genitive of its agent (2.3.67: राज्ञां पूजितः ब्राह्मणः)."""
     w = words[j]
     m = w.morph
-    return m.kind == "avyaya" or (over_verb and is_finite(m)) or w.in_compound or m.vibhakti == SAMBODHANA \
+    return m.kind == "avyaya" or (over_verb and is_finite(m)) or w.in_compound or _address(m) \
         or m.lemma in PRONOUNS or (m.krt in NO_GENITIVE and w.role in ("विशेषण", "विधेय") and w.head is not None
                                    and words[w.head].morph is not None and words[w.head].morph.kind == "subanta"
                                    and not (m.krt == "क्त" and (m.root or "") in PRESENT_KTA_ROOTS))
+
+
+# Words that single one out of a class (निर्धारण): the class stands in the genitive (2.3.41 यतश्च निर्धारणम्),
+# also when the word is an address: शिल्पवतां वर "best of craftsmen", वदतां वर
+SELECTION = frozenset({"वर", "श्रेष्ठ", "उत्तम", "सत्तम", "प्रवर", "वरिष्ठ", "श्रेष्ठतम", "अग्र्य"})
+
+
+def _address(m) -> bool:
+    """A vocative that stands outside the clause (passed over by a genitive), not one of SELECTION."""
+    return m.vibhakti == SAMBODHANA and m.lemma not in SELECTION and (m.stem or m.lemma) not in SELECTION
 
 
 def _adjacent_nominal(words: list[Word], g: int, over_verb: bool = False,
@@ -88,7 +98,7 @@ def _adjacent_nominal(words: list[Word], g: int, over_verb: bool = False,
         # (कालः गच्छति धीमताम्: with nothing after it, a verse-final genitive reaches back over the verb)
         if 0 <= j < len(words) and words[j].line == words[g].line and not words[j].in_compound \
                 and words[j].morph is not None and words[j].morph.kind == "subanta" \
-                and words[j].morph.vibhakti not in (SHASHTHI, SAMBODHANA):
+                and words[j].morph.vibhakti != SHASHTHI and not _address(words[j].morph):
             return j
     return None
 
@@ -174,7 +184,8 @@ def attach_genitives(words: list[Word], genitives: list[list[int]], verb_of: Cal
     for group in _apart(words, genitives):
         head = max(group, key=lambda i: vakya._head_priority(words, i, []))
         verb = verb_of(head)
-        if dative_enclitic(words, head, verb):
+        if len(group) == 1 and dative_enclitic(words, head, verb):  # (नः … पृच्छताम्: an agreeing genitive
+            # beside it shows the enclitic is the genitive)
             words[head] = _as_dative(words[head], verb)
             continue
         target = enclitic_owner(words, head)  # अधिकारः ते; मम मित्रस्य
