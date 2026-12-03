@@ -45,7 +45,7 @@ class NounPhraseMixin:
     def qual_slot(self, k: int, head_name: bool) -> str:
         km = self.words[k].morph
         g = (self.words[k].gloss or "").lower()
-        if self.heavy(k) or self.final_pattern(k) is not None:
+        if self.heavy(k) or self.final_pattern(k) is not None or self.trails(k):
             return "trail"
         if head_name and km is not None and km.krt in ("शतृ", "शानच्", "क्त", "क्तवतु"):
             return "trail"
@@ -119,7 +119,7 @@ class NounPhraseMixin:
             return self.demonstrative_phrase(i, noun_kid, kidlist)  # स ... वानरर्षभः "that monkey-bull"
         alone_bv = self.bahuvrihi(i) and self.stands_alone(i)
         quals = [k for k in kidlist if self.role(k) == "विशेषण" and k not in self.used]
-        plain = [k for k in quals if self.qual_slot(k, head_name) in ("adj", "title")]
+        plain = [k for k in quals if self.qual_slot(k, head_name) in ("adj", "title") or self.trails(k)]
         appose = len(plain) > 2 and head_name and not pron_head
         inner: list[Piece] = []
         for k in kidlist:
@@ -245,7 +245,7 @@ class NounPhraseMixin:
         own = self.compound_owner(i, mem)
         if own:
             return front + own + [_p(self.noun_text(i), i)] + std + after  # मत्कोप "my anger"
-        if mem and not bv and ctype in ("तत्पुरुष", "कर्मधारय", "द्वन्द्व", "तद्धित") and (self.nominal(i) or ctype == "तद्धित"):
+        if mem and not bv:
             made = self.compound_pieces(i, mem, ctype, inner)
             if made:
                 return front + made + std + after

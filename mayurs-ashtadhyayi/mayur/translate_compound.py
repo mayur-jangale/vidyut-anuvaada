@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 
 from . import english
+from . import translate_relation as rel
 from .gloss import _draft as draft_glosses
 from .translate_words import ADJ_ENDINGS, ADJ_FIRST, KIND_HEADS, NOMINAL_SUFFIXES
 
@@ -104,6 +105,11 @@ class CompoundMixin:
             return [_p(self.text(mem[0]), mem[0])]
         node, full = self.tree(i, mem + [i])
         comp = next((c for c in self.reading.compounds if c.members and c.members[-1] == i), None)
+        if comp is not None and "bracketing" not in comp.basis and len(rel.padas(comp.vigraha)) > 1:
+            made = self.left_group(comp, rel.segments(self.words, comp))  # the vigraha's own grouping
+            if made:
+                self.used.update(idx for _, idx, _ in made if idx is not None)
+                return made
         if flat == "dv" and not (comp and "bracketing" in comp.basis):
             return self.render_node(("dv", list(range(len(mem)))), full)
         if isinstance(node, tuple) and node[0] == "det" and node[2] == len(full) - 1:
@@ -127,18 +133,34 @@ class CompoundMixin:
         self.used.add(i)
         return self.left_pieces(i, mem) + [_p("and the rest", i)]
 
+    def kept_form(self, i: int, mem: list[int], ctype: str) -> bool:
+        """A determinative the older rules below read better: "[his] own country", "silk-cotton tree", "mango
+        tree", and a कर्मधारय whose vigraha says X एव Y."""
+        first, last = self.text(mem[0]), self.noun_text(i)
+        comp = next((c for c in self.reading.compounds if c.members and c.members[-1] == i), None)
+        return len(mem) == 1 and (first == "own" or first.lower().endswith(" " + last.lower())
+                                  or (last in KIND_HEADS and ctype == "तत्पुरुष")) \
+            or (ctype == "कर्मधारय" and comp is not None and " एव " in f" {comp.vigraha} ")
+
     def compound_pieces(self, i: int, mem: list[int], ctype: str, inner=None) -> list[Piece]:
         """A compound read off its type: determinative 'Y of X', descriptive 'X Y' (adjective first),
         copulative 'X, Y and Z'. Empty when the type does not fit, so the hyphen form stays."""
         texts = [(j, self.text(j)) for j in mem]
         last = self.noun_text(i)
         comp = next((c for c in self.reading.compounds if c.members and c.members[-1] == i), None)
-        if last in NOMINAL_SUFFIXES and len(mem) == 1:  # तद्धित -ता / -त्व: "hero" + "ness", one word
+        old = ctype in ("तत्पुरुष", "कर्मधारय", "द्वन्द्व") and self.nominal(i)
+        if last in NOMINAL_SUFFIXES and len(mem) == 1 and (old or ctype == "तद्धित"):  # -ता / -त्व: "hero" + "ness"
             self.used.update(mem)
             base = texts[0][1]
             if last == "ness" and base.endswith("y"):
                 base = base[:-1] + "i"
             return [_p(base, mem[0]), _p(last, i, "")]
+        typed = [] if old and self.kept_form(i, mem, ctype) else self.typed_pieces(i, mem, ctype, inner)
+        if typed:  # by type and relation: "guarded by Rāvaṇa", "king of monkeys", "desire and anger"
+            self.used.update(idx for _, idx, _ in typed if idx is not None)
+            return typed
+        if not old:
+            return []
         if ctype == "द्वन्द्व":
             out = [_p(t, j, ", " if n else " ") for n, (j, t) in enumerate(texts)]
             self.used.update(mem)

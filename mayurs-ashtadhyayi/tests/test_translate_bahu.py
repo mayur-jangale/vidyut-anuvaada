@@ -97,8 +97,8 @@ def test_other_types_keep_the_hyphen_form(text, keeps):
 
 @pytest.mark.parametrize("text,readable", [
     ("धर्मनिष्ठाः पाण्डवाः आगच्छन्ति", "The dharma-devotion Pāṇḍavas come."),  # the article goes before the whole compound
-    ("सत्यवादिनः पाण्डवाः आगच्छन्ति", "The truth-speaking Pāṇḍavas come."),
-    ("वीरपुत्राः पाण्डवाः आगच्छन्ति", "The hero-son Pāṇḍavas come."),
+    ("सत्यवादिनः पाण्डवाः आगच्छन्ति", "The Pāṇḍavas, speaking truth, come."),  # read by type: no hyphen left
+    ("वीरपुत्राः पाण्डवाः आगच्छन्ति", "The Pāṇḍavas, sons of hero, come."),
 ])
 def test_no_article_inside_a_hyphenated_compound(text, readable):
     r = read(text)

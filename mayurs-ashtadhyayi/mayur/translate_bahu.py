@@ -65,7 +65,7 @@ class BahuvrihiMixin:
         m = w.morph
         g = (w.gloss or "").lower()
         return bool(m and m.kind in ("stem", "subanta") and not m.krt and not w.gloss[:1].isupper()
-                    and (g in ADJ_FIRST or g.endswith(ADJ_ENDINGS)))
+                    and (g in ADJ_FIRST or g.endswith(ADJ_ENDINGS) or self.gloss_kind(j) == "adj"))
 
     def bahu_qualifier(self, k: int, head: int) -> Optional[tuple[str, list[Piece]]]:
         """('adj' | 'after', pieces) for a बहुव्रीहि ``k`` qualifying ``head``, or None to keep the hyphen form."""

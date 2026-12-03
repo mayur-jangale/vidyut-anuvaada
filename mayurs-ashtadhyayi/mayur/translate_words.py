@@ -29,10 +29,13 @@ FINAL = {
     "उपम": ("like", " and ", False), "आकार": ("like", " and ", False), "प्रख्य": ("like", " and ", False),
     "अर्थ": ("for the sake of", "-", False), "हीन": ("devoid of", " and ", False),
     "विहीन": ("devoid of", " and ", False), "मय": ("full of", " and ", False),
+    # बहुव्रीहि finals "having X as the highest goal / as the head / as what goes before" (BV_HEADS_ALWAYS)
+    "परायण": ("devoted to", " and ", False), "पूर्वक": ("preceded by", " and ", False),
 }
 PAIRED = {"arm", "eye", "hand", "shoulder", "ear", "foot", "tooth", "leg", "thigh", "cheek"}
 # a बहुव्रीहि ending in one of these reads "X-Y-ed" (lotus-eyed); in the hand, what is held: "with weapon in hand"
-PARTS_ED = PAIRED | {"face", "mouth", "navel", "neck", "head", "heart", "tongue", "hair", "nose", "chest", "belly"}
+PARTS_ED = PAIRED | {"face", "mouth", "navel", "neck", "head", "heart", "tongue", "hair", "nose", "chest", "belly",
+                    "color", "colour"}
 HELD_PARTS = frozenset({"hand"})
 # a verb whose sense follows its argument: (root, role of an argument) -> English; यच्छति with a receiver in the
 # dative "gives" (not "restrains"), तरति with the water in the locative "swims" (not "crosses")

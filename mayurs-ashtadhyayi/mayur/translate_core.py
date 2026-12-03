@@ -16,6 +16,7 @@ from .translate_nominal import NominalClauseMixin
 from .translate_np import NounPhraseMixin
 from .translate_polarity import PolarityMixin
 from .translate_question import QuestionMixin
+from .translate_samasa import SamasaMixin
 from .translate_sense import SenseMixin
 from .translate_verb import VerbMixin
 from .translate_words import ADJ_FIRST as _ADJ_FIRST, ADJ_SENSE, ON_NOUNS, WITH_LEMMAS, FINAL as _FINAL, PAIRED as _PAIRED, WITH_WORDS, is_latin_binomial, is_motion, is_question_lemma, name_plural
@@ -38,8 +39,8 @@ def _p(text: str, idx: Optional[int] = None, sep: str = " ") -> Piece:
     return (text, idx, sep)
 
 
-class _Renderer(NounPhraseMixin, DeterminerMixin, BahuvrihiMixin, CompoundMixin, JoinMixin, VerbMixin, ClauseMixin,
-                SenseMixin, PolarityMixin, NominalClauseMixin, CoordinationMixin, QuestionMixin):
+class _Renderer(NounPhraseMixin, DeterminerMixin, BahuvrihiMixin, CompoundMixin, SamasaMixin, JoinMixin, VerbMixin,
+                ClauseMixin, SenseMixin, PolarityMixin, NominalClauseMixin, CoordinationMixin, QuestionMixin):
     def __init__(self, reading: Reading) -> None:
         self.reading = reading
         self.words = reading.words
