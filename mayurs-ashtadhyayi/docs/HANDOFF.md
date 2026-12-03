@@ -62,11 +62,15 @@ mayur analyze "श्वेतो धावति"
 - **Sealed pool.** `mayur/dcs.py` refuses to read it. Only `scripts/sample_test.py` may draw from
   it, each draw is logged in `eval/sealed_ledger.json`, and no verse is tested twice. Two draws of
   200 are used. Do not re-run them after changing code: draw a fresh sample.
-- **Held out, never tuned on:** Rāmāyaṇa Bāla 1.1–20 and the `*_B.json` reference files.
+- **Held out, never tuned on:** Rāmāyaṇa Bāla 1.1–20, `eval/review/claude/dev_pool_221_300_H.json`
+  (80 verses of nine books, annotated on 2026-12-03 before any rule was written for them; measure its
+  aggregate lines only, at the end of a round), and the `*_B.json` reference files (second annotation
+  passes, for agreement only).
 - **Validation only:** `eval/review/claude/dev_pool_061_100_V.json`. Use it to accept or reject a
   finished rule (aggregate numbers, ablation by switching a rule off). Do not read its items to
   write a rule.
-- **Tuning sets:** `ramayana_bala1_041_079_A.json`, `dev_pool_001_060_A.json`, the development pool,
+- **Tuning sets:** `ramayana_bala1_041_079_A.json`, `dev_pool_001_060_A.json`, `dev_pool_101_220_A.json`
+  (120 verses, annotated 2026-12-03 by the guide `eval/review/claude/CONVENTIONS.md`), the development pool,
   `eval/samples/dev300b.json`.
 - A rule that lowers the validation set is taken out again, however reasonable it looks. Two were
   removed this way (an apposition-list rule; two same-gender accusative nouns as two objects).

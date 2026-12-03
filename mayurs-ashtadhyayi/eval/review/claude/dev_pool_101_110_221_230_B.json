@@ -1,0 +1,5086 @@
+{
+ "annotator": "Claude (LLM), not human-verified",
+ "basis": "DCS gold split",
+ "source": "eval/samples/dev300b.json",
+ "verses": [
+  {
+   "key": 101,
+   "id": "महाभारत ३२९४.१",
+   "number": 1,
+   "book": "महाभारत",
+   "text": "वैशंपायन उवाच । ततः कतिपयाहस्य तस्मिन्रैवतके गिरौ । वृष्ण्यन्धकानामभवत्सुमहानुत्सवो नृप ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "वैशम्पायनस्",
+     "lemma": "वैशम्पायन",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "उवाच",
+     "lemma": "वच्",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Past",
+      "Mood": "Ind",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 1,
+     "form": "ततस्",
+     "lemma": "ततस्",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 9,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 1,
+     "form": "कतिपयाहस्य",
+     "lemma": "कतिपयाह",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 9,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 1,
+     "form": "तस्मिन्",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 1,
+     "form": "रैवतके",
+     "lemma": "रैवतक",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 9,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 1,
+     "form": "गिरौ",
+     "lemma": "गिरि",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 2,
+     "form": "वृष्णि",
+     "lemma": "वृष्णि",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 2,
+     "form": "अन्धकानाम्",
+     "lemma": "अन्धक",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 12,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 2,
+     "form": "अभवत्",
+     "lemma": "भू",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Impf",
+      "Mood": "Ind",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 2,
+     "form": "सु",
+     "lemma": "सु",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "समासपूर्वपद",
+     "head": 11,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 2,
+     "form": "महान्",
+     "lemma": "महत्",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 12,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 2,
+     "form": "उत्सवस्",
+     "lemma": "उत्सव",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 9,
+     "note": ""
+    },
+    {
+     "index": 13,
+     "line": 2,
+     "form": "नृप",
+     "lemma": "नृप",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Voc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "सम्बोधन",
+     "head": 9,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      7,
+      8
+     ],
+     "type": "द्वन्द्व",
+     "vigraha": "वृष्णयः च अन्धकाः च"
+    },
+    {
+     "members": [
+      10,
+      11
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "सुष्ठु महान्"
+    }
+   ],
+   "anvaya": [
+    0,
+    1,
+    2,
+    13,
+    7,
+    8,
+    10,
+    11,
+    12,
+    3,
+    4,
+    6,
+    5,
+    9
+   ],
+   "english": "Vaiśaṃpāyana said: Then, after a few days, on that mountain Raivataka, there was a very great festival of the Vṛṣṇis and Andhakas, O king.",
+   "gold_issues": "speaker line: the narrative clause (अभवत् 9) is headed to उवाच. सु (10) split by gold as ADV; treated as prādi compound member of सुमहान्. कतिपयाहस्य (3) is a genitive of elapsed time (\"after a few days\", like चिरस्य), marked अव्यय>अभवत्; alternatively अधिकरण. Name heads: रैवतके (5), with गिरौ (6) in apposition. उत्सवः is the subject of existential अभवत्."
+  },
+  {
+   "key": 102,
+   "id": "कुमारसंभव ८६५७.२८",
+   "number": 28,
+   "book": "कुमारसंभव",
+   "text": "इत्यभौममनुभूय शङ्करः पार्थिवं च दयितासखः सुखम् । लोहितायति कदाचिदातपे गन्धमादनगिरिं व्यगाहत ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "इति",
+     "lemma": "इति",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "अभौमम्",
+     "lemma": "अभौम",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "अनुभूय",
+     "lemma": "अनुभू",
+     "upos": "VERB",
+     "feats": {
+      "VerbForm": "Conv"
+     },
+     "compound_member": false,
+     "role": "पूर्वकालक्रिया",
+     "head": 14,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "शंकरस्",
+     "lemma": "शंकर",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 14,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "पार्थिवम्",
+     "lemma": "पार्थिव",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "च",
+     "lemma": "च",
+     "upos": "CONJ",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 4,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 0,
+     "form": "दयिता",
+     "lemma": "दयिता",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 0,
+     "form": "सखस्",
+     "lemma": "सख",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 3,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 0,
+     "form": "सुखम्",
+     "lemma": "सुख",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "लोहितायति",
+     "lemma": "लोहिताय्",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Tense": "Pres",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 14,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "कदाचिद्",
+     "lemma": "कदाचिद्",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 14,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "आतपे",
+     "lemma": "आतप",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 9,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 1,
+     "form": "गन्धमादन",
+     "lemma": "गन्धमादन",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 13,
+     "note": ""
+    },
+    {
+     "index": 13,
+     "line": 1,
+     "form": "गिरिम्",
+     "lemma": "गिरि",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 14,
+     "note": ""
+    },
+    {
+     "index": 14,
+     "line": 1,
+     "form": "व्यगाहत",
+     "lemma": "विगाह्",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Impf",
+      "Mood": "Ind",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      6,
+      7
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "दयितायाः सखा"
+    },
+    {
+     "members": [
+      12,
+      13
+     ],
+     "type": "कर्मधारय",
+     "vigraha": "गन्धमादनः गिरिः"
+    }
+   ],
+   "anvaya": [
+    10,
+    11,
+    9,
+    6,
+    7,
+    3,
+    0,
+    1,
+    4,
+    5,
+    8,
+    2,
+    12,
+    13,
+    14
+   ],
+   "english": "Having thus enjoyed pleasure both unearthly and earthly, Śaṅkara, companion of his beloved, once, when the sunshine was turning red, plunged into Mount Gandhamādana.",
+   "gold_issues": "locative absolute (सति सप्तमी) आतपे (11) लोहितायति (9). इति (0) = \"thus\", summing up the preceding description, attached to the absolutive अनुभूय. दयितासखः: सख = सखि with samāsānta टच्. अभौमम् and पार्थिवम् both qualify सुखम्."
+  },
+  {
+   "key": 103,
+   "id": "लिङ्गपुराण ५५८५.१९",
+   "number": 19,
+   "book": "लिङ्गपुराण",
+   "text": "कमलं चालिखेत्तत्र हस्तमात्रेण शोभनम् । अष्टपत्रं सितं वृत्तं कर्णिकाकेसरान्वितम् ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "कमलम्",
+     "lemma": "कमल",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "च",
+     "lemma": "च",
+     "upos": "CONJ",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "आलिखेत्",
+     "lemma": "आलिख्",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Pres",
+      "Mood": "Opt",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "तत्र",
+     "lemma": "तत्र",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "हस्त",
+     "lemma": "हस्त",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "मात्रेण",
+     "lemma": "मात्र",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Ins",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "करण",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 0,
+     "form": "शोभनम्",
+     "lemma": "शोभन",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 1,
+     "form": "अष्ट",
+     "lemma": "अष्टन्",
+     "upos": "NUM",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "पत्त्रम्",
+     "lemma": "पत्त्र",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "सितम्",
+     "lemma": "सित",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "वृत्तम्",
+     "lemma": "वृत्त",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "कर्णिका",
+     "lemma": "कर्णिका",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 13,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 1,
+     "form": "केसर",
+     "lemma": "केसर",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 13,
+     "note": ""
+    },
+    {
+     "index": 13,
+     "line": 1,
+     "form": "अन्वितम्",
+     "lemma": "अन्वित",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 0,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      4,
+      5
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "हस्तस्य मात्रम्"
+    },
+    {
+     "members": [
+      7,
+      8
+     ],
+     "type": "बहुव्रीहि",
+     "vigraha": "अष्टौ पत्त्राणि यस्य तत्"
+    },
+    {
+     "members": [
+      11,
+      12,
+      13
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "कर्णिकाकेसरैः (कर्णिका च केसराः च, द्वन्द्व) अन्वितम्"
+    }
+   ],
+   "anvaya": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    0,
+    1,
+    2
+   ],
+   "english": "And there [one] should draw a lotus, of a hand's measure, beautiful, eight-petalled, white, round, furnished with pericarp and filaments.",
+   "gold_issues": "अष्टपत्त्रम् (8), सितम् (9), वृत्तम् (10), कर्णिकाकेसरान्वितम् (13) tagged Nom; they qualify the object कमलम् and should be Acc (the neuter forms are identical). हस्तमात्र = हस्त + मात्र(च्) \"measure\", split by gold, listed as a compound; हस्तमात्रेण = instrumental of measure with आलिखेत्. Subject of आलिखेत् unexpressed (the worshipper); च (1) links to the preceding verse."
+  },
+  {
+   "key": 104,
+   "id": "कथासरित्सागर १००१४.६३",
+   "number": 63,
+   "book": "कथासरित्सागर",
+   "text": "ते तं प्रत्यब्रुवन्राजन्नुपायो ऽत्र तवास्त्ययम् । हत्वैतं त्वत्सुतं वह्नौ तन्मांसं हूयते ऽखिलम् ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "ते",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "तम्",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "प्रत्यब्रुवन्",
+     "lemma": "प्रतिब्रू",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Past",
+      "Mood": "Ind",
+      "Formation": "root",
+      "Person": "3",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "राजन्",
+     "lemma": "राजन्",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Voc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "सम्बोधन",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "उपायस्",
+     "lemma": "उपाय",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "अत्र",
+     "lemma": "अत्र",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 0,
+     "form": "तव",
+     "lemma": "त्वद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Gen",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 4,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 0,
+     "form": "अस्ति",
+     "lemma": "अस्",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Pres",
+      "Mood": "Ind",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 0,
+     "form": "अयम्",
+     "lemma": "इदम्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 4,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "हत्वा",
+     "lemma": "हन्",
+     "upos": "VERB",
+     "feats": {
+      "VerbForm": "Conv"
+     },
+     "compound_member": false,
+     "role": "पूर्वकालक्रिया",
+     "head": 16,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "एतम्",
+     "lemma": "एतद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 12,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "त्वद्",
+     "lemma": "त्वद्",
+     "upos": "PRON",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 12,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 1,
+     "form": "सुतम्",
+     "lemma": "सुत",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 9,
+     "note": ""
+    },
+    {
+     "index": 13,
+     "line": 1,
+     "form": "वह्नौ",
+     "lemma": "वह्नि",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 16,
+     "note": ""
+    },
+    {
+     "index": 14,
+     "line": 1,
+     "form": "तद्",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 15,
+     "line": 1,
+     "form": "मांसम्",
+     "lemma": "मांस",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 16,
+     "note": ""
+    },
+    {
+     "index": 16,
+     "line": 1,
+     "form": "हूयते",
+     "lemma": "हु",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Pres",
+      "Mood": "Ind",
+      "Voice": "Pass",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 17,
+     "line": 1,
+     "form": "अखिलम्",
+     "lemma": "अखिल",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 15,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      11,
+      12
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "तव सुतः"
+    },
+    {
+     "members": [
+      14,
+      15
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "तस्य मांसम्"
+    }
+   ],
+   "anvaya": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    8,
+    4,
+    5,
+    7,
+    13,
+    10,
+    11,
+    12,
+    9,
+    17,
+    14,
+    15,
+    16
+   ],
+   "english": "They replied to him: \"O king, there is this remedy for you here: having killed this son of yours, all his flesh is offered into the fire.\"",
+   "gold_issues": "both quoted clauses (अस्ति 7, हूयते 16) headed to प्रत्यब्रुवन्; तम् (1) = addressee, कर्म of प्रतिब्रू. हत्वा (9) is an absolutive with the passive main verb हूयते; its agent (the king) is unexpressed. अयम् (8) taken as attributive to उपायः, pointing ahead to the second line; alternatively अयम् subject and उपायः predicate. तव (6) genitive of interest on उपायः."
+  },
+  {
+   "key": 105,
+   "id": "महाभारत ६३१४.३०",
+   "number": 30,
+   "book": "महाभारत",
+   "text": "तां मुक्ततां तु विज्ञाय मुनिः पुत्रस्य वै तदा । सक्ततामात्मनश्चैव प्रीतो ऽभूद्व्रीडितश्च ह ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "ताम्",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "मुक्त",
+     "lemma": "मुच्",
+     "upos": "VERB",
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "ताम्",
+     "lemma": "ता",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 4,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "तु",
+     "lemma": "तु",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "विज्ञाय",
+     "lemma": "विज्ञा",
+     "upos": "VERB",
+     "feats": {
+      "VerbForm": "Conv"
+     },
+     "compound_member": false,
+     "role": "पूर्वकालक्रिया",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "मुनिस्",
+     "lemma": "मुनि",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 0,
+     "form": "पुत्रस्य",
+     "lemma": "पुत्र",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 0,
+     "form": "वै",
+     "lemma": "वै",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 0,
+     "form": "तदा",
+     "lemma": "तदा",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "सक्त",
+     "lemma": "सञ्ज्",
+     "upos": "VERB",
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 10,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "ताम्",
+     "lemma": "ता",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 4,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "आत्मनस्",
+     "lemma": "आत्मन्",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 10,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 1,
+     "form": "च",
+     "lemma": "च",
+     "upos": "CONJ",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 11,
+     "note": ""
+    },
+    {
+     "index": 13,
+     "line": 1,
+     "form": "एव",
+     "lemma": "एव",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 11,
+     "note": ""
+    },
+    {
+     "index": 14,
+     "line": 1,
+     "form": "प्रीतस्",
+     "lemma": "प्री",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "विधेय",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 15,
+     "line": 1,
+     "form": "अभूत्",
+     "lemma": "भू",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Past",
+      "Mood": "Ind",
+      "Formation": "root",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 16,
+     "line": 1,
+     "form": "व्रीडितस्",
+     "lemma": "व्रीड्",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "विधेय",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 17,
+     "line": 1,
+     "form": "च",
+     "lemma": "च",
+     "upos": "CONJ",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 16,
+     "note": ""
+    },
+    {
+     "index": 18,
+     "line": 1,
+     "form": "ह",
+     "lemma": "ह",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 15,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      1,
+      2
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "मुक्तस्य भावः"
+    },
+    {
+     "members": [
+      9,
+      10
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "सक्तस्य भावः"
+    }
+   ],
+   "anvaya": [
+    8,
+    5,
+    6,
+    0,
+    1,
+    2,
+    3,
+    11,
+    12,
+    13,
+    9,
+    10,
+    4,
+    14,
+    16,
+    17,
+    15,
+    7,
+    18
+   ],
+   "english": "Then, having recognised that liberation of his son and also his own attachment, the sage became glad and ashamed.",
+   "gold_issues": "the abstract suffix -ता (तल् taddhita) is split by gold as a separate noun in मुक्तताम् (1,2) and सक्तताम् (9,10); listed as compounds as with भर्तृवल्लभता, though these are derivatives, not samāsas. प्रीतः (14) and व्रीडितः (16) are predicates with the copula अभूत्. वै (7) and ह (18) to the main verb; चैव (12,13) stacked on आत्मनः."
+  },
+  {
+   "key": 106,
+   "id": "महाभारत ६०११.२४",
+   "number": 24,
+   "book": "महाभारत",
+   "text": "एतां बुद्धिं विनिश्चित्य भूतानामागतिं गतिम् । पितृपैतामहे वृत्ते शाधि राज्यं यथोचितम् ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "एताम्",
+     "lemma": "एतद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "बुद्धिम्",
+     "lemma": "बुद्धि",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "विनिश्चित्य",
+     "lemma": "विनिश्चि",
+     "upos": "VERB",
+     "feats": {
+      "VerbForm": "Conv"
+     },
+     "compound_member": false,
+     "role": "पूर्वकालक्रिया",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "भूतानाम्",
+     "lemma": "भूत",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 4,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "आगतिम्",
+     "lemma": "आगति",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "गतिम्",
+     "lemma": "गति",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 1,
+     "form": "पितृपैतामहे",
+     "lemma": "पितृपैतामह",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 1,
+     "form": "वृत्ते",
+     "lemma": "वृत्त",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "शाधि",
+     "lemma": "शास्",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Pres",
+      "Mood": "Imp",
+      "Person": "2",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "राज्यम्",
+     "lemma": "राज्य",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "यथोचितम्",
+     "lemma": "यथोचित",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 8,
+     "note": ""
+    }
+   ],
+   "compounds": [],
+   "anvaya": [
+    6,
+    7,
+    3,
+    4,
+    5,
+    0,
+    1,
+    2,
+    9,
+    10,
+    8
+   ],
+   "english": "Having firmly settled on this understanding, the coming and the going of beings, rule the kingdom as is fitting, in the conduct of your fathers and forefathers.",
+   "gold_issues": "आगतिम् (4) and गतिम् (5) taken as an asyndetic pair in apposition to बुद्धिम् (the content of the understanding); भूतानाम् attached to the first. यथोचितम् (10) is an adverbial accusative (अव्यय), tagged ADJ by gold. Subject of शाधि (you, the king) unexpressed. पितृपैतामह kept whole by gold."
+  },
+  {
+   "key": 107,
+   "id": "महाभारत ७९३०.२",
+   "number": 2,
+   "book": "महाभारत",
+   "text": "त्रिदशानपि चोद्युक्तान्सर्वशस्त्रधरान्युधि । वारयेद्यो रणे कर्णः सयक्षासुरमानवान् ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "त्रिदशान्",
+     "lemma": "त्रिदश",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "अपि",
+     "lemma": "अपि",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "च",
+     "lemma": "च",
+     "upos": "CONJ",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "उद्युक्तान्",
+     "lemma": "उद्युज्",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Plur",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "सर्व",
+     "lemma": "सर्व",
+     "upos": "PRON",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "शस्त्र",
+     "lemma": "शस्त्र",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 0,
+     "form": "धरान्",
+     "lemma": "धर",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 0,
+     "form": "युधि",
+     "lemma": "युध्",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 3,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "वारयेत्",
+     "lemma": "वारय्",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Pres",
+      "Mood": "Opt",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "यस्",
+     "lemma": "यद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 11,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "रणे",
+     "lemma": "रण",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "कर्णस्",
+     "lemma": "कर्ण",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 1,
+     "form": "स",
+     "lemma": "स",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "समासपूर्वपद",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 13,
+     "line": 1,
+     "form": "यक्ष",
+     "lemma": "यक्ष",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 14,
+     "line": 1,
+     "form": "असुर",
+     "lemma": "असुर",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 15,
+     "line": 1,
+     "form": "मानवान्",
+     "lemma": "मानव",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 0,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      4,
+      5,
+      6
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "सर्वेषां शस्त्राणां (कर्मधारय) धराः"
+    },
+    {
+     "members": [
+      12,
+      13,
+      14,
+      15
+     ],
+     "type": "बहुव्रीहि",
+     "vigraha": "यक्षासुरमानवैः (यक्षाः च असुराः च मानवाः च, द्वन्द्व) सह वर्तमानान्"
+    }
+   ],
+   "anvaya": [
+    9,
+    11,
+    10,
+    7,
+    3,
+    4,
+    5,
+    6,
+    12,
+    13,
+    14,
+    15,
+    0,
+    1,
+    2,
+    8
+   ],
+   "english": "Karṇa, who in combat could hold back even the gods, eager for battle and bearing all weapons, together with the Yakṣas, Asuras and men…",
+   "gold_issues": "relative clause whose correlative/main clause lies in a neighbouring verse, so वारयेत् (8) is the root; यः (9) is विशेषण of कर्णः. स (12) split by gold as ADV; treated as member of the सह-bahuvrīhi सयक्षासुरमानवान्. युधि (7) attached to उद्युक्तान् (\"ready for battle\"), रणे (10) to वारयेत्. अपि च stacked on त्रिदशान्."
+  },
+  {
+   "key": 108,
+   "id": "हरिवंश १७४६२.३०",
+   "number": 30,
+   "book": "हरिवंश",
+   "text": "सो ऽन्तरिक्षात्प्रपतितः केशवान्तःपुरे शिशुः । मायावत्या सह तया रूपवानिव मन्मथः ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "सस्",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "अन्तरिक्षात्",
+     "lemma": "अन्तरिक्ष",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Abl",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अपादान",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "प्रपतितस्",
+     "lemma": "प्रपत्",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "केशव",
+     "lemma": "केशव",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 4,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "अन्तःपुरे",
+     "lemma": "अन्तःपुर",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "शिशुस्",
+     "lemma": "शिशु",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 1,
+     "form": "मायावत्या",
+     "lemma": "मायावती",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Ins",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "करण",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 1,
+     "form": "सह",
+     "lemma": "सह",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "तया",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Ins",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "रूपवान्",
+     "lemma": "रूपवत्",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 11,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "इव",
+     "lemma": "इव",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 9,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "मन्मथस्",
+     "lemma": "मन्मथ",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 5,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      3,
+      4
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "केशवस्य अन्तःपुरम्"
+    }
+   ],
+   "anvaya": [
+    0,
+    5,
+    9,
+    10,
+    11,
+    8,
+    6,
+    7,
+    1,
+    3,
+    4,
+    2
+   ],
+   "english": "That child, like Manmatha in bodily form, came down from the sky into Keśava's inner apartments together with that Māyāvatī.",
+   "gold_issues": "प्रपतितः (2) is a कर्तरि क्त predicate. सह (7) a separate word: मायावत्या करण>verb, सह>मायावत्या, तया (8) विशेषण of the name. इव (10) attached to the word before it (रूपवान्); the standard मन्मथः (11) is विशेषण of शिशुः. सः (0) demonstrative with शिशुः."
+  },
+  {
+   "key": 109,
+   "id": "हरिवंश १७४६२.४४",
+   "number": 44,
+   "book": "हरिवंश",
+   "text": "अनेन शम्बरं हत्वा मायायुद्धविशारदम् । हता मायाश्च ताः सर्वा याभिर्देवानबाधत ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "अनेन",
+     "lemma": "इदम्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Ins",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "शम्बरम्",
+     "lemma": "शम्बर",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "हत्वा",
+     "lemma": "हन्",
+     "upos": "VERB",
+     "feats": {
+      "VerbForm": "Conv"
+     },
+     "compound_member": false,
+     "role": "पूर्वकालक्रिया",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "माया",
+     "lemma": "माया",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "युद्ध",
+     "lemma": "युद्ध",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "विशारदम्",
+     "lemma": "विशारद",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 1,
+     "form": "हतास्",
+     "lemma": "हन्",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Fem",
+      "Number": "Plur",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 1,
+     "form": "मायास्",
+     "lemma": "माया",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Fem",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "च",
+     "lemma": "च",
+     "upos": "CONJ",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "तास्",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Fem",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "सर्वास्",
+     "lemma": "सर्व",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Fem",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "याभिस्",
+     "lemma": "यद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Ins",
+      "Gender": "Fem",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "करण",
+     "head": 13,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 1,
+     "form": "देवान्",
+     "lemma": "देव",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 13,
+     "note": ""
+    },
+    {
+     "index": 13,
+     "line": 1,
+     "form": "अबाधत",
+     "lemma": "बाध्",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Impf",
+      "Mood": "Ind",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": 9,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      3,
+      4,
+      5
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "मायया युद्धं (मायायुद्धम्), तस्मिन् विशारदः"
+    }
+   ],
+   "anvaya": [
+    11,
+    12,
+    13,
+    0,
+    3,
+    4,
+    5,
+    1,
+    2,
+    9,
+    10,
+    7,
+    8,
+    6
+   ],
+   "english": "By him, having slain Śambara, skilled in magical warfare, all those magic powers too were destroyed, with which [Śambara] used to oppress the gods.",
+   "gold_issues": "passive participle predicate हताः (6) with instrumental agent अनेन (0, Pradyumna); the absolutive हत्वा shares that agent. Relative clause याभिः … अबाधत headed to the correlative ताः (9); the unexpressed subject of अबाधत is Śambara."
+  },
+  {
+   "key": 110,
+   "id": "कथासरित्सागर १७५३५.२७",
+   "number": 27,
+   "book": "कथासरित्सागर",
+   "text": "सप्तकक्ष्याविभक्तं तत्स पश्यन्सपरिच्छदः । प्रापन्मदनमालाया वासप्रासादमुन्नतम् ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "सप्त",
+     "lemma": "सप्तन्",
+     "upos": "NUM",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "कक्ष्या",
+     "lemma": "कक्ष्या",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "विभक्तम्",
+     "lemma": "विभज्",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 3,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "तत्",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "स",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "पश्यन्",
+     "lemma": "पश्",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Tense": "Pres",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 4,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 0,
+     "form": "स",
+     "lemma": "स",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "समासपूर्वपद",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 0,
+     "form": "परिच्छदस्",
+     "lemma": "परिच्छद",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 4,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "प्रापत्",
+     "lemma": "प्राप्",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Past",
+      "Mood": "Ind",
+      "Formation": "them",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "मदनमालायास्",
+     "lemma": "मदनमाला",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 11,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "वास",
+     "lemma": "वास",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 11,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "प्रासादम्",
+     "lemma": "प्रासाद",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 1,
+     "form": "उन्नतम्",
+     "lemma": "उन्नम्",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 11,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      0,
+      1,
+      2
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "सप्तभिः कक्ष्याभिः (सप्तकक्ष्याभिः, द्विगु) विभक्तम्"
+    },
+    {
+     "members": [
+      6,
+      7
+     ],
+     "type": "बहुव्रीहि",
+     "vigraha": "परिच्छदेन सह वर्तमानः"
+    },
+    {
+     "members": [
+      10,
+      11
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "वासाय प्रासादः"
+    }
+   ],
+   "anvaya": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    4,
+    9,
+    12,
+    10,
+    11,
+    8
+   ],
+   "english": "Seeing it, divided into seven courts, he, with his retinue, reached the lofty residential palace of Madanamālā.",
+   "gold_issues": "स (6) split by gold as ADV; treated as member of the सह-bahuvrīhi सपरिच्छदः. तत् (3, neuter) refers to a building named in the context (it cannot be masculine वासप्रासादम्); with no noun the pronoun heads its attribute विभक्तम्. पश्यन् (5) qualifies the expressed subject सः. प्रापत् = aorist of प्र+आप्."
+  },
+  {
+   "key": 221,
+   "id": "महाभारत ९२४०.४४",
+   "number": 44,
+   "book": "महाभारत",
+   "text": "दैवं वाप्यथ वा पित्र्यं यो ऽश्नीयाद्ब्राह्मणादिषु । अस्नातो ब्राह्मणो राजंस्तस्याधर्मो गवानृतम् ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "दैवम्",
+     "lemma": "दैव",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "वा",
+     "lemma": "वा",
+     "upos": "CONJ",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "अपि",
+     "lemma": "अपि",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "अथ",
+     "lemma": "अथ",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "वा",
+     "lemma": "वा",
+     "upos": "CONJ",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "पित्र्यम्",
+     "lemma": "पित्र्य",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 0,
+     "form": "यस्",
+     "lemma": "यद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 12,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 0,
+     "form": "अश्नीयात्",
+     "lemma": "अश्",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Pres",
+      "Mood": "Opt",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": 14,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 0,
+     "form": "ब्राह्मण",
+     "lemma": "ब्राह्मण",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 9,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 0,
+     "form": "आदिषु",
+     "lemma": "आदि",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "अ",
+     "lemma": "अ",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "समासपूर्वपद",
+     "head": 11,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "स्नातस्",
+     "lemma": "स्ना",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 12,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 1,
+     "form": "ब्राह्मणस्",
+     "lemma": "ब्राह्मण",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 13,
+     "line": 1,
+     "form": "राज्ञ्",
+     "lemma": "राजन्",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Voc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "सम्बोधन",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 14,
+     "line": 1,
+     "form": "तस्य",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 15,
+     "line": 1,
+     "form": "अधर्मस्",
+     "lemma": "अधर्म",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 16,
+     "line": 1,
+     "form": "गवानृतम्",
+     "lemma": "गवानृत",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विधेय",
+     "head": 15,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      8,
+      9
+     ],
+     "type": "बहुव्रीहि",
+     "vigraha": "ब्राह्मणः आदिः येषां तेषु"
+    },
+    {
+     "members": [
+      10,
+      11
+     ],
+     "type": "नञ्-तत्पुरुष",
+     "vigraha": "न स्नातः"
+    }
+   ],
+   "anvaya": [
+    13,
+    6,
+    10,
+    11,
+    12,
+    8,
+    9,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    14,
+    15,
+    16
+   ],
+   "english": "O king, the brahmin who, unbathed, eats [food] offered to the gods, or else [food] offered to the ancestors, among brahmins and the rest, his sin [is that of] a lie concerning a cow.",
+   "gold_issues": "अस्नातः is split as अ (10) + स्नातः (11), treated as a compound member. The gold vocative form राज्ञ् (13) should be राजन्. दैवम् (0) and पित्र्यम् (5) are substantivised ([अन्नम्] understood). वा अपि (1,2) is stacked on दैवम्; अथ वा (3,4) is read as one disjunctive particle introducing पित्र्यम्, so both point to 5. गवानृतम् (16) is lexicalised (गवि अनृतम्) and kept whole as in gold. The relative clause verb अश्नीयात् points to the correlative तस्य. Verbless main clause: अधर्मः is the subject and गवानृतम् the predicate."
+  },
+  {
+   "key": 222,
+   "id": "रामायण १०९९.२",
+   "number": 2,
+   "book": "रामायण",
+   "text": "कुशाम्बं कुशनाभं च आधूर्तरजसं वसुम् । दीप्तियुक्तान्महोत्साहान्क्षत्रधर्मचिकीर्षया । तानुवाच कुशः पुत्रान्धर्मिष्ठान्सत्यवादिनः ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "कुशाम्बम्",
+     "lemma": "कुशाम्ब",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "कुशनाभम्",
+     "lemma": "कुशनाभ",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "च",
+     "lemma": "च",
+     "upos": "CONJ",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "आधूर्तरजसम्",
+     "lemma": "आधूर्तरजस",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "वसुम्",
+     "lemma": "वसु",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 1,
+     "form": "दीप्ति",
+     "lemma": "दीप्ति",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 1,
+     "form": "युक्तान्",
+     "lemma": "युज्",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Plur",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 1,
+     "form": "महा",
+     "lemma": "महत्",
+     "upos": "ADJ",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "उत्साहान्",
+     "lemma": "उत्साह",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "क्षत्र",
+     "lemma": "क्षत्र",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 11,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "धर्म",
+     "lemma": "धर्म",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 11,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "चिकीर्षया",
+     "lemma": "चिकीर्षा",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Ins",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "करण",
+     "head": 13,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 2,
+     "form": "तान्",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 13,
+     "line": 2,
+     "form": "उवाच",
+     "lemma": "वच्",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Past",
+      "Mood": "Ind",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 14,
+     "line": 2,
+     "form": "कुशस्",
+     "lemma": "कुश",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 13,
+     "note": ""
+    },
+    {
+     "index": 15,
+     "line": 2,
+     "form": "पुत्रान्",
+     "lemma": "पुत्र",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 13,
+     "note": ""
+    },
+    {
+     "index": 16,
+     "line": 2,
+     "form": "धर्मिष्ठान्",
+     "lemma": "धर्मिष्ठ",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 15,
+     "note": ""
+    },
+    {
+     "index": 17,
+     "line": 2,
+     "form": "सत्य",
+     "lemma": "सत्य",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 18,
+     "note": ""
+    },
+    {
+     "index": 18,
+     "line": 2,
+     "form": "वादिनस्",
+     "lemma": "वादिन्",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 15,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      5,
+      6
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "दीप्त्या युक्तान्"
+    },
+    {
+     "members": [
+      7,
+      8
+     ],
+     "type": "बहुव्रीहि",
+     "vigraha": "महान् उत्साहः येषां तान्"
+    },
+    {
+     "members": [
+      9,
+      10,
+      11
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "क्षत्रस्य धर्मः (क्षत्रधर्मः), तस्य चिकीर्षा"
+    },
+    {
+     "members": [
+      17,
+      18
+     ],
+     "type": "उपपद-तत्पुरुष",
+     "vigraha": "सत्यं वदन्ति इति"
+    }
+   ],
+   "anvaya": [
+    14,
+    9,
+    10,
+    11,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    16,
+    17,
+    18,
+    12,
+    15,
+    13
+   ],
+   "english": "Out of a wish to have the duty of the kṣatriyas carried out, Kuśa spoke to those sons, Kuśāmba, Kuśanābha, Ādhūrtarajasa and Vasu, radiant, of great energy, most righteous, speakers of truth: …",
+   "gold_issues": "The four names (0, 1, 3, 4) are in apposition to the plural पुत्रान् (15), which heads and takes कर्म; the names are विशेषण>15, and तान् (12) is a resumptive demonstrative. Other recensions read the third name as असूर्तरजसम् or अमूर्तरजसम्. The speech follows in the next verse. क्षत्रधर्मचिकीर्षया (11) is taken as the cause of उवाच; it could also describe the sons (uncertain)."
+  },
+  {
+   "key": 223,
+   "id": "रामायण ४२५०.६",
+   "number": 6,
+   "book": "रामायण",
+   "text": "कथं त्रैलोक्यमाक्रम्य श्रिया वीर्येण चान्वितम् । अविषह्यं जघान त्वां मानुषो वनगोचरः ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "कथम्",
+     "lemma": "कथम्",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 9,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "त्रैलोक्यम्",
+     "lemma": "त्रैलोक्य",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "आक्रम्य",
+     "lemma": "आक्रम्",
+     "upos": "VERB",
+     "feats": {
+      "VerbForm": "Conv"
+     },
+     "compound_member": false,
+     "role": "पूर्वकालक्रिया",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "श्रिया",
+     "lemma": "श्री",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Ins",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "करण",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "वीर्येण",
+     "lemma": "वीर्य",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Ins",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "करण",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "च",
+     "lemma": "च",
+     "upos": "CONJ",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 4,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 0,
+     "form": "अन्वितम्",
+     "lemma": "अन्वित",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 10,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 1,
+     "form": "अ",
+     "lemma": "अ",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "समासपूर्वपद",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "विषह्यम्",
+     "lemma": "विषह्",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "VerbForm": "Gdv"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 10,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "जघान",
+     "lemma": "हन्",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Past",
+      "Mood": "Ind",
+      "Person": "1",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "त्वा",
+     "lemma": "त्वद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Acc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 9,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "मानुषस्",
+     "lemma": "मानुष",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 9,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 1,
+     "form": "वनगोचरस्",
+     "lemma": "वनगोचर",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 11,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      7,
+      8
+     ],
+     "type": "नञ्-तत्पुरुष",
+     "vigraha": "न विषह्यम्"
+    }
+   ],
+   "anvaya": [
+    0,
+    12,
+    11,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    9
+   ],
+   "english": "How did a human, a forest-roamer, slay you, who, having overrun the three worlds, were endowed with glory and valour, unassailable [as you were]?",
+   "gold_issues": "The gold tags जघान (9) Person=1; it should be 3 (subject मानुषः). The gold form त्वा (10) stands for the text's त्वाम्. अन्वितम् (6) is tagged Neut; it should be Masc, agreeing with त्वाम्. The agent of the absolutive आक्रम्य (2) is the slain Rāvaṇa (त्वाम्), not मानुषः, the subject of जघान, so it is attached to अन्वितम् rather than to the finite verb. अविषह्यम् is split as अ (7) + विषह्यम् (8), treated as a compound member."
+  },
+  {
+   "key": 224,
+   "id": "मत्स्यपुराण २३२७.२३७",
+   "number": 237,
+   "book": "मत्स्यपुराण",
+   "text": "प्रादुर्भावे ततस्तस्य ब्रह्मा ह्यासीत्पुरोहितः । युगाख्यायां चतुर्थ्यां तु आपन्नेषु सुरेषु वै ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "प्रादुर्भावे",
+     "lemma": "प्रादुर्भाव",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "ततस्",
+     "lemma": "ततस्",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "तस्य",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "ब्रह्मा",
+     "lemma": "ब्रह्मन्",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "हि",
+     "lemma": "हि",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "आसीत्",
+     "lemma": "अस्",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Impf",
+      "Mood": "Ind",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 0,
+     "form": "पुरोहितस्",
+     "lemma": "पुरोहित",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विधेय",
+     "head": 3,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 1,
+     "form": "युग",
+     "lemma": "युग",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "आख्यायाम्",
+     "lemma": "आख्य",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 9,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "चतुर्थायाम्",
+     "lemma": "चतुर्थ",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 11,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "तु",
+     "lemma": "तु",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 9,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "आपन्नेषु",
+     "lemma": "आपद्",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Masc",
+      "Number": "Plur",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 1,
+     "form": "सुरेषु",
+     "lemma": "सुर",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 11,
+     "note": ""
+    },
+    {
+     "index": 13,
+     "line": 1,
+     "form": "वै",
+     "lemma": "वै",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 11,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      7,
+      8
+     ],
+     "type": "बहुव्रीहि",
+     "vigraha": "युगम् आख्या यस्याः तस्याम्"
+    }
+   ],
+   "anvaya": [
+    1,
+    2,
+    0,
+    3,
+    4,
+    6,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12,
+    11,
+    13
+   ],
+   "english": "Then, at that manifestation of his, Brahmā was indeed the purohita. But in the fourth [age], the one called a yuga, when the gods had fallen into distress, …",
+   "gold_issues": "The gold form चतुर्थायाम् (9) should be चतुर्थ्याम् (feminine of चतुर्थ, as in the text). Line 2 begins a new sentence whose verb (सम्भूतः ...) is in the next verse. The locative absolute's predicate आपन्नेषु (11) therefore takes head `-`, with the time locative चतुर्थ्याम् attached to it. This is uncertain: read with आसीत्, both 9 and 11 would be अधिकरण>5. वै (13) is attached to the participle because the finite verb is outside the verse. The feminine noun understood with चतुर्थ्याम् is unclear."
+  },
+  {
+   "key": 225,
+   "id": "महाभारत ९२७८.२५",
+   "number": 25,
+   "book": "महाभारत",
+   "text": "अन्नं प्राणा नराणां हि सर्वमन्ने प्रतिष्ठितम् । अन्नदः पशुमान्पुत्री धनवान्भोगवानपि ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "अन्नम्",
+     "lemma": "अन्न",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "प्राणास्",
+     "lemma": "प्राण",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "विधेय",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "नराणाम्",
+     "lemma": "नर",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "हि",
+     "lemma": "हि",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "सर्वम्",
+     "lemma": "सर्व",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "अन्ने",
+     "lemma": "अन्न",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 0,
+     "form": "प्रतिष्ठितम्",
+     "lemma": "प्रतिष्ठा",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Neut",
+      "Number": "Sing",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 1,
+     "form": "अन्न",
+     "lemma": "अन्न",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "दस्",
+     "lemma": "द",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "पशुमान्",
+     "lemma": "पशुमत्",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विधेय",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "पुत्री",
+     "lemma": "पुत्रिन्",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विधेय",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "धनवान्",
+     "lemma": "धनवत्",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विधेय",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 1,
+     "form": "भोगवान्",
+     "lemma": "भोगवत्",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विधेय",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 13,
+     "line": 1,
+     "form": "अपि",
+     "lemma": "अपि",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 12,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      7,
+      8
+     ],
+     "type": "उपपद-तत्पुरुष",
+     "vigraha": "अन्नं ददाति इति"
+    }
+   ],
+   "anvaya": [
+    0,
+    3,
+    2,
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "english": "Food indeed is the life-breath of men; everything is established in food. The giver of food [becomes] rich in cattle, blessed with sons, wealthy and also rich in enjoyments.",
+   "gold_issues": "Three clauses. In the first, a verbless clause, the plural predicate प्राणाः goes with the singular subject अन्नम्. The third is verbless: अन्नदः is the subject, with four predicate adjectives (a list of states, all विधेय)."
+  },
+  {
+   "key": 226,
+   "id": "महाभारत ९२४४.९",
+   "number": 9,
+   "book": "महाभारत",
+   "text": "स बालं गर्दभं राजन्वहन्तं मातुरन्तिके । निरविध्यत्प्रतोदेन नासिकायां पुनः पुनः ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "सस्",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "बालम्",
+     "lemma": "बाल",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "गर्दभम्",
+     "lemma": "गर्दभ",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "राज्ञ्",
+     "lemma": "राजन्",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Voc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "सम्बोधन",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "वहन्तम्",
+     "lemma": "वह्",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Tense": "Pres",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "मातुर्",
+     "lemma": "मातृ",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 0,
+     "form": "अन्तिके",
+     "lemma": "अन्तिक",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 4,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 1,
+     "form": "निरविध्यत्",
+     "lemma": "निर्व्यध्",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Impf",
+      "Mood": "Ind",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "प्रतोदेन",
+     "lemma": "प्रतोद",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Ins",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "करण",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "नासिकायाम्",
+     "lemma": "नासिका",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "पुनर्",
+     "lemma": "पुनर्",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "पुनर्",
+     "lemma": "पुनर्",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 7,
+     "note": ""
+    }
+   ],
+   "compounds": [],
+   "anvaya": [
+    3,
+    0,
+    8,
+    9,
+    5,
+    6,
+    4,
+    1,
+    2,
+    10,
+    11,
+    7
+   ],
+   "english": "He, O king, pierced the young donkey, which was drawing [the cart] near its mother, on the nose with the goad again and again.",
+   "gold_issues": "The gold vocative form राज्ञ् (3) should be राजन्. The object of वहन्तम् is unexpressed. In the repeated पुनः पुनः, both words point to the verb."
+  },
+  {
+   "key": 227,
+   "id": "लिङ्गपुराण ५५६३.४१",
+   "number": 41,
+   "book": "लिङ्गपुराण",
+   "text": "नमः शिवाय देवाय ईश्वराय कपर्दिने । रुद्राय विष्णवे तुभ्यं ब्रह्मणे सूर्यमूर्तये ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "नमस्",
+     "lemma": "नमस्",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "शिवाय",
+     "lemma": "शिव",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Dat",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "देवाय",
+     "lemma": "देव",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Dat",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "ईश्वराय",
+     "lemma": "ईश्वर",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Dat",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "कपर्दिने",
+     "lemma": "कपर्दिन्",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Dat",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 1,
+     "form": "रुद्राय",
+     "lemma": "रुद्र",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Dat",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 1,
+     "form": "विष्णवे",
+     "lemma": "विष्णु",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Dat",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 1,
+     "form": "ते",
+     "lemma": "त्वद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Dat",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "सम्प्रदान",
+     "head": 0,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "ब्रह्मने",
+     "lemma": "ब्रह्मन्",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Dat",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "सूर्य",
+     "lemma": "सूर्य",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 10,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "मूर्तये",
+     "lemma": "मूर्ति",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Dat",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 7,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      9,
+      10
+     ],
+     "type": "बहुव्रीहि",
+     "vigraha": "सूर्यः मूर्तिः यस्य तस्मै"
+    }
+   ],
+   "anvaya": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    7,
+    0
+   ],
+   "english": "Homage to you, Śiva, the god, the Lord, the wearer of matted locks, Rudra, Viṣṇu, Brahmā, whose form is the sun.",
+   "gold_issues": "The text has तुभ्यम् where the gold has ते (7). The gold form ब्रह्मने (8) should be ब्रह्मणे. नमः is taken as the subject of a verbless clause. The personal pronoun heads; the divine names and epithets are all विशेषण to it, as in D48 and D50, though one could instead let शिवाय head the list."
+  },
+  {
+   "key": 228,
+   "id": "कथासरित्सागर १००१४.९",
+   "number": 9,
+   "book": "कथासरित्सागर",
+   "text": "तदारुह्य करेणुं तां सह वासवदत्तया । सायुधेनापयातव्यं नक्तं गुप्तमितस्त्वया ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "तदा",
+     "lemma": "तदा",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "आरुह्य",
+     "lemma": "आरुह्",
+     "upos": "VERB",
+     "feats": {
+      "VerbForm": "Conv"
+     },
+     "compound_member": false,
+     "role": "पूर्वकालक्रिया",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "करेणुम्",
+     "lemma": "करेणु",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "ताम्",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "सह",
+     "lemma": "सह",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "वासवदत्तया",
+     "lemma": "वासवदत्ता",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Ins",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "करण",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 1,
+     "form": "स",
+     "lemma": "स",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "समासपूर्वपद",
+     "head": 7,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 1,
+     "form": "आयुधेन",
+     "lemma": "आयुध",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Ins",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 12,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "अपयातव्यम्",
+     "lemma": "अपया",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Neut",
+      "Number": "Sing",
+      "VerbForm": "Gdv"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "नक्तम्",
+     "lemma": "नक्त",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "गुप्तम्",
+     "lemma": "गुप्",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Neut",
+      "Number": "Sing",
+      "VerbForm": "Part"
+     },
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "इतस्",
+     "lemma": "इतस्",
+     "upos": "ADV",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 1,
+     "form": "त्वया",
+     "lemma": "त्वद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Ins",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 8,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      6,
+      7
+     ],
+     "type": "बहुव्रीहि",
+     "vigraha": "आयुधेन सह वर्तमानेन"
+    }
+   ],
+   "anvaya": [
+    0,
+    6,
+    7,
+    12,
+    4,
+    5,
+    3,
+    2,
+    1,
+    9,
+    10,
+    11,
+    8
+   ],
+   "english": "Then, having mounted that she-elephant together with Vāsavadattā, you, armed, are to slip away from here by night, in secret.",
+   "gold_issues": "स (6) is split from सायुधेन and treated as a compound member (a सह-bahuvrīhi); आयुधेन is tagged Masc as the bahuvrīhi final (आयुध is neuter). तदारुह्य could also be split तत् आरुह्य (\"therefore\"). नक्तम् (9, tagged NOUN Acc) and गुप्तम् (10, tagged Nom participle) are used adverbially and marked अव्यय. The impersonal gerundive अपयातव्यम् has the instrumental agent त्वया (कर्ता)."
+  },
+  {
+   "key": 229,
+   "id": "महाभारत ७७८५.३०",
+   "number": 30,
+   "book": "महाभारत",
+   "text": "सा वध्यमाना समरे पाण्डवानां महाचमूः । प्रत्युद्ययौ रणे रक्षो देवसेना यथा बलिम् ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "सा",
+     "lemma": "तद्",
+     "upos": "PRON",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "वध्यमाना",
+     "lemma": "वध्",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Fem",
+      "Number": "Sing",
+      "Tense": "Pres",
+      "VerbForm": "Part",
+      "Voice": "Pass"
+     },
+     "compound_member": false,
+     "role": "विशेषण",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "समरे",
+     "lemma": "समर",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "पाण्डवानाम्",
+     "lemma": "पाण्डव",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "महा",
+     "lemma": "महत्",
+     "upos": "ADJ",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 0,
+     "form": "चमूस्",
+     "lemma": "चमू",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 1,
+     "form": "प्रत्युद्ययौ",
+     "lemma": "प्रत्युद्या",
+     "upos": "VERB",
+     "feats": {
+      "Tense": "Past",
+      "Mood": "Ind",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "क्रिया",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 1,
+     "form": "रणे",
+     "lemma": "रण",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Loc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "अधिकरण",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "रक्षस्",
+     "lemma": "रक्षस्",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "देव",
+     "lemma": "देव",
+     "upos": "NOUN",
+     "feats": {},
+     "compound_member": true,
+     "role": "समासपूर्वपद",
+     "head": 10,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "सेना",
+     "lemma": "सेना",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 11,
+     "line": 1,
+     "form": "यथा",
+     "lemma": "यथा",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 6,
+     "note": ""
+    },
+    {
+     "index": 12,
+     "line": 1,
+     "form": "बलिम्",
+     "lemma": "बलि",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Acc",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्म",
+     "head": 6,
+     "note": ""
+    }
+   ],
+   "compounds": [
+    {
+     "members": [
+      4,
+      5
+     ],
+     "type": "कर्मधारय",
+     "vigraha": "महती चमूः"
+    },
+    {
+     "members": [
+      9,
+      10
+     ],
+     "type": "तत्पुरुष",
+     "vigraha": "देवानां सेना"
+    }
+   ],
+   "anvaya": [
+    0,
+    2,
+    1,
+    3,
+    4,
+    5,
+    7,
+    8,
+    6,
+    11,
+    9,
+    10,
+    12
+   ],
+   "english": "That great army of the Pāṇḍavas, being slaughtered in the battle, advanced in the fight against the Rākṣasa, as the army of the gods [advanced] against Bali.",
+   "gold_issues": "The comparison clause देवसेना यथा बलिम् is gapped (प्रत्युद्ययौ understood). Its words are attached to प्रत्युद्ययौ (§4.13), with यथा pointing to the shared verb."
+  },
+  {
+   "key": 230,
+   "id": "महाभारत ६०५३.७",
+   "number": 7,
+   "book": "महाभारत",
+   "text": "साधूनामपरित्यागः कुलीनानां च धारणम् । निचयश्च निचेयानां सेवा बुद्धिमतामपि ॥",
+   "words": [
+    {
+     "index": 0,
+     "line": 0,
+     "form": "साधूनाम्",
+     "lemma": "साधु",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 1,
+     "line": 0,
+     "form": "अपरित्यागस्",
+     "lemma": "अपरित्याग",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": null,
+     "note": ""
+    },
+    {
+     "index": 2,
+     "line": 0,
+     "form": "कुलीनानाम्",
+     "lemma": "कुलीन",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 4,
+     "note": ""
+    },
+    {
+     "index": 3,
+     "line": 0,
+     "form": "च",
+     "lemma": "च",
+     "upos": "CONJ",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 2,
+     "note": ""
+    },
+    {
+     "index": 4,
+     "line": 0,
+     "form": "धारणम्",
+     "lemma": "धारण",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Neut",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 5,
+     "line": 1,
+     "form": "निचयस्",
+     "lemma": "निचय",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 6,
+     "line": 1,
+     "form": "च",
+     "lemma": "च",
+     "upos": "CONJ",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 7,
+     "line": 1,
+     "form": "निचेयानाम्",
+     "lemma": "निचि",
+     "upos": "VERB",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Masc",
+      "Number": "Plur",
+      "VerbForm": "Gdv"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 5,
+     "note": ""
+    },
+    {
+     "index": 8,
+     "line": 1,
+     "form": "सेवा",
+     "lemma": "सेवा",
+     "upos": "NOUN",
+     "feats": {
+      "Case": "Nom",
+      "Gender": "Fem",
+      "Number": "Sing"
+     },
+     "compound_member": false,
+     "role": "कर्ता",
+     "head": 1,
+     "note": ""
+    },
+    {
+     "index": 9,
+     "line": 1,
+     "form": "बुद्धिमताम्",
+     "lemma": "बुद्धिमत्",
+     "upos": "ADJ",
+     "feats": {
+      "Case": "Gen",
+      "Gender": "Masc",
+      "Number": "Plur"
+     },
+     "compound_member": false,
+     "role": "सम्बन्ध",
+     "head": 8,
+     "note": ""
+    },
+    {
+     "index": 10,
+     "line": 1,
+     "form": "अपि",
+     "lemma": "अपि",
+     "upos": "PART",
+     "feats": {},
+     "compound_member": false,
+     "role": "अव्यय",
+     "head": 9,
+     "note": ""
+    }
+   ],
+   "compounds": [],
+   "anvaya": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    5,
+    6,
+    9,
+    10,
+    8
+   ],
+   "english": "Not abandoning the good, and supporting the well-born, and gathering what ought to be gathered, and also serving the wise …",
+   "gold_issues": "A verbless list whose predicate is outside the verse. The coordinated subjects point to the first, अपरित्यागः (§4.13). अपरित्यागः is kept whole in gold (न परित्यागः). The gerundive निचेयानाम् (7) is substantivised. The genitives are objective genitives of the verbal nouns."
+  }
+ ]
+}
