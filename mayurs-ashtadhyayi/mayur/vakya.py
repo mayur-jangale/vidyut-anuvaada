@@ -35,7 +35,8 @@ def _head_priority(words: list[Word], i: int, verbs: list[int]) -> float:
     cls = (used_as := substantive(words[i])) or lemma_class(m.lemma)  # भूतानि "beings": the use (vakya_head)
     nxt = words[k] if (k := following(words, i)) is not None else None  # (सस् महा-कपिस्: a compound is one word)
     points = m.lemma in DEMONSTRATIVE and nxt is not None and nxt.line == words[i].line and nxt.morph is not None \
-        and not nxt.in_compound and agrees(m, nxt.morph) and nxt.morph.lemma not in PRONOUNS
+        and not nxt.in_compound and agrees(m, nxt.morph) and nxt.morph.lemma not in PRONOUNS \
+        and k not in _QUALIFYING  # (सस् महाबाहुस्: a बहुव्रीहि qualifies, 2.2.24 अनेकमन्यपदार्थे; सस् is pointed at)
     to_noun = points and not any(
         agrees(m, w.morph) for w in words[k + 1:] if w.line == words[i].line and w.morph is not None
         and not w.in_compound)  # (इदम् पवित्रम् पापघ्नम् पुण्यम्: a list of predicates; इदम् is the subject)
@@ -50,7 +51,7 @@ def _head_priority(words: list[Word], i: int, verbs: list[int]) -> float:
         score = min(score, 0.3)  # पञ्च बालकाः: a संख्या (1.1.23) counts the noun it stands with
     if m.lemma in OWN:
         score = 0.05  # तत् स्वम्: "that, his own"
-    if m.krt and not used_as and cls != "noun":  # (वित्तम् "wealth" heads यत् वित्तम्); below a demonstrative:
+    if m.krt and cls != "noun":  # (वित्तम् "wealth", used as a noun, heads यत् वित्तम्); below a demonstrative:
         score -= 0.6  # चङ्क्रम्यमाणौ तौ, the participle says something of the one तौ points at
     if i > 0 and words[i - 1].in_compound:
         score -= 0.5
@@ -184,7 +185,7 @@ def _set(words: list[Word], i: int, role: str, head: Optional[int]) -> None:
     words[i] = replace(words[i], role=role, head=head)
 
 
-DEMONSTRATIVE = {"तद्", "एतद्", "इदम्", "अदस्"}
+from mayur.vakya_head import DEMONSTRATIVE  # noqa: E402  (तद्, एतद्, इदम्, अदस्)
 from mayur.vakya_nominal import NUMERAL  # noqa: E402
 OWN = {"स्व", "स्वक", "स्वीय", "निज"}
 # क्त forms that take a तृतीया of what one is furnished with or parted from, not of an agent (2.3.18 करण)

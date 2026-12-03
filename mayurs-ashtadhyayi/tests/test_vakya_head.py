@@ -26,6 +26,11 @@ def _v(form, root, vacana="एकवचन", prayoga="कर्तरि"):
     return replace(verb(form, root, "लट्", prayoga), vacana=vacana)
 
 
+def _lines(r, *cuts):
+    """Half-verse number of each word: a new half-verse begins at each index in ``cuts``."""
+    return replace(r, words=[replace(w, line=sum(k >= c for c in cuts)) for k, w in enumerate(r.words)])
+
+
 # a passive verb's कर्म is in the nominative (3.4.69, 2.3.46)
 
 def test_nominative_before_a_passive_verb_is_its_karma():
@@ -173,3 +178,53 @@ def test_demonstrative_before_a_locative_noun_goes_with_that_noun():
                        ("धर्मे", False, [nom("धर्मे", "धर्म", LOC)]),
                        ("तिष्ठति", False, [_v("तिष्ठति", "स्था")])]))
     assert _r(r, "अस्मिन्") == ("विशेषण", "धर्मे")
+
+
+# what the rules must leave alone (review of the head rules)
+
+def test_demonstrative_before_a_bahuvrihi_is_the_head():
+    r = _resolve(hand([("सस्", False, [nom("सस्", "तद्", NOM)]),
+                       ("महा", True, [stem("महा")]),
+                       ("बाहुस्", False, [nom("बाहुस्", "बाहु", NOM)]),
+                       ("वनम्", False, [nom("वनम्", "वन", ACC, N)]),
+                       ("गच्छति", False, [_v("गच्छति", "गम्")])]))
+    assert any("बहुव्रीहि" in c.samasa for c in r.compounds)
+    assert _r(r, "सस्") == ("कर्ता", "गच्छति")  # 2.2.24: the बहुव्रीहि "great-armed" qualifies सस्
+    assert _r(r, "बाहुस्") == ("विशेषण", "सस्")
+
+
+def test_nama_after_an_interrogative_is_not_a_name():
+    r = _resolve(hand([("कस्", False, [nom("कस्", "किम्", NOM)]),
+                       ("नाम", False, [avyaya("नाम")]),
+                       ("राजा", False, [nom("राजा", "राजन्", NOM)]),
+                       ("गच्छति", False, [_v("गच्छति", "गम्")])]))
+    assert _r(r, "राजा") == ("कर्ता", "गच्छति")  # "which king, pray, goes?"
+    assert _r(r, "कस्") == ("विशेषण", "राजा")
+
+
+def test_tad_does_not_head_a_noun_named_in_the_verbless_half_verse_before():
+    r = _resolve(_lines(hand([("गोपालस्", False, [nom("गोपालस्", "गोपाल", NOM)]),
+                              ("वीरस्", False, [nom("वीरस्", "वीर", NOM)]),
+                              ("सस्", False, [nom("सस्", "तद्", NOM)]), ("च", False, [avyaya("च")]),
+                              ("वनम्", False, [nom("वनम्", "वन", ACC, N)]),
+                              ("गत्वा", False, [avyaya("गत्वा", krt="क्त्वा")]),
+                              ("बालकस्", False, [nom("बालकस्", "बालक", NOM)]),
+                              ("आगच्छत्", False, [_v("आगच्छत्", "गम्")])]), 2))
+    assert _r(r, "सस्")[0] == "विशेषण"  # the one named in the half-verse before is spoken of
+
+
+def test_plural_of_a_name_names_a_kind():
+    r = _resolve(hand([("हरयस्", False, [nom("हरयस्", "हरि", NOM, vacana=PL)]),
+                       ("वानरास्", False, [nom("वानरास्", "वानर", NOM, vacana=PL)]),
+                       ("वनम्", False, [nom("वनम्", "वन", ACC, N)]),
+                       ("गच्छन्ति", False, [_v("गच्छन्ति", "गम्", PL)])]))
+    assert _r(r, "वानरास्") == ("कर्ता", "गच्छन्ति")  # हरयस् "monkeys", not the name Hari
+    assert _r(r, "हरयस्") == ("विशेषण", "वानरास्")
+
+
+def test_krt_adjective_ranks_below_the_demonstrative():
+    r = _resolve(hand([("जानामि", False, [replace(_v("जानामि", "ज्ञा"), purusha="उत्तमपुरुष")]),
+                       ("शक्यम्", False, [replace(nom("शक्यम्", "शक्य", NOM, N, krt="यत्"), root="शक्")]),
+                       ("तत्", False, [nom("तत्", "तद्", NOM, N)])]))
+    assert _r(r, "तत्")[0] != "विशेषण"  # शक्य, used as an adjective, says something of what तत् points at
+    assert _r(r, "शक्यम्")[0] != "कर्ता"

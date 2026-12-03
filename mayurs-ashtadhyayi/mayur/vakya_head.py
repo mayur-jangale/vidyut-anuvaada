@@ -19,7 +19,7 @@ from __future__ import annotations
 from typing import Optional
 
 from mayur.model import Morph, Word
-from mayur.shabdabodha import PRATHAMA, PRONOUNS, is_case, is_finite, nominal_person
+from mayur.shabdabodha import PRATHAMA, PRONOUNS, is_case, is_finite, lemma_class, nominal_person
 
 USAGE = {"NOUN": "noun", "ADJ": "adjective", "PRON": "pronoun", "VERB": ""}  # corpus tag -> class
 DEMONSTRATIVE = {"तद्", "एतद्", "इदम्", "अदस्"}
@@ -50,8 +50,8 @@ def substantive(word: Word) -> Optional[str]:
 
 def following(words: list[Word], i: int) -> Optional[int]:
     """Index of the word after word ``i``, a compound counted as one word: its members are skipped and its
-    final member, which carries the ending, stands for it (1.2.46 a समास is one प्रातिपदिक). सस् महा-कपिस्:
-    the word after सस् is कपिस्."""
+    final member, which carries the ending, stands for it (1.2.46 a समास is one प्रातिपदिक; 2.4.71
+    सुपो धातुप्रातिपदिकयोः drops the members' endings). सस् महा-कपिस्: the word after सस् is कपिस्."""
     j = i + 1
     while j < len(words) and words[j].in_compound:
         j += 1
@@ -65,7 +65,7 @@ def head_bonus(words: list[Word], i: int, cls: str, score: float, verbal: bool) 
     m = words[i].morph
     if named(words, i) or resumes(words, i):
         return TOP
-    if m is not None and cls == "noun" and proper_name(m.lemma) and (verbal or m.vibhakti != PRATHAMA):
+    if m is not None and cls == "noun" and proper_name(words, i) and (verbal or m.vibhakti != PRATHAMA):
         return score + 0.3
     return score
 
@@ -73,21 +73,35 @@ def head_bonus(words: list[Word], i: int, cls: str, score: float, verbal: bool) 
 def named(words: list[Word], i: int) -> bool:
     """लवणस् नाम दानवस्: the nominal right before the particle नाम ("by name", a निपात 1.4.57 चादयोऽसत्त्वे)
     is the name of the one the group speaks of; the other words say what he is. Taking the name as the head
-    follows the reference files' convention (as रामस् … राजा), not a rule of the grammar."""
+    follows the reference files' convention (as रामस् … राजा), not a rule of the grammar. After a pronoun
+    नाम is the particle "pray, indeed" (को नाम राजा …, किम् नाम कार्यम्): it names no one, and the rule is
+    silent."""
     k = following(words, i)
     after = words[k] if k is not None and words[k].line == words[i].line else None
     m = after.morph if after is not None else None
+    own = words[i].morph
+    if own is None or own.lemma in PRONOUNS or lemma_class(own.lemma) == "pronoun":
+        return False
     return after is not None and m is not None and m.kind == "avyaya" and after.form == "नाम"
 
 
-def proper_name(lemma: str) -> bool:
-    """A lemma the meaning tables class as a proper name (व्यक्तिवाचक: सुग्रीव, लङ्का), as against a noun
-    of a kind (पुरी, हरिवर). In पुरीम् लङ्काम्, हरिवरस् सुग्रीवस् the name heads and the common noun says
-    what it is: the reference files' convention, not a rule of the grammar."""
-    from mayur import gloss
+def proper_name(words: list[Word], i: int) -> bool:
+    """Word ``i`` names one person or place (व्यक्तिवाचक: सुग्रीव, लङ्का), as against a noun of a kind (पुरी,
+    हरिवर). In पुरीम् लङ्काम्, हरिवरस् सुग्रीवस् the name heads and the common noun says what it is: the
+    reference files' convention, not a rule of the grammar. The meaning table must class the lemma as a name,
+    the form must not be plural (a name names one: हरयस्, दानवास् name a kind), and where the corpus gives the
+    lemma common senses too (हरि "monkey", कृष्ण "black", भीम "terrible") the sense chosen in context
+    (mayur.senses) must be a name (a capitalised label)."""
+    from mayur import gloss, senses
 
-    entry = gloss._draft().get(lemma) or []
-    return len(entry) > 1 and entry[1] == "name"
+    m = words[i].morph
+    entry = gloss._draft().get(m.lemma) or []
+    if len(entry) < 2 or entry[1] != "name" or m.vacana == "बहुवचन":
+        return False
+    line = [k for k, w in enumerate(words) if w.line == words[i].line and w.morph is not None]
+    slots = [senses.slot_of_morph(words[k].morph, words[k].in_compound) for k in line]
+    label, _ = senses.choose(m.lemma, senses.context_at(slots, line.index(i)))
+    return not label or label[:1].isupper()
 
 
 def resumes(words: list[Word], i: int) -> bool:
@@ -98,12 +112,26 @@ def resumes(words: list[Word], i: int) -> bool:
     m = words[i].morph
     if m is None or m.kind != "subanta" or m.lemma not in ANAPHORIC:
         return False
-    partners = [j for j, w in enumerate(words) if j != i and w.line == words[i].line and not w.in_compound
-                and w.morph is not None and w.morph.kind == "subanta" and _same(m, w.morph)]
+    agreeing = [j for j, w in enumerate(words) if j != i and not w.in_compound and w.morph is not None
+                and w.morph.kind == "subanta" and _same(m, w.morph)]
+    partners = [j for j in agreeing if words[j].line == words[i].line]
+    if _named_before(words, i, agreeing):
+        return False
     k = following(words, i)
     while k is not None and words[k].form in PARTICLES:
         k = following(words, k)
     return bool(partners) and min(partners) > i and k not in partners
+
+
+def _named_before(words: list[Word], i: int, agreeing: list[int]) -> bool:
+    """रामस् वीरस् । सस् च … आगच्छत्: an agreeing noun in the half-verse before, which has no finite verb of its own
+    and so belongs to the clause of तद्'s half-verse, names the one तद् resumes; that noun, not the pronoun, is
+    spoken of. (TOP is given over the members of तद्'s own half-verse only.)"""
+    before = words[i].line - 1
+    if any(w.line == before and is_finite(w.morph) for w in words):
+        return False
+    return any(words[j].line == before and not words[j].morph.krt and lemma_class(words[j].morph.lemma) == "noun"
+               for j in agreeing)
 
 
 def _same(a: Morph, b: Morph) -> bool:
