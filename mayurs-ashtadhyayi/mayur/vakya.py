@@ -211,46 +211,6 @@ def _line_verbal(words: list[Word], i: int, verbs: list[int], others: list[int])
     return min(near, key=lambda j: (abs(j - i), j < i)) if near else None
 
 
-def _particle_head(words: list[Word], i: int, verbs: list[int], verbals: list[int], region: dict[int, int]) -> Optional[int]:
-    """च/वा/एव/अपि … join the word they follow (skipping other enclitics); other particles the nearest
-    verbal form of their half-verse (finite, absolutive or participle), else a verb of their clause."""
-    if words[i].form == "तु" and i > 0:  # सौमित्रिः तु, राघवः … तु: तु sets its topic, the agent, against what
-        agent = [j for j, w in enumerate(words) if w.line == words[i].line and w.role == "कर्ता"]  # went before;
-        return _pick(agent, words, i) if agent else i - 1  # (nipāta 1.4.57; choice by position) else its word
-    if words[i].form in ENCLITIC and i > 0:
-        j = i - 1
-        while j > 0 and words[j].form in ENCLITIC and words[j].line == words[i].line:
-            j -= 1
-        return j
-    line = words[i].line
-    if words[i].form in NEGATION:  # न negates what follows it: the finite verb of its half-verse, else a predicate
-        after = [j for j in verbs if j > i and words[j].line == line] or \
-                [j for j, w in enumerate(words) if j > i and w.line == line and not w.in_compound and w.morph is not None
-                 and w.morph.kind == "subanta" and w.morph.krt in PREDICATE_KRT and w.morph.vibhakti == PRATHAMA]
-        if after:
-            return after[0]
-        nxt = i + 1  # न संशयस्: with no verb in its half-verse it denies the noun right after it (न अतः पुण्यतरम्:
-        while nxt < len(words) and words[nxt].line == line and words[nxt].morph is not None \
-                and words[nxt].morph.kind == "avyaya":  # particles between are skipped)
-            nxt += 1
-        if nxt < len(words) and words[nxt].line == line and not any(j in verbs for j in range(len(words)) if words[j].line == line) \
-                and words[nxt].morph is not None and words[nxt].morph.kind == "subanta" and words[nxt].morph.vibhakti == PRATHAMA:
-            return nxt
-    if _segment(words, i) is not None:
-        return _segment(words, i)
-    verbal_in_line = any(words[j].line == line for j in verbs + verbals)
-    near = [j for j, w in enumerate(words) if j != i and w.line == line and not w.in_compound
-            and (j in verbs or j in verbals or (w.morph is not None and w.morph.kind == "subanta" and w.morph.krt in PREDICATE_KRT
-                                                and not (verbal_in_line and lemma_class(w.morph.lemma) == "noun")))]
-    # (ददौ नित्यम् वित्तम्: beside a verb, a participle that has become a noun is no predicate)
-    if words[i].form in CONNECTIVE:
-        near = _connective_head(words, i, near, verbs, verbals)
-    if near:
-        return min(near, key=lambda j: (abs(j - i), j < i))
-    pool = [v for v in verbs if region[words[v].line] == region[line]]
-    return _pick(pool, words, i) if pool else None  # verbless: attached to the subject by _attach_verbless
-
-
 def _conjuncts(words: list[Word], group: list[int], head: int) -> list[int]:
     """Members of an agreement group joined to its head by च/वा (A B च, A च B च): nouns or pronouns
     followed by the particle, or preceding a head that is followed by it. Qualifiers are not conjuncts."""
@@ -464,6 +424,7 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
     pronoun_subject_of_copula(words, notes)
     _attach_verbless(words, region, in_region, notes)
     oblique_governors(words, notes)  # vakya_oblique
+    postposition_objects(words, notes)  # वालिवधम् प्रति: the accusative of a कर्मप्रवचनीय (vakya_avyaya)
     from mayur.vakya_personal import qualify_personal
 
     qualify_personal(words, _QUALIFYING, notes)
@@ -477,8 +438,9 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
 
 
 from mayur.vakya_nominal import _attach_verbless, _determiner, can_be_subject  # noqa: E402,F401
-from mayur.vakya_clause import _attach_orphans, _connective_head, agent_expressed, line_predicate  # noqa: E402
+from mayur.vakya_clause import _attach_orphans, agent_expressed, line_predicate  # noqa: E402
 from mayur.vakya_genitive import _adjacent_nominal, attach_genitives, enclitic_owner, genitive_after  # noqa: E402,F401
 from mayur.vakya_oblique import nearer_verbal, oblique_governors  # noqa: E402
 from mayur.vakya_head import following, head_bonus, passive_karma, pointer_stays, substantive  # noqa: E402
 from mayur.vakya_predicate import expressed_by, is_copula, pronoun_subject_of_copula  # noqa: E402
+from mayur.vakya_avyaya import particle_head as _particle_head, postposition_objects  # noqa: E402

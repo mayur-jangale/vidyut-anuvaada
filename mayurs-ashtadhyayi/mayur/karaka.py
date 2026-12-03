@@ -13,8 +13,9 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Optional
 
-from mayur.karaka_rules import (ADHI_SHI, BHI_ARTHA, DVIKARMAKA, GATI_AKARMAKA, KALA_ADHVA, KRUDHA_ARTHA, RUCI_ARTHA,
-                                RULES, SEPARATION, SIMILAR, UPAPADA_WORDS, VARANA_ARTHA, VIBHAKTI)
+from mayur.karaka_rules import (ADHI_SHI, BHI_ARTHA, DVIKARMAKA, GATI_AKARMAKA, KALA_ADHVA, KARMAPRAVACANIYA,
+                                KRUDHA_ARTHA, RUCI_ARTHA, RULES, SEPARATION, SIMILAR, UPAPADA_WORDS, VARANA_ARTHA,
+                                VIBHAKTI)
 from mayur.model import Morph, Reading
 
 P1, P2, P3, P4, P5, P6, P7, PS = "प्रथमा", "द्वितीया", "तृतीया", "चतुर्थी", "पञ्चमी", "षष्ठी", "सप्तमी", "सम्बोधन"
@@ -158,6 +159,8 @@ def expected_cases(role: str, governor: Optional[Morph], dependent: Optional[Mor
     if role in KARAKAS:
         if is_verbal(governor):
             return _karaka_cases(role, governor, dependent)
+        if role == "कर्म" and governor is not None and governor.kind == "avyaya" and governor.lemma in KARMAPRAVACANIYA:
+            return [Licence(role, P2, ("1.4.90", "2.3.8"), "कर्मप्रवचनीययुक्ते द्वितीया")]  # वालिवधम् प्रति
         if role == "अधिकरण" and governor is not None and governor.kind == "subanta":  # वीर्ये सदृशस्
             return [Licence(role, P7, ("1.4.45", "2.3.36"), "आधारः of the understood अस्ति (अध्याहार)")]
         return [lic for lic in upapada(governor) if lic.role == role]  # रामाय नमः (UPAPADA_ROLE)
