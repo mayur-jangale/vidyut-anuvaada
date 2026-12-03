@@ -162,7 +162,8 @@ def test_double_object():
 
 def test_upapada_sentences():
     r = _lex([("रामाय", False), ("नमस्", False)])
-    assert (_w(r, "रामाय").role, _w(r, "रामाय").role_sutras) == ("सम्बन्ध", ("2.3.16",))
+    # 2.3.16 gives the case; the one saluted is labelled सम्प्रदान, as the reference sets do (karaka.UPAPADA_ROLE)
+    assert (_w(r, "रामाय").role, _w(r, "रामाय").role_sutras) == ("सम्प्रदान", ("2.3.16",))
     # (सह before a noun is now joined to it as a compound prefix by compounds.annotate, so सह follows here)
     r = _lex([("सीता", False), ("रामेण", False), ("सह", False), ("गच्छति", False)])
     w = _w(r, "रामेण")

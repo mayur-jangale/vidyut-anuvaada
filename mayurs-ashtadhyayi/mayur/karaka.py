@@ -30,6 +30,10 @@ BHAVA_KRT = {"घञ्", "ल्युट्", "क्तिन्", "अ", "�
 NO_GENITIVE = NISHTHA | LA_ADESHA | AVYAYA_KRT | {"तृन्", "खल्"}  # 2.3.69
 PARTICIPLES = NISHTHA | LA_ADESHA
 VERBAL_KRT = PARTICIPLES | AVYAYA_KRT | KRTYA
+# The role an उपपदविभक्ति is labelled with. 2.3.16 नमःस्वस्ति… gives the चतुर्थी of the one saluted or
+# blessed (रामाय नमः); the अष्टाध्यायी does not make it a कारक, but the one the salutation is meant for is
+# labelled सम्प्रदान, as the reference sets do (an annotation convention, cf. 1.4.32). Other उपपद cases: सम्बन्ध.
+UPAPADA_ROLE = {P4: "सम्प्रदान"}
 
 
 @dataclass(frozen=True)
@@ -140,8 +144,8 @@ def upapada(gov: Optional[Morph]) -> list[Licence]:
     if gov is None:
         return []
     names = {gov.lemma, gov.form, gov.stem}
-    out = [Licence("सम्बन्ध", UPAPADA_WORDS[n][0], UPAPADA_WORDS[n][1], "उपपदविभक्ति") for n in names
-           if n in UPAPADA_WORDS]
+    out = [Licence(UPAPADA_ROLE.get(UPAPADA_WORDS[n][0], "सम्बन्ध"), UPAPADA_WORDS[n][0], UPAPADA_WORDS[n][1],
+                   "उपपदविभक्ति") for n in names if n in UPAPADA_WORDS]
     if names & SEPARATION:
         out += [Licence("सम्बन्ध", P3, ("2.3.32",), "उपपदविभक्ति"), Licence("सम्बन्ध", P5, ("2.3.32",), "पक्षे पञ्चमी")]
     if names & SIMILAR:
@@ -156,9 +160,9 @@ def expected_cases(role: str, governor: Optional[Morph], dependent: Optional[Mor
             return _karaka_cases(role, governor, dependent)
         if role == "अधिकरण" and governor is not None and governor.kind == "subanta":  # वीर्ये सदृशस्
             return [Licence(role, P7, ("1.4.45", "2.3.36"), "आधारः of the understood अस्ति (अध्याहार)")]
-        return []
+        return [lic for lic in upapada(governor) if lic.role == role]  # रामाय नमः (UPAPADA_ROLE)
     if role == "सम्बन्ध":
-        return upapada(governor) + [Licence(role, P6, ("2.3.50",), "शेषे षष्ठी")]
+        return [lic for lic in upapada(governor) if lic.role == role] + [Licence(role, P6, ("2.3.50",), "शेषे षष्ठी")]
     if role == "भावलक्षण":  # गते रामे: the action of one marks the time of another (not a kāraka)
         if not is_verbal(governor):
             return []

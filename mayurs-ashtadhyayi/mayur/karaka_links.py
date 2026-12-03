@@ -112,11 +112,11 @@ def license_words(words_in: list[Word]) -> tuple[list[Word], list[str]]:
         hit = _upapada_head(words, i) if w.role in ("करण", "सम्प्रदान", "अपादान", "सम्बन्ध") else None
         if hit is None and w.head is None and w.role not in ("विधेय", "सम्बोधन"):
             continue
-        if hit is not None and (hit[0] != w.head or w.role != "सम्बन्ध"):
+        if hit is not None and (hit[0] != w.head or w.role != hit[1].role):
             j, lic = hit
             notes.append(f"{w.form}: {w.morph.vibhakti} with {words[j].form} ({', '.join(lic.sutras)}) chosen "
                          f"over {w.role} (choice: adjacent उपपद)")
-            words[i] = replace(w, role="सम्बन्ध", head=j, role_sutras=lic.sutras)
+            words[i] = replace(w, role=lic.role, head=j, role_sutras=lic.sutras)
             continue
         gov = _gov(words, w.head)
         lics = licences(w.morph, gov)
