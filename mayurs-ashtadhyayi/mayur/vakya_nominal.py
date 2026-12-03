@@ -7,6 +7,7 @@ from typing import Optional
 from mayur.anvaya import pick as _pick
 from mayur.model import Word
 from mayur.shabdabodha import (DVITIYA, LOCAL, POSSESSIVE, PRATHAMA, PRONOUNS, agrees, is_case, lemma_class)
+from mayur.vakya_predicate import participle_predicate
 
 
 def _set(words: list[Word], i: int, role: str, head: Optional[int]) -> None:
@@ -22,7 +23,7 @@ def _head_priority(words: list[Word], i: int, verbs: list[int]) -> float:
 
 
 def can_be_subject(words: list[Word], i: int, compound: bool = False) -> bool:
-    """Pronoun, or a noun that is not a participle, possessive (-वत्/-मत्/-इन्) or compound final (with
+    """Pronoun (सर्वनाम), or a noun that is not a participle, possessive (-वत्/-मत्/-इन्) or compound final (with
     ``compound``: a compound final that is not a बहुव्रीहि)."""
     m = words[i].morph
     same = [a for a in words[i].analyses if (a.vibhakti, a.vacana, a.linga) == (m.vibhakti, m.vacana, m.linga)]
@@ -33,7 +34,8 @@ def can_be_subject(words: list[Word], i: int, compound: bool = False) -> bool:
     if m.krt or m.lemma.endswith(POSSESSIVE) or i in vakya._QUALIFYING or (i > 0 and words[i - 1].in_compound
                                                                           and not compound):
         return False  # a बहुव्रीहि final qualifies (2.2.24 अनेकमन्यपदार्थे); a द्वन्द्व or तत्पुरुष final
-    return lemma_class(m.lemma) == "noun" or m.lemma in HONORIFIC  # names its own referent (रामलक्ष्मणौ)
+    return lemma_class(m.lemma) in ("noun", "pronoun") or m.lemma in HONORIFIC  # names its own referent (रामलक्ष्मणौ;
+    # a सर्वनाम, 1.1.27 सर्वादीनि सर्वनामानि, stands for one: सर्वम् निवेदितम्; a noun beside it is still preferred)
 
 
 HONORIFIC = {"भवत्"}  # भवान्: the second person spoken of in the third (a pronoun the corpus calls a noun)
@@ -99,7 +101,7 @@ def _attach_verbless(words: list[Word], region: dict[int, int], in_region: dict[
             # (रामलक्ष्मणौ वनम् गतौ: a compound and its kṛt predicate alone; the compound names the subject; in
             # a list of epithets a compound final stays an epithet)
             main = max(able, key=lambda i: (_head_priority(words, i, []), -i)) if able else None
-            preds = _krt_predicates(words, idx, main)
+            preds = _krt_predicates(words, idx, main) or participle_predicate(words, idx, main)
             for i in idx:  # nominatives: kṛt predicates are क्रिया; qualifiers of the subject विशेषण; others विधेय
                 if not (is_case(words[i].morph, PRATHAMA) and i != main and (i in subjects or words[i].role == "विधेय")):
                     continue

@@ -11,7 +11,7 @@ from typing import Optional
 from mayur.karaka_rules import DVIKARMAKA, GATI_AKARMAKA
 from mayur.anvaya import pick as _pick, quoted as _quoted, regions as _region_map
 from mayur.model import Word
-from mayur.shabdabodha import (COPULA, DVITIYA, FEAR, FIRST_PERSON, KARAKA_OF_CASE, LOCAL, NONFINITE, POSSESSIVE,
+from mayur.shabdabodha import (DVITIYA, FEAR, FIRST_PERSON, KARAKA_OF_CASE, LOCAL, NONFINITE, POSSESSIVE,
                                PRATHAMA, PRONOUNS, SAMBODHANA, SECOND_PERSON, SHASHTHI, TRITIYA, agrees, is_case,
                                is_finite, is_nonfinite, karta_agrees, lemma_class)
 
@@ -71,8 +71,8 @@ def _segment(words: list[Word], i: int) -> Optional[int]:
     nxt = next((j for j in line if j >= i), line[-1])
     before = [j for j in line if j < i]
     m = words[i].morph
-    if before and m is not None and is_case(m, PRATHAMA) and not karta_agrees(m, words[nxt].morph) \
-            and karta_agrees(m, words[before[-1]].morph) and not passive_karma(m, words[nxt].morph):
+    if before and m is not None and is_case(m, PRATHAMA) and not expressed_by(m, words[nxt].morph) \
+            and karta_agrees(m, words[before[-1]].morph):
         return before[-1]  # वक्ष्यामि अहम्: the subject stands after its verb, as verse allows (not रथस् विधीयताम्)
     return nxt
 
@@ -347,7 +347,7 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
                         or _joint_agreement(words, [head] + conjuncts, v)]
             passive = [v for v in rverbs if words[v].morph.prayoga in ("कर्मणि", "भावे")
                        and words[v].morph.vacana == words[head].morph.vacana]
-            copular = [v for v in rverbs if v in kartas and words[v].morph.root in COPULA
+            copular = [v for v in rverbs if v in kartas and is_copula(words[v].morph)
                        and words[v].morph.vacana == words[head].morph.vacana]
             shared = [v for v in agreeing if v in kartas and agrees(words[kartas[v]].morph, words[head].morph)
                       and words[v].line != words[head].line]  # प्रानृत्यन् व्यनदन् च … जनप्रियाः: co-ordinate verbs
@@ -366,7 +366,7 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
                 # विप्रमोहिता … बिभेषि: it qualifies the त्वम् / अहम् that the verb ending expresses (1.4.105–108)
                 agreeing = [v for v in rverbs if words[v].morph.purusha in ("मध्यमपुरुष", "उत्तमपुरुष")
                             and words[v].morph.vacana == words[head].morph.vacana and v not in kartas
-                            and words[v].morph.prayoga in (None, "कर्तरि") and words[v].morph.root not in COPULA]
+                            and words[v].morph.prayoga in (None, "कर्तरि") and not is_copula(words[v].morph)]
             if agreeing and all(_qualifies(words, j) for j in group) or \
                     (agreeing and words[agreeing[0]].morph.purusha != "प्रथमपुरुष"
                      and all(_qualifies(words, j, adjectives=True) for j in group)):
@@ -377,7 +377,7 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
                 continue
             if agreeing:
                 verb, role = _pick(agreeing, words, head), "कर्ता"
-                if words[verb].morph.root in COPULA:
+                if is_copula(words[verb].morph):
                     sub_role = "विधेय"
                     pronouns = [j for j in group if words[j].morph.lemma in PRONOUNS | FIRST_PERSON | SECOND_PERSON]
                     nouns = [j for j in group if not words[j].morph.krt and lemma_class(words[j].morph.lemma) == "noun"]
@@ -484,6 +484,7 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
     for i, w in enumerate(words):
         if w.morph is not None and w.morph.kind == "avyaya" and not w.role:
             _set(words, i, "अव्यय", _particle_head(words, i, verbs, verbals, region))
+    pronoun_subject_of_copula(words, notes)
     _attach_verbless(words, region, in_region, notes)
     from mayur.vakya_personal import qualify_personal
 
@@ -501,3 +502,4 @@ from mayur.vakya_nominal import _attach_verbless, _determiner, can_be_subject  #
 from mayur.vakya_clause import _attach_orphans, _connective_head, agent_expressed, line_predicate  # noqa: E402
 from mayur.vakya_genitive import _adjacent_nominal, enclitic_owner, genitive_after  # noqa: E402
 from mayur.vakya_head import following, head_bonus, passive_karma, pointer_stays, substantive  # noqa: E402
+from mayur.vakya_predicate import expressed_by, is_copula, pronoun_subject_of_copula  # noqa: E402
