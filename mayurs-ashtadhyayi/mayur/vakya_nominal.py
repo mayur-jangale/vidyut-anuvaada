@@ -39,6 +39,21 @@ def can_be_subject(words: list[Word], i: int, compound: bool = False) -> bool:
     # निवेदितम्; a noun beside it is still preferred)
 
 
+def _unclassed_subject(words: list[Word], subjects: list[int], noms: list[int]) -> list[int]:
+    """With no word that can be the subject: a nominal whose lemma the meaning table does not class (a rare noun,
+    most often a name) beside an agreeing adjective that can be said of it (नटानाम् श्रेष्ठस् भवभूतिस्: "Bhavabhūti
+    is the best of actors"). Alone, such a word is left as before (it may be an analysis made up by the lexicon)."""
+    from mayur import vakya
+
+    def unclassed(i: int) -> bool:
+        m = words[i].morph
+        return not m.krt and not lemma_class(m.lemma) and i not in vakya._QUALIFYING \
+            and not (i > 0 and words[i - 1].in_compound)
+    return [i for i in subjects if unclassed(i) and any(
+        j != i and lemma_class(words[j].morph.lemma) == "adjective" and agrees(words[j].morph, words[i].morph)
+        for j in noms)]
+
+
 HONORIFIC = {"भवत्"}  # भवान्: the second person spoken of in the third (a pronoun the corpus calls a noun)
 
 
@@ -86,56 +101,85 @@ def _predicate_noun_after(words: list[Word], i: int, main: Optional[int]) -> Opt
     return j if agrees(words[i].morph, words[j].morph) and can_be_subject(words, j) else None
 
 
+def _correlative_parts(words: list[Word], idx: list[int]) -> list[list[int]]:
+    """The words of a verbless region, split where a correlative adverb answers a relative one before it (यत्र …
+    तत्र, यदा … तदा, यथा … तथा: यत्तदोर्नित्यसम्बन्धः) when each side holds a nominative: two nominal clauses, each
+    with its own subject (यत्र रामस् तत्र सीता: Sītā is where Rāma is, not something said of Rāma). Else one part."""
+    from mayur.vakya_link import CORRELATIVE_ADVERB
+
+    for r in idx:
+        answer = CORRELATIVE_ADVERB.get(words[r].form, set()) if not words[r].in_compound else set()
+        c = next((j for j in idx if j > r and words[j].line == words[r].line and words[j].form in answer), None)
+        parts = [[i for i in idx if i < c], [i for i in idx if i >= c]] if c is not None else []
+        if parts and all(any(is_case(words[i].morph, PRATHAMA) and not words[i].in_compound for i in p) for p in parts):
+            return parts
+    return [idx]
+
+
 def _attach_verbless(words: list[Word], region: dict[int, int], in_region: dict[int, list[int]],
                      notes: list[str]) -> None:
     """Nominal clauses: one expressed subject or none; dependents attach to the nearest predicate."""
     for r, rverbs in in_region.items():
         idx = [i for i, w in enumerate(words) if region[w.line] == r]
-        subjects = [i for i in idx if words[i].role == "" and is_case(words[i].morph, PRATHAMA)]
-        if not subjects:
+        for part in [idx] if rverbs else _correlative_parts(words, idx):
+            _nominal_clause(words, part, rverbs, notes)
+
+
+def _nominal_clause(words: list[Word], idx: list[int], rverbs: list[int], notes: list[str]) -> None:
+    """One clause of ``_attach_verbless``: the words ``idx`` of a region and its finite verbs ``rverbs``."""
+    subjects = [i for i in idx if words[i].role == "" and is_case(words[i].morph, PRATHAMA)]
+    if not subjects:
+        return
+    main = None
+    if not rverbs:
+        main, subjects = _verbless_subject(words, idx, subjects, notes)
+    if not subjects:
+        return
+    for i in idx:
+        if words[i].role and words[i].head is None and i not in subjects and words[i].role != "क्रिया":
+            _set(words, i, words[i].role, _pick(subjects, words, i))
+    if not rverbs and main is not None and words[main].head is None:
+        _set(words, main, "कर्ता", None)
+
+
+def _verbless_subject(words: list[Word], idx: list[int], subjects: list[int],
+                      notes: list[str]) -> tuple[Optional[int], list[int]]:
+    """A clause with no finite verb: its subject (or None) and the words the rest attach to (its kṛt predicates,
+    else the subject); sets the roles of the nominatives and of the local kārakas."""
+    noms = [i for i in idx if is_case(words[i].morph, PRATHAMA) and not words[i].in_compound]
+    able = [i for i in subjects if can_be_subject(words, i)] or \
+        [i for i in subjects if len(noms) == 2 and can_be_subject(words, i, compound=True)
+         and _krt_predicates(words, idx, i)] or _unclassed_subject(words, subjects, noms)
+    # (रामलक्ष्मणौ वनम् गतौ: a compound and its kṛt predicate alone; the compound names the subject; in
+    # a list of epithets a compound final stays an epithet)
+    main = max(able, key=lambda i: (_head_priority(words, i, []), -i)) if able else None
+    preds = _krt_predicates(words, idx, main) or participle_predicate(words, idx, main)
+    for i in idx:  # nominatives: kṛt predicates are क्रिया; qualifiers of the subject विशेषण; others विधेय
+        if not (is_case(words[i].morph, PRATHAMA) and i != main and (i in subjects or words[i].role == "विधेय")):
             continue
-        if not rverbs:
-            noms = [i for i in idx if is_case(words[i].morph, PRATHAMA) and not words[i].in_compound]
-            able = [i for i in subjects if can_be_subject(words, i)] or \
-                [i for i in subjects if len(noms) == 2 and can_be_subject(words, i, compound=True)
-                 and _krt_predicates(words, idx, i)]
-            # (रामलक्ष्मणौ वनम् गतौ: a compound and its kṛt predicate alone; the compound names the subject; in
-            # a list of epithets a compound final stays an epithet)
-            main = max(able, key=lambda i: (_head_priority(words, i, []), -i)) if able else None
-            preds = _krt_predicates(words, idx, main) or participle_predicate(words, idx, main)
-            for i in idx:  # nominatives: kṛt predicates are क्रिया; qualifiers of the subject विशेषण; others विधेय
-                if not (is_case(words[i].morph, PRATHAMA) and i != main and (i in subjects or words[i].role == "विधेय")):
-                    continue
-                if i in preds:
-                    _set(words, i, "क्रिया", None)
-                elif main is not None and agrees(words[i].morph, words[main].morph) \
-                        and (preds or _determiner(words, i)):
-                    _set(words, i, "विशेषण", main)
-                elif _predicate_noun_after(words, i, main) is not None:
-                    _set(words, i, "विशेषण", _predicate_noun_after(words, i, main))
-                else:
-                    _set(words, i, "विधेय", main)
-            if preds and main is not None:
-                _set(words, main, "कर्ता", _pick(preds, words, main))  # karaka_links.license_words fixes कर्ता/कर्म (3.4.70)
-                notes.append(f"nominal clause: {', '.join(words[p].form for p in preds)} kṛt predicate(s) of "
-                             f"{words[main].form}; copula अस्ति supplied (अध्याहार)")
-            if preds and main is None:
-                notes.append(f"{', '.join(words[p].form for p in preds)}: kṛt predicate(s); the subject is not "
-                             f"expressed here (carried over, अनुवृत्ति)")
-            notes.append("nominal clause: subject not expressed; all nominatives are विधेय" if main is None
-                         else f"nominal clause: {words[main].form} is the subject (कर्ता of the understood अस्ति, "
-                              f"अध्याहार), agreeing nominatives are विधेय")
-            predicates = preds or [i for i in idx if is_case(words[i].morph, PRATHAMA) and not words[i].in_compound]
-            for i in idx:  # epithet lists: local attachment to the nearest predicate in the line
-                if words[i].role in LOCAL and words[i].role != "सम्बन्ध" or (words[i].role == "सम्बन्ध" and
-                                                                           words[i].head is None):
-                    same = [j for j in predicates if words[j].line == words[i].line] or predicates
-                    _set(words, i, words[i].role, _pick(same, words, i))
-            subjects = preds or ([main] if main is not None else [])
-        if not subjects:
-            continue
-        for i in idx:
-            if words[i].role and words[i].head is None and i not in subjects and words[i].role != "क्रिया":
-                _set(words, i, words[i].role, _pick(subjects, words, i))
-        if not rverbs and main is not None and words[main].head is None:
-            _set(words, main, "कर्ता", None)
+        if i in preds:
+            _set(words, i, "क्रिया", None)
+        elif main is not None and agrees(words[i].morph, words[main].morph) \
+                and (preds or _determiner(words, i)):
+            _set(words, i, "विशेषण", main)
+        elif _predicate_noun_after(words, i, main) is not None:
+            _set(words, i, "विशेषण", _predicate_noun_after(words, i, main))
+        else:
+            _set(words, i, "विधेय", main)
+    if preds and main is not None:
+        _set(words, main, "कर्ता", _pick(preds, words, main))  # karaka_links.license_words fixes कर्ता/कर्म (3.4.70)
+        notes.append(f"nominal clause: {', '.join(words[p].form for p in preds)} kṛt predicate(s) of "
+                     f"{words[main].form}; copula अस्ति supplied (अध्याहार)")
+    if preds and main is None:
+        notes.append(f"{', '.join(words[p].form for p in preds)}: kṛt predicate(s); the subject is not "
+                     f"expressed here (carried over, अनुवृत्ति)")
+    notes.append("nominal clause: subject not expressed; all nominatives are विधेय" if main is None
+                 else f"nominal clause: {words[main].form} is the subject (कर्ता of the understood अस्ति, "
+                      f"अध्याहार), agreeing nominatives are विधेय")
+    predicates = preds or [i for i in idx if is_case(words[i].morph, PRATHAMA) and not words[i].in_compound]
+    for i in idx:  # epithet lists: local attachment to the nearest predicate in the line
+        if words[i].role in LOCAL and words[i].role != "सम्बन्ध" or (words[i].role == "सम्बन्ध" and
+                                                                   words[i].head is None):
+            same = [j for j in predicates if words[j].line == words[i].line] or predicates
+            _set(words, i, words[i].role, _pick(same, words, i))
+    return main, preds or ([main] if main is not None else [])

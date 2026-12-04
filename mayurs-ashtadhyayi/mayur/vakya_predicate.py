@@ -39,14 +39,6 @@ def is_copula(m: Optional[Morph]) -> bool:
     return m is not None and (m.root or "") in COPULA and not m.prefixes
 
 
-def expressed_by(n: Optional[Morph], v: Optional[Morph]) -> bool:
-    """The nominative ``n`` can be the kāraka the finite verb ``v`` expresses (3.4.69 लः कर्मणि च भावे
-    चाकर्मकेभ्यः, 2.3.46): its कर्ता when the verb is active, its कर्म when the verb is passive; either way person
-    (1.4.105–108) and number agree with the ending (वक्ष्यामि अहम् … श्रूयते keeps अहम् with वक्ष्यामि: the passive is
-    in the third person)."""
-    return n is not None and v is not None and (karta_agrees(n, v) or passive_karma(n, v))
-
-
 def joins_next_verb(words: list[Word], i: int, prev: int, nxt: int) -> bool:
     """vakya._segment: the nominative ``i`` stands after the finite verb ``prev`` of its half-verse, which it agrees
     with as agent, and before the next one, ``nxt``. It belongs to the clause of ``nxt`` when ``nxt`` expresses it:

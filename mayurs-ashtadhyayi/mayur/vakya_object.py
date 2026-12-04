@@ -10,23 +10,28 @@ choices among the links the rules allow, not rules of the grammar. मार्�
 सीताम् goes with the participle and राक्षसम् with the verb (shorter, not crossing); समाश्वास्य च वैदेहीम्
 मर्दयामास तोरणम्: वैदेहीम् with the absolutive, since the verb has its own object after it.
 
-The phrases are placed in three tiers, each with the verbals the earlier ones left free: अस्मद्/युष्मद्
-first, which name the speaker and the one addressed (a noun of their case beside them names them again: त्वाम्
-राजानम् नमामि, apposition, vakya_personal, and does not take their verbal); then every other phrase; last a
-noun of time or distance (2.3.5 कालाध्वनोरत्यन्तसंयोगे: दशयोजनम्), an accusative of extent, not a कर्म.
+Phrases are placed in four tiers, each with the verbals the earlier ones left free:
+0. अस्मद्/युष्मद्, which name the speaker and the one addressed; a noun of their case beside them names them
+   again (त्वाम् राजानम् नमामि: apposition, vakya_personal) and does not take their verbal;
+1. a phrase that names a thing (``_names_thing``): a noun, a pronoun standing alone (तान् आदाय), a relative
+   pronoun (यत्, which opens a clause of its own and never determines the noun beside it: शेषम् यत् त्वम्
+   अर्हसि), or a phrase whose head other words qualify and that is no participle (चिरप्रविष्टम् तम् कान्तम्);
+2. a lone adjective or numeral (सर्वम्), a pronoun standing beside an accusative noun (मृगम् एव तत्, पुष्पकम्
+   तत्), or a phrase headed by a participle (गाहमानम् युध्यमानम्): it points to a noun named elsewhere or is
+   used adverbially, so it never takes a verbal from a noun (वृत्तान्तम् सर्वम् आचख्यौ: वृत्तान्तम् is the कर्म);
+3. a noun of time or distance (2.3.5 कालाध्वनोरत्यन्तसंयोगे: दशयोजनम्), an accusative of extent, not a कर्म.
 
-A phrase is a conjunct of a coordination only when it names a thing (``_names_thing``): अस्मद्/युष्मद्, a noun,
-a pronoun standing alone (तान् आदाय), or a phrase whose head other words qualify and that is no participle
-(चिरप्रविष्टम् तम् कान्तम्); not a lone adjective, numeral or participle, a pronoun beside an accusative noun
-(पुष्पकम् तत्), or a noun of time or distance. Phrases joined by च/वा (A B च, A च B च) are one coordination,
-whatever the gender of each (which keeps them apart as agreement groups): a conjunct left without a governor
+A phrase is a conjunct of a coordination only when it is of tier 0 or 1. Phrases joined by च/वा (A B च, A च B
+च) or by तथा before the last (A B तथा C) are one coordination, whatever the gender of each (which keeps them
+apart as agreement groups): a conjunct left without a governor
 takes the role and the governor of its conjunct (रामः सीताम् लक्ष्मणम् च ददर्श: both are the कर्म of ददर्श).
 Where the conjuncts found verbals of their own on both sides of the coordination, both links stand
 (निवेदयित्वा अभिज्ञानम् प्रवृत्तिम् च निवेद्य च: च joins the two absolutive clauses); where those verbals all
 stand on one side, the coordination is one कर्म, of the verbal nearest to it (सीताम् च रामम् च दृष्ट्वा जगाम:
 both are the कर्म of दृष्ट्वा). A phrase left over is handled as before: a further कर्म of the nearest verbal
 when it is joined by च/वा (then its conjuncts with it) or the verbal is द्विकर्मक (1.4.51), else an orphan that
-a verb of another half-verse may take (``vakya_clause.wanting_object``).
+a verb of another half-verse may take (``vakya_clause.wanting_object``) or that qualifies the कर्म standing
+beside it (``qualified_neighbour``).
 """
 
 from __future__ import annotations
@@ -132,7 +137,7 @@ def _names_thing(words: list[Word], phrase: Phrase) -> bool:
         return False
     noun = not m.krt and lemma_class(m.lemma) not in ("adjective", "pronoun")  # (a rare noun has no class)
     if len(group) == 1 and (m.lemma in PRONOUNS or lemma_class(m.lemma) == "pronoun"):
-        return not _beside_noun(words, head)  # तान् आदाय: a pronoun alone names what it refers to
+        return m.lemma == "यद्" or not _beside_noun(words, head)  # तान् आदाय: alone it names what it refers to
     return noun or (len(group) > 1 and not m.krt)  # (गाहमानम् युध्यमानम्: participles qualify)
 
 
@@ -174,16 +179,61 @@ def coordinated(words: list[Word], group: list[int]) -> bool:
     return j < len(words) and words[j].line == words[last].line and words[j].form in CONJUNCTION
 
 
+PASSED_OVER = ("एव", "अपि", "तु", "हि", "वै", "इव")  # particles between an orphan and the phrase it qualifies
+
+
+def _next_word(words: list[Word], i: int, step: int) -> Optional[int]:
+    """The word after (``step`` 1) or before (-1) word ``i`` in its half-verse: compound members (after it) and
+    PASSED_OVER particles skipped. None at the end of the half-verse."""
+    j = i + step
+    while 0 <= j < len(words) and (words[j].in_compound and step > 0 or words[j].form in PASSED_OVER):
+        j += step
+    return j if 0 <= j < len(words) and words[j].line == words[i].line else None
+
+
+def qualified_neighbour(words: list[Word], group: list[int], head: int) -> Optional[int]:
+    """An accusative phrase left with no governor (an orphan) that stands right beside the phrase that took a
+    verbal as कर्म, in its half-verse: the head of that phrase. The orphan names no second कर्म; it points to the
+    same thing (समानाधिकरण), so it qualifies it, विशेषण, and agrees with it in number (मृगम् एव तत् … ददर्श;
+    वृत्तान्तम् सर्वम् आचख्यौ, where the analyses differ in gender and so make two agreement groups). Not a
+    relative pronoun, which opens a clause of its own (``_names_thing``), nor अस्मद्/युष्मद्, whose apposition is
+    vakya_personal's and beside which a second accusative may be a second कर्म (माम् ग्रामम् गमयति, 1.4.52)."""
+    from mayur.shabdabodha import FIRST_PERSON, SECOND_PERSON
+
+    for j in (_next_word(words, min(group), -1), _next_word(words, max(group), 1)):
+        if j is None or j in group or words[j].morph is None or words[j].morph.vibhakti != "द्वितीया":
+            continue
+        k = j if words[j].role == "कर्म" else words[j].head if words[j].role == "विशेषण" else None
+        m = words[k].morph if k is not None and words[k].role == "कर्म" else None
+        if m is not None and m.kind == "subanta" and m.vibhakti == "द्वितीया" and m.vacana == words[head].morph.vacana \
+                and m.lemma not in FIRST_PERSON | SECOND_PERSON | {"यद्"}:
+            return k
+    return None
+
+
+LAST_CONJUNCT = "तथा"  # A B तथा C: तथा stands before the last conjunct
+
+
 def _adjacent(words: list[Word], a: list[int], b: list[int]) -> bool:
-    """Phrase ``b`` follows ``a`` in its half-verse with only compound members or च/वा between."""
+    """Phrase ``b`` follows ``a`` in its half-verse with only compound members, च/वा or तथा between."""
     lo, hi = max(a), min(b)
     return lo < hi and words[lo].line == words[hi].line and all(
-        words[j].in_compound or words[j].form in CONJUNCTION for j in range(lo + 1, hi))
+        words[j].in_compound or words[j].form in CONJUNCTION + (LAST_CONJUNCT,) for j in range(lo + 1, hi))
+
+
+def _closed(words: list[Word], last: list[int]) -> bool:
+    """A run of phrases ending in phrase ``last`` is a coordination: च/वा follows it (A B च) or तथा stands right
+    before it, compound members skipped (A B तथा C: सर्पान् कुशाग्राणि तथा उदपानम्)."""
+    before = min(last) - 1
+    while before > 0 and words[before].in_compound:
+        before -= 1
+    return max(last) + 1 < len(words) and words[max(last) + 1].form in CONJUNCTION or \
+        before >= 0 and words[before].form == LAST_CONJUNCT
 
 
 def _units(words: list[Word], phrases: list[Phrase]) -> list[list[int]]:
     """Phrases (indices) of one coordination: a run of adjacent phrases that name things (``_names_thing``)
-    whose last one is followed by च/वा (A B च, A च B च); every other phrase stands alone. In text
+    closed by च/वा or तथा (``_closed``: A B च, A च B च, A B तथा C); every other phrase stands alone. In text
     order."""
     order = sorted(range(len(phrases)), key=lambda k: min(phrases[k][0]))
     units: list[list[int]] = []
@@ -196,9 +246,7 @@ def _units(words: list[Word], phrases: list[Phrase]) -> list[list[int]]:
             units.append([k])
     out: list[list[int]] = []
     for run in units:
-        last = phrases[run[-1]][0]
-        closed = max(last) + 1 < len(words) and words[max(last) + 1].form in CONJUNCTION
-        out += [run] if len(run) > 1 and closed else [[k] for k in run]
+        out += [run] if len(run) > 1 and _closed(words, phrases[run[-1]][0]) else [[k] for k in run]
     return out
 
 
@@ -231,21 +279,24 @@ def _link(words: list[Word], phrase: Phrase, verb: int, notes: list[str]) -> lis
 
 
 def _tier(words: list[Word], phrase: Phrase) -> int:
-    """0: अस्मद्/युष्मद्; 2: a noun of time or distance; 1: every other phrase (see the module doc)."""
+    """0: अस्मद्/युष्मद्; 1: the phrase names a thing; 2: a lone qualifier; 3: a noun of time or distance
+    (see the module doc)."""
     from mayur.karaka_rules import KALA_ADHVA
     from mayur.shabdabodha import FIRST_PERSON, SECOND_PERSON
 
     m = words[phrase[1]].morph
     if m.lemma in FIRST_PERSON | SECOND_PERSON:
         return 0
-    return 2 if m.lemma in KALA_ADHVA else 1
+    if m.lemma in KALA_ADHVA:
+        return 3
+    return 1 if _names_thing(words, phrase) else 2
 
 
 def _choose(words: list[Word], phrases: list[Phrase], taken: set[int]) -> list[Optional[int]]:
     """The governor of each phrase, tier by tier (``_tier``), each with the verbals earlier tiers left free;
     ``taken`` (a local set) grows."""
     chosen: list[Optional[int]] = [None] * len(phrases)
-    for level in range(3):
+    for level in range(4):
         tier = [k for k, p in enumerate(phrases) if _tier(words, p) == level]
         got = place_objects(words, [phrases[k][1] for k in tier], [[g for g in phrases[k][2] if g not in taken]
                                                                    for k in tier])

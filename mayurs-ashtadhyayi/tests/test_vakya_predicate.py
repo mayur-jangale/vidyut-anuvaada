@@ -4,11 +4,12 @@ Short hand-built sentences, one or more per rule, and for each rule a sentence i
 
 from dataclasses import replace
 
-from syntax_fixtures import hand, nom, verb
+from syntax_fixtures import avyaya, hand, nom, verb
 
 from mayur import compounds, shabdabodha
 from mayur.model import Morph
-from mayur.vakya_predicate import expressed_by, is_copula, passive_participle, pronoun_subject_of_copula
+from mayur.vakya_head import passive_karma
+from mayur.vakya_predicate import is_copula, passive_participle, pronoun_subject_of_copula
 
 NOM, ACC, INS, DAT = "प्रथमा", "द्वितीया", "तृतीया", "चतुर्थी"
 F, N, PL = "स्त्रीलिङ्ग", "नपुंसकलिङ्ग", "बहुवचन"
@@ -125,17 +126,17 @@ def test_noun_is_preferred_to_the_pronoun():
     assert _r(r, "सर्वम्") == ("विशेषण", "वचनम्")
 
 
-# expressed_by (vakya._segment): a nominative before a passive verb belongs to that verb
+# passive_karma (vakya_predicate.joins_next_verb): the nominative a passive verb expresses as its कर्म
 
-def test_expressed_by():
+def test_passive_karma():
     sita = nom("सीता", "सीता", NOM, F)
-    assert expressed_by(sita, _v("वदति", "वद्"))
-    assert expressed_by(sita, _v("श्रूयते", "श्रु", prayoga="कर्मणि"))
-    assert not expressed_by(sita, _v("श्रूयन्ते", "श्रु", prayoga="कर्मणि", vacana=PL))
-    assert not expressed_by(Morph(form="च", lemma="च", kind="avyaya"), _v("वदति", "वद्"))
+    assert passive_karma(sita, _v("श्रूयते", "श्रु", prayoga="कर्मणि"))
+    assert not passive_karma(sita, _v("वदति", "वद्"))  # the active ending expresses the agent
+    assert not passive_karma(sita, _v("श्रूयन्ते", "श्रु", prayoga="कर्मणि", vacana=PL))
+    assert not passive_karma(Morph(form="च", lemma="च", kind="avyaya"), _v("श्रूयते", "श्रु", prayoga="कर्मणि"))
     aham = nom("अहम्", "अस्मद्", NOM, None)
-    assert not expressed_by(aham, _v("श्रूयते", "श्रु", prayoga="कर्मणि"))  # 1.4.107: the passive is third person
-    assert expressed_by(aham, replace(_v("दृश्ये", "दृश्", prayoga="कर्मणि"), purusha="उत्तमपुरुष"))
+    assert not passive_karma(aham, _v("श्रूयते", "श्रु", prayoga="कर्मणि"))  # 1.4.107: the passive is third person
+    assert passive_karma(aham, replace(_v("दृश्ये", "दृश्", prayoga="कर्मणि"), purusha="उत्तमपुरुष"))
 
 
 def test_nominative_before_a_passive_verb_is_its_karma():
@@ -234,6 +235,27 @@ def test_sama_and_para_are_not_subjects():
                            ("शत्रौ", False, [nom("शत्रौ", "शत्रु", "सप्तमी")]),
                            ("सुखी", False, [nom("सुखी", "सुखिन्", NOM)])]))
         assert _r(r, form)[0] != "कर्ता", form  # "equal towards the enemy": a predicate, the subject unnamed
+
+
+def test_name_the_meaning_table_does_not_class_is_the_subject():
+    r = _resolve(hand([("नटानाम्", False, [nom("नटानाम्", "नट", "षष्ठी", vacana=PL)]),
+                       ("श्रेष्ठस्", False, [nom("श्रेष्ठस्", "श्रेष्ठ", NOM)]),
+                       ("भवभूतिस्", False, [nom("भवभूतिस्", "भवभूति", NOM)])]))
+    assert _r(r, "भवभूतिस्") == ("कर्ता", None)  # a rare name has no class; it names its referent like a noun
+    assert _r(r, "श्रेष्ठस्") == ("विधेय", "भवभूतिस्")
+
+
+def test_correlative_adverbs_make_two_nominal_clauses():
+    loc = "सप्तमी"
+    r = _resolve(hand([("यदा", False, [avyaya("यदा")]),
+                       ("नृपस्", False, [nom("नृपस्", "नृप", NOM)]),
+                       ("पुरे", False, [nom("पुरे", "पुर", loc, N)]),
+                       ("तदा", False, [avyaya("तदा")]),
+                       ("प्रजा", False, [nom("प्रजा", "प्रजा", NOM, F)]),
+                       ("सुखे", False, [nom("सुखे", "सुख", loc, N)])]))
+    assert _r(r, "नृपस्") == ("कर्ता", None)  # "when the king is in the city, then the people are at ease"
+    assert _r(r, "प्रजा") == ("कर्ता", None)  # its own clause, not a predicate of नृपस्
+    assert _r(r, "सुखे")[1] == "प्रजा"
 
 
 # participle_predicate: a passive participle expresses the कर्म

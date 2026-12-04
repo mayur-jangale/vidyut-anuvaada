@@ -107,6 +107,20 @@ def wanting_object(words: list[Word], i: int, verbs: list[int], has_karma: set[i
     return min(free, key=lambda v: (abs(v - i), v < i)) if free else None
 
 
+def antecedent_verb(words: list[Word], group: list[int], verbs: list[int], has_karma: set[int]) -> Optional[int]:
+    """An accusative orphan standing right before a relative pronoun (यद्) is its antecedent: it belongs to the main
+    clause, not to the relative one (यत्तदोर्नित्यसम्बन्धः: धनम् यत् इच्छसि ददामि, "I give the wealth you want"). The
+    nearest other finite verb of its half-verse that still wants a कर्म takes it (1.4.49, 2.3.2), or None."""
+    j = max(group) + 1
+    rel = words[j] if j < len(words) and words[j].line == words[max(group)].line else None
+    if rel is None or rel.morph is None or rel.morph.lemma != "यद्" or rel.head is None:
+        return None
+    own = rel.head if rel.head in verbs else words[rel.head].head
+    free = [v for v in verbs if v != own and v not in has_karma and words[v].line == rel.line
+            and words[v].morph.prayoga in (None, "कर्तरि") and (words[v].morph.root or "") not in AKARMAKA]
+    return min(free, key=lambda v: (abs(v - j), v < j)) if free else None
+
+
 def agent_expressed(m: Morph) -> bool:
     """A क्त of a root of motion or an intransitive root, agreeing with a subject, is कर्तरि (3.4.72):
     the agent is expressed by the suffix (अभिहित), so a तृतीया beside it is no agent (2.3.1 अनभिहिते,
@@ -161,16 +175,30 @@ def chain_absolutives(words_in: list[Word], notes: list[str]) -> list[Word]:
 def _attach_orphans(words: list[Word], orphans: list[tuple[list[int], int]], verbs: list[int], has_karma: set[int],
                     notes: list[str]) -> list[Word]:
     """Accusative phrases left without a governor in their clause: कर्म of a verb in another half-verse
-    that still wants one (vakya_clause.wanting_object); a phrase joined by च/वा may also be a further कर्म of a
-    verb that has one (शमीकम् च … तान् च ददर्श: A च B च, A B च, the objects share the verb); else unlinked.
+    that still wants one (vakya_clause.wanting_object), or, as the antecedent of a relative pronoun, of the main
+    verb of its half-verse (``antecedent_verb``); a phrase joined by च/वा may also be a further कर्म of a
+    verb that has one (शमीकम् च … तान् च ददर्श: A च B च, A B च, the objects share the verb); else, standing beside
+    the phrase that took a verbal, it qualifies that phrase (vakya_object.qualified_neighbour); else a lone neuter
+    adjective is an adverb of the nearest action (``adverbial_orphan``); else unlinked.
     Returns a new list (``has_karma`` is the caller's local set and grows)."""
-    from mayur.vakya_object import coordinated
+    from mayur.vakya_object import coordinated, qualified_neighbour
 
     out = list(words)
     for group, head in orphans:
         verb = wanting_object(out, head, verbs, has_karma)
+        verb = verb if verb is not None else antecedent_verb(out, group, verbs, has_karma)
         if verb is None and coordinated(out, group):
             verb = wanting_object(out, head, verbs, set())
+        noun = qualified_neighbour(out, group, head) if verb is None else None
+        if noun is not None:
+            out = [replace(w, role="विशेषण", head=noun) if j in group else w for j, w in enumerate(out)]
+            notes.append(f"{out[head].form}: beside {out[noun].form}, the कर्म, it qualifies it (समानाधिकरण)")
+            continue
+        action = adverbial_orphan(out, group, head, verbs) if verb is None else None
+        if action is not None:
+            out[head] = replace(out[head], role="अव्यय", head=action)
+            notes.append(f"{out[head].form}: क्रियाविशेषण of {out[action].form}, the neuter accusative as an adverb")
+            continue
         if verb is None:
             notes.append(f"{out[head].form}: accusative with no verb left to govern it")
         else:
@@ -181,6 +209,26 @@ def _attach_orphans(words: list[Word], orphans: list[tuple[list[int], int]], ver
             if j != head:
                 out[j] = replace(out[j], role="विशेषण", head=head)
     return out
+
+
+VERBAL_AVYAYA = ("क्त्वा", "ल्यप्", "तुमुन्")
+
+
+def adverbial_orphan(words: list[Word], group: list[int], head: int, verbs: list[int]) -> Optional[int]:
+    """An accusative orphan that is one neuter singular word naming no thing (a lone adjective: दूरम्, बहुविधम्) is
+    an adverb of the action, क्रियाविशेषण (vārttika क्रियाविशेषणानां कर्मत्वं नपुंसकत्वं च; the reference files tag it
+    अव्यय, as the corpus does): the nearest finite verb, absolutive or infinitive of its half-verse, or None. A
+    numeral counts a noun and is no adverb."""
+    from mayur.vakya_nominal import NUMERAL
+    from mayur.vakya_object import _names_thing
+
+    m = words[head].morph
+    if len(group) > 1 or m.linga != "नपुंसकलिङ्ग" or m.vacana != "एकवचन" or m.krt or m.lemma in NUMERAL \
+            or _names_thing(words, (group, head, [], [])):
+        return None
+    near = [j for j, w in enumerate(words) if w.line == words[head].line and not w.in_compound and (
+        j in verbs or w.morph is not None and w.morph.kind == "avyaya" and w.morph.krt in VERBAL_AVYAYA)]
+    return min(near, key=lambda j: (abs(j - head), j < head)) if near else None
 
 
 QUOTE_PARTICLES = {"च", "वा", "एव", "अपि", "हि", "तु", "वै"}

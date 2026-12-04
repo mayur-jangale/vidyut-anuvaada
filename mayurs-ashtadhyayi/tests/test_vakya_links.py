@@ -66,6 +66,7 @@ def test_accusative_of_distance_gives_way_to_the_object():
     assert _r(r, "ग्रामम्") == ("कर्म", "जगाम")  # 2.3.5: योजनम् is an accusative of extent, not the कर्म
     assert _r(r, "योजनम्")[1] != "जगाम" or _r(r, "योजनम्")[0] != "कर्म"
 
+
 def test_one_object_and_one_verb_are_unchanged():
     r = _resolve(hand([("रामस्", False, [nom("रामस्", "राम", NOM)]),
                        ("वनम्", False, [nom("वनम्", "वन", ACC, N)]),
@@ -128,7 +129,6 @@ def test_conjuncts_each_before_a_verbal_of_its_own_keep_them():
     assert _r(r, "नदीम्") == ("कर्म", "तीर्त्वा")
 
 
-
 def test_coordination_before_two_verbals_is_one_object_of_the_nearer():
     for joined in ([("सीताम्", "सीता", F), ("च", None, None), ("रामम्", "राम", M), ("च", None, None)],
                    [("रामम्", "राम", M), ("सीताम्", "सीता", F), ("च", None, None)]):
@@ -137,6 +137,57 @@ def test_coordination_before_two_verbals_is_one_object_of_the_nearer():
                                    ("जगाम", False, [verb("जगाम", "गम्")])]))
         assert _r(r, "सीताम्") == ("कर्म", "दृष्ट्वा")  # the coordination is one कर्म, of the nearer verbal
         assert _r(r, "रामम्") == ("कर्म", "दृष्ट्वा")
+
+
+def test_lone_pronoun_leaves_the_verb_to_the_noun():
+    r = _resolve(hand([("मृगम्", False, [nom("मृगम्", "मृग", ACC)]),
+                       ("एव", False, [avyaya("एव")]),
+                       ("तत्", False, [nom("तत्", "तद्", ACC, N)]),
+                       ("रामस्", False, [nom("रामस्", "राम", NOM)]),
+                       ("ददर्श", False, [verb("ददर्श", "दृश्")])]))
+    assert _r(r, "मृगम्") == ("कर्म", "ददर्श")  # तत् points to a noun; it never takes the verb from one
+    assert _r(r, "तत्") == ("विशेषण", "मृगम्")  # left over beside the कर्म, it qualifies it
+
+
+def test_lone_adjective_leaves_the_verb_to_the_noun():
+    r = _resolve(hand([("दूतस्", False, [nom("दूतस्", "दूत", NOM)]),
+                       ("वृत्तान्तम्", False, [nom("वृत्तान्तम्", "वृत्तान्त", ACC)]),
+                       ("सर्वम्", False, [nom("सर्वम्", "सर्व", ACC, N)]),
+                       ("आचख्यौ", False, [verb("आचख्यौ", "आ-ख्या")])]))
+    assert _r(r, "वृत्तान्तम्") == ("कर्म", "आचख्यौ")  # सर्वम्, standing alone, qualifies; the noun is the कर्म
+    assert _r(r, "सर्वम्") == ("विशेषण", "वृत्तान्तम्")  # (the analyses differ in gender: two groups)
+
+
+def test_neuter_adjective_left_over_is_an_adverb_of_the_action():
+    r = _resolve(hand([("रामस्", False, [nom("रामस्", "राम", NOM)]),
+                       ("मधुरम्", False, [nom("मधुरम्", "मधुर", ACC, N)]),
+                       ("वने", False, [nom("वने", "वन", "सप्तमी", N)]),
+                       ("कथाम्", False, [nom("कथाम्", "कथा", ACC, F)]),
+                       ("जगौ", False, [verb("जगौ", "गै")])]))
+    assert _r(r, "कथाम्") == ("कर्म", "जगौ")
+    assert _r(r, "मधुरम्") == ("अव्यय", "जगौ")  # "sang sweetly": क्रियाविशेषण, the neuter accusative as an adverb
+
+
+def test_coordination_closed_by_tatha_before_the_last_conjunct():
+    r = _resolve(hand([("मृगान्", False, [nom("मृगान्", "मृग", ACC, M, PL)]),
+                       ("शाखास्", False, [nom("शाखास्", "शाखा", ACC, F, PL)]),
+                       ("तथा", False, [avyaya("तथा")]),
+                       ("जलम्", False, [nom("जलम्", "जल", ACC, N)]),
+                       ("दृष्ट्वा", False, [_abs("दृष्ट्वा", "दृश्")]),
+                       ("ययौ", False, [verb("ययौ", "या")])]))
+    for form in ("मृगान्", "शाखास्", "जलम्"):
+        assert _r(r, form) == ("कर्म", "दृष्ट्वा")  # A B तथा C: one coordination, the कर्म of the nearer verbal
+
+
+def test_relative_pronoun_beside_a_noun_is_the_object_of_its_own_clause():
+    r = _resolve(hand([("ददामि", False, [replace(verb("ददामि", "दा", "लट्"), purusha="उत्तमपुरुष")]),
+                       ("फलम्", False, [nom("फलम्", "फल", ACC, N)]),
+                       ("यत्", False, [nom("यत्", "यद्", ACC, N)]),
+                       ("त्वम्", False, [nom("त्वम्", "युष्मद्", NOM, None)]),
+                       ("इच्छसि", False, [replace(verb("इच्छसि", "इष्", "लट्"), purusha="मध्यमपुरुष")])]))
+    assert _r(r, "यत्") == ("कर्म", "इच्छसि")  # यत् opens its own clause; it does not determine फलम्
+    assert _r(r, "फलम्") == ("कर्म", "ददामि")  # the antecedent belongs to the main clause
+
 
 # vakya_link: relative clauses
 
