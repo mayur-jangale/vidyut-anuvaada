@@ -66,7 +66,6 @@ def test_accusative_of_distance_gives_way_to_the_object():
     assert _r(r, "ग्रामम्") == ("कर्म", "जगाम")  # 2.3.5: योजनम् is an accusative of extent, not the कर्म
     assert _r(r, "योजनम्")[1] != "जगाम" or _r(r, "योजनम्")[0] != "कर्म"
 
-
 def test_one_object_and_one_verb_are_unchanged():
     r = _resolve(hand([("रामस्", False, [nom("रामस्", "राम", NOM)]),
                        ("वनम्", False, [nom("वनम्", "वन", ACC, N)]),
@@ -74,14 +73,6 @@ def test_one_object_and_one_verb_are_unchanged():
                        ("फलम्", False, [nom("फलम्", "फल", ACC, N)]),
                        ("खादति", False, [verb("खादति", "खाद्", "लट्")])]))
     assert _r(r, "वनम्") == ("कर्म", "गत्वा") and _r(r, "फलम्") == ("कर्म", "खादति")
-
-
-def test_object_after_the_first_verb_of_a_two_clause_half_verse():
-    r = _resolve(hand([("करिष्यामि", False, [replace(verb("करिष्यामि", "कृ", "लृट्"), purusha="उत्तमपुरुष")]),
-                       ("प्रियम्", False, [nom("प्रियम्", "प्रिय", ACC, N)]),
-                       ("सत्येन", False, [nom("सत्येन", "सत्य", INS, N)]),
-                       ("शपे", False, [replace(verb("शपे", "शप्", "लट्"), purusha="उत्तमपुरुष")])]))
-    assert _r(r, "प्रियम्") == ("कर्म", "करिष्यामि")  # either verb of the half-verse may take it; nearest
 
 
 def test_coordinated_accusative_of_a_verbless_half_verse_joins_a_verb_that_has_an_object():
@@ -136,6 +127,16 @@ def test_conjuncts_each_before_a_verbal_of_its_own_keep_them():
     assert _r(r, "वनम्") == ("कर्म", "दृष्ट्वा")  # च joins the two absolutive clauses, not the two nouns
     assert _r(r, "नदीम्") == ("कर्म", "तीर्त्वा")
 
+
+
+def test_coordination_before_two_verbals_is_one_object_of_the_nearer():
+    for joined in ([("सीताम्", "सीता", F), ("च", None, None), ("रामम्", "राम", M), ("च", None, None)],
+                   [("रामम्", "राम", M), ("सीताम्", "सीता", F), ("च", None, None)]):
+        items = [(f, False, [avyaya(f)] if lemma is None else [nom(f, lemma, ACC, g)]) for f, lemma, g in joined]
+        r = _resolve(hand(items + [("दृष्ट्वा", False, [_abs("दृष्ट्वा", "दृश्")]),
+                                   ("जगाम", False, [verb("जगाम", "गम्")])]))
+        assert _r(r, "सीताम्") == ("कर्म", "दृष्ट्वा")  # the coordination is one कर्म, of the nearer verbal
+        assert _r(r, "रामम्") == ("कर्म", "दृष्ट्वा")
 
 # vakya_link: relative clauses
 
@@ -275,15 +276,6 @@ def test_kta_ending_a_compound_is_an_epithet_not_the_predicate():
                        ("विश्रुतम्", False, [_krt("विश्रुतम्", "विश्रु", "श्रु", "क्त", linga=N)])]))
     assert _r(r, "तीर्थम्") == ("कर्ता", None)  # a nominal clause: तीर्थम् is its subject
     assert _r(r, "विश्रुतम्")[1] == "तीर्थम्"
-
-
-def test_lone_pronoun_leaves_the_verb_to_the_noun():
-    r = _resolve(hand([("मृगम्", False, [nom("मृगम्", "मृग", ACC)]),
-                       ("एव", False, [avyaya("एव")]),
-                       ("तत्", False, [nom("तत्", "तद्", ACC, N)]),
-                       ("रामस्", False, [nom("रामस्", "राम", NOM)]),
-                       ("ददर्श", False, [verb("ददर्श", "दृश्")])]))
-    assert _r(r, "मृगम्") == ("कर्म", "ददर्श")  # तत् points to a noun; it never takes the verb from one
 
 
 def test_subject_of_an_intransitive_kta_is_its_agent():

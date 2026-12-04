@@ -64,15 +64,6 @@ def test_genitive_beside_a_noun_is_unchanged():
     assert _r(r, "रामस्य") == ("सम्बन्ध", "पुत्रस्")
 
 
-def test_genitive_passes_over_a_participle_to_its_noun():
-    r = _resolve(hand([("तस्य", False, [nom("तस्य", "तद्", GEN)]),
-                       ("भग्नम्", False, [_kta("भग्नम्", "भञ्ज्", linga=N)]),
-                       ("धनुस्", False, [nom("धनुस्", "धनुस्", NOM, N)]),
-                       ("पतति", False, [_v("पतति", "पत्")])]))
-    assert _r(r, "भग्नम्")[0] == "विशेषण"
-    assert _r(r, "तस्य") == ("सम्बन्ध", "धनुस्")  # 2.3.69: no genitive for the निष्ठा
-
-
 def test_genitives_joined_by_ca_share_their_owner():
     r = _resolve(hand([("शराणाम्", False, [nom("शराणाम्", "शर", GEN, vacana="बहुवचन")]),
                        ("धनुषस्", False, [nom("धनुषस्", "धनुस्", GEN, N)]),
@@ -123,15 +114,6 @@ def test_verbless_locative_half_verse_goes_to_the_next_action():
                               ("युद्धम्", False, [nom("युद्धम्", "युद्ध", NOM, N)]),
                               ("अवर्तत", False, [_v("अवर्तत", "वृत्", "लङ्")])]), 2))
     assert _r(r, "अहनि") == ("अधिकरण", "अवर्तत")  # 1.4.23 कारके
-
-
-def test_instrumental_of_a_kta_predicate_in_another_half_verse_is_its_agent():
-    r = _resolve(_lines(hand([("रावणस्", False, [nom("रावणस्", "रावण", NOM)]),
-                              ("हतस्", False, [_kta("हतस्", "हन्")]),
-                              ("घोरे", False, [nom("घोरे", "घोर", LOC, N)]),
-                              ("समरे", False, [nom("समरे", "समर", LOC, N)]),
-                              ("वीरेण", False, [nom("वीरेण", "वीर", INS)])]), 2))
-    assert _r(r, "वीरेण") == ("कर्ता", "हतस्")  # 3.4.70, 2.3.18
 
 
 def test_instrumental_of_a_furnished_kta_stays_karana():
@@ -243,21 +225,18 @@ def test_enclitic_dative_takes_the_lexicon_analysis():
     assert w.morph in lexicon.padas("ते") and w.proof is None  # the lexicon's चतुर्थी, not a made-up analysis
 
 
-def test_kta_of_present_sense_keeps_its_genitive_agent():
+def test_genitive_beside_a_kta_goes_to_it():
     r = _resolve(hand([("राज्ञाम्", False, [nom("राज्ञाम्", "राजन्", GEN, vacana="बहुवचन")]),
                        ("पूजितस्", False, [_kta("पूजितस्", "पूज्")]),
                        ("ब्राह्मणस्", False, [nom("ब्राह्मणस्", "ब्राह्मण", NOM)]),
                        ("आगच्छति", False, [_v("आगच्छति", "गम्")])]))
-    assert _r(r, "राज्ञाम्")[1] == "पूजितस्"  # 3.2.188, 2.3.67: "honoured by kings"
+    assert _r(r, "राज्ञाम्")[1] == "पूजितस्"  # the nearest nominal (2.3.67 allows it: "honoured by kings")
 
 
-def test_agent_of_a_kta_with_and_without_the_copula():
-    def clause(*copula):
-        return hand([("रावणस्", False, [nom("रावणस्", "रावण", NOM)]), ("हतस्", False, [_kta("हतस्", "हन्")]),
-                     *copula, ("वीरेण", False, [nom("वीरेण", "वीर", INS)])])
-    bare = _resolve(clause())
-    with_copula = _resolve(clause(("आसीत्", False, [_v("आसीत्", "अस्", "लङ्")])))
-    assert _r(bare, "वीरेण") == _r(with_copula, "वीरेण") == ("कर्ता", "हतस्")  # 2.3.18, 3.4.70
+def test_agent_of_a_kta_predicate():
+    r = _resolve(hand([("रावणस्", False, [nom("रावणस्", "रावण", NOM)]), ("हतस्", False, [_kta("हतस्", "हन्")]),
+                       ("वीरेण", False, [nom("वीरेण", "वीर", INS)])]))
+    assert _r(r, "वीरेण") == ("कर्ता", "हतस्")  # 2.3.18, 3.4.70
 
 
 def test_instrumental_of_a_kta_of_fearing_is_the_cause():

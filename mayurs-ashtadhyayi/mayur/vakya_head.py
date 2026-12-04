@@ -8,9 +8,9 @@ below a demonstrative); the rules here refine that ranking and the membership:
 * ``passive_karma``: a passive verb's कर्म stands in the nominative (3.4.69, 2.3.46), so a nominative
   before a कर्मणि verb that agrees with it belongs to that verb, not to an earlier active verb.
 * ``substantive``: a form's class as used (भूतानि "beings", a kṛt form used as a noun), from the corpus.
-* ``following``: a compound is one word, so a demonstrative before it points at its final member.
-* ``head_bonus``: the word before नाम, a proper name, and a तद् that resumes the one spoken of head the
-  group (conventions of the reference files, each said so where it is defined).
+* ``following``: a compound is one word, so the word after a word is found past the compound's members.
+* ``head_bonus``: the word before नाम and a proper name head the group (conventions of the reference files,
+  each said so where it is defined).
 * ``pointer_stays``: a demonstrative right after a locative noun stays with it when the group is parted.
 """
 
@@ -23,8 +23,6 @@ from mayur.shabdabodha import PRATHAMA, PRONOUNS, is_case, is_finite, lemma_clas
 
 USAGE = {"NOUN": "noun", "ADJ": "adjective", "PRON": "pronoun", "VERB": ""}  # corpus tag -> class
 DEMONSTRATIVE = {"तद्", "एतद्", "इदम्", "अदस्"}
-ANAPHORIC = {"तद्"}  # the pronoun of the one already spoken of (not the deictic इदम्, एतद्, अदस्)
-PARTICLES = {"च", "वा", "तु", "हि", "अपि", "एव", "इव", "नु", "वै", "ह", "स्म"}  # they part no phrase
 TOP = 2.5  # above any noun (2.0, a proper name 2.3), below अस्मद्/युष्मद् (4.0)
 
 
@@ -60,10 +58,10 @@ def following(words: list[Word], i: int) -> Optional[int]:
 
 def head_bonus(words: list[Word], i: int, cls: str, score: float, verbal: bool) -> float:
     """``score`` (vakya._head_priority) raised for a member that heads by the rules below: the word before
-    नाम and a resumed तद् to TOP; a proper name above the plain nouns, except in choosing the subject of a
-    nominal clause (no verb), where what is named first is spoken of (रामस् वीरस्)."""
+    नाम to TOP; a proper name above the plain nouns, except in choosing the subject of a nominal clause (no
+    verb), where what is named first is spoken of (रामस् वीरस्)."""
     m = words[i].morph
-    if named(words, i) or resumes(words, i):
+    if named(words, i):
         return TOP
     if m is not None and cls == "noun" and proper_name(words, i) and (verbal or m.vibhakti != PRATHAMA):
         return score + 0.3
@@ -102,40 +100,6 @@ def proper_name(words: list[Word], i: int) -> bool:
     slots = [senses.slot_of_morph(words[k].morph, words[k].in_compound) for k in line]
     label, _ = senses.choose(m.lemma, senses.context_at(slots, line.index(i)))
     return not label or label[:1].isupper()
-
-
-def resumes(words: list[Word], i: int) -> bool:
-    """सस् च सर्वान् समानीय वानरान् वानरर्षभस्: तद् standing before the words that agree with it in its
-    half-verse, and next to none of them (particles apart), resumes the one already spoken of (a सर्वनाम,
-    1.1.27, standing for him); the nominals after it say what he is. That the pronoun is then the head
-    follows the reference files' convention. Right before its noun it points at it instead (सस् कपिस्)."""
-    m = words[i].morph
-    if m is None or m.kind != "subanta" or m.lemma not in ANAPHORIC:
-        return False
-    agreeing = [j for j, w in enumerate(words) if j != i and not w.in_compound and w.morph is not None
-                and w.morph.kind == "subanta" and _same(m, w.morph)]
-    partners = [j for j in agreeing if words[j].line == words[i].line]
-    if _named_before(words, i, agreeing):
-        return False
-    k = following(words, i)
-    while k is not None and words[k].form in PARTICLES:
-        k = following(words, k)
-    return bool(partners) and min(partners) > i and k not in partners
-
-
-def _named_before(words: list[Word], i: int, agreeing: list[int]) -> bool:
-    """रामस् वीरस् । सस् च … आगच्छत्: an agreeing noun in the half-verse before, which has no finite verb of its own
-    and so belongs to the clause of तद्'s half-verse, names the one तद् resumes; that noun, not the pronoun, is
-    spoken of. (TOP is given over the members of तद्'s own half-verse only.)"""
-    before = words[i].line - 1
-    if any(w.line == before and is_finite(w.morph) for w in words):
-        return False
-    return any(words[j].line == before and not words[j].morph.krt and lemma_class(words[j].morph.lemma) == "noun"
-               for j in agreeing)
-
-
-def _same(a: Morph, b: Morph) -> bool:
-    return (a.vibhakti, a.vacana, a.linga) == (b.vibhakti, b.vacana, b.linga)
 
 
 def pointer_stays(words: list[Word], parts: list[list[int]]) -> list[list[int]]:

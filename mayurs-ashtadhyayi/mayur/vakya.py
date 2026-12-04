@@ -33,10 +33,10 @@ def _head_priority(words: list[Word], i: int, verbs: list[int]) -> float:
     if m.lemma in FIRST_PERSON | SECOND_PERSON:
         return 4.0  # अस्मद्/युष्मद् never qualify another word
     cls = (used_as := substantive(words[i])) or lemma_class(m.lemma)  # भूतानि "beings": the use (vakya_head)
-    nxt = words[k] if (k := following(words, i)) is not None else None  # (सस् महा-कपिस्: a compound is one word)
+    k = i + 1  # (before a compound member it points at nothing: सस् महा-बाहुस्, the pronoun heads its epithets)
+    nxt = words[k] if k < len(words) else None
     points = m.lemma in DEMONSTRATIVE and nxt is not None and nxt.line == words[i].line and nxt.morph is not None \
-        and not nxt.in_compound and agrees(m, nxt.morph) and nxt.morph.lemma not in PRONOUNS \
-        and k not in _QUALIFYING  # (सस् महाबाहुस्: a बहुव्रीहि qualifies, 2.2.24 अनेकमन्यपदार्थे; सस् is pointed at)
+        and not nxt.in_compound and agrees(m, nxt.morph) and nxt.morph.lemma not in PRONOUNS
     to_noun = points and not any(
         agrees(m, w.morph) for w in words[k + 1:] if w.line == words[i].line and w.morph is not None
         and not w.in_compound)  # (इदम् पवित्रम् पापघ्नम् पुण्यम्: a list of predicates; इदम् is the subject)
@@ -55,7 +55,7 @@ def _head_priority(words: list[Word], i: int, verbs: list[int]) -> float:
         score -= 0.6  # चङ्क्रम्यमाणौ तौ, the participle says something of the one तौ points at
     if i > 0 and words[i - 1].in_compound:
         score -= 0.5
-    score = head_bonus(words, i, cls, score, bool(verbs))  # proper names, नाम, a resumed तद् (vakya_head)
+    score = head_bonus(words, i, cls, score, bool(verbs))  # proper names, नाम (vakya_head)
     if verbs:
         same = [abs(v - i) for v in verbs if words[v].line == words[i].line]  # tie-breaks only: nearest the
         score -= 0.001 * min(same) if same else 0.01 + 0.0001 * i  # verb in its half-verse, else the first noun
@@ -366,8 +366,6 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
             verb, role = _next_governor(words, group[-1]), "कर्म"  # the object stands right before its governor
             has_karma.add(verb)
         elif case == DVITIYA:  # placed together once every phrase is formed (vakya_object.place_all)
-            own = [v for v in verbs if words[v].line == words[head].line]  # two clauses in the half-verse:
-            rverbs = own if _segment(words, head) is not None else rverbs  # either verb (करिष्यामि प्रीतिम् … शपे)
             objects.append((group, head, rverbs + [g for g in verbals + participles if g not in group
                                                    and region[words[g].line] == region[words[head].line]], conjuncts))
             continue
@@ -434,7 +432,7 @@ from mayur.vakya_clause import (_attach_orphans, agent_expressed, chain_absoluti
                                 fearing, kta_near, line_predicate, quote_clause, quoted_krt)
 from mayur.vakya_genitive import _adjacent_nominal, attach_genitives, enclitic_owner, genitive_after  # noqa: E402,F401
 from mayur.vakya_oblique import nearer_verbal, oblique_governors  # noqa: E402
-from mayur.vakya_head import following, head_bonus, pointer_stays, substantive  # noqa: E402
+from mayur.vakya_head import head_bonus, pointer_stays, substantive  # noqa: E402
 from mayur.vakya_predicate import is_copula, joins_next_verb, pronoun_subject_of_copula  # noqa: E402
 from mayur.vakya_avyaya import particle_head as _particle_head, postposition_objects  # noqa: E402
 from mayur.vakya_object import place_all  # noqa: E402

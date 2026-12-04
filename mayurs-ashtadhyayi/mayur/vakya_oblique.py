@@ -7,17 +7,10 @@
 2. ``attach_unlinked``: a कारक is named only with respect to an action (1.4.23 कारके), so one left without a
    governor because its half-verse has no verbal belongs to an action of the verse: दशमे अहनि … ।
    अवर्तत … — the nearest verbal form.
-3. ``kta_agents``: the तृतीया governed by a क्त is its agent (2.3.18 कर्तृकरणयोस्तृतीया): the क्त expresses
-   the कर्म (3.4.70 तयोरेव कृत्यक्तखलर्थाः), so the agent is not expressed (2.3.1 अनभिहिते) — युद्धशौण्डेन … हतः.
-   Not with the क्त of a root of motion or an intransitive root, which may express the agent itself (3.4.72
-   गत्यर्थाकर्मक…: कर्मणा तुष्टम्, सुग्रीवेण समागतः), nor with a क्त of being furnished or parted (युक्त, हीन:
-   vakya.FURNISHED), whose तृतीया is the means, nor with a क्त of a root of fearing (1.4.25 भीत्रार्थानाम्: शङ्कित
-   'apprehensive', भीत 'afraid' name the one who fears), whose तृतीया is the cause (2.3.23 हेतौ;
-   vakya_clause.fearing, which vakya.assign_roles applies as well). It is run again after step 4, so a क्त takes
-   its agent alike with and without the copula.
-4. ``copula_obliques``: सुग्रीवः शङ्कितः आसीत् … राघवे — with अस् / भू as copula and a कृत् predicate the action
+3. ``copula_obliques``: सुग्रीवः शङ्कितः आसीत् … राघवे — with अस् / भू as copula and a कृत् predicate the action
    is the कृत्'s (शङ्क्); the copula states only being (सत्ता), so the oblique कारक of the clause are the कृत्'s.
-5. ``salutation``: नमस्, स्वस्ति … (2.3.16) with a dative अस्मद् / युष्मद् in its half-verse — see that function.
+   (Whether the तृतीया of a क्त is its agent, 2.3.18, is decided once, by vakya.assign_roles.)
+4. ``salutation``: नमस्, स्वस्ति … (2.3.16) with a dative अस्मद् / युष्मद् in its half-verse — see that function.
 
 ``nearer_verbal`` is used by vakya.assign_roles for the तृतीया. Where several governors are allowed, taking
 the nearest is a choice, not a rule.
@@ -43,9 +36,7 @@ def oblique_governors(words: list[Word], notes: list[str]) -> list[Word]:
     """The steps of the module doc, in order; each returns a new list."""
     words = own_line_verbal(words, notes)
     words = attach_unlinked(words, notes)
-    words = kta_agents(words, notes)
     words = copula_obliques(words, notes)
-    words = kta_agents(words, notes)  # (again: the obliques the copula handed to its क्त predicate)
     return salutation(words, notes)
 
 
@@ -87,27 +78,6 @@ def attach_unlinked(words_in: list[Word], notes: list[str]) -> list[Word]:
         v = min(verbals, key=lambda j: (abs(j - i), j < i))
         words[i] = replace(w, head=v)
         notes.append(f"{w.form}: {w.role} of {words[v].form}, the nearest action of the verse (1.4.23 कारके)")
-    return words
-
-
-def kta_agents(words_in: list[Word], notes: list[str]) -> list[Word]:
-    """A तृतीया governed by a क्त is its agent (2.3.18, 3.4.70), save the exceptions of the module doc; a new
-    list."""
-    from mayur.karaka_rules import GATI_AKARMAKA
-    from mayur.vakya import FURNISHED
-    from mayur.vakya_clause import AKARMAKA, fearing
-
-    words = list(words_in)
-    for i, w in enumerate(words):
-        h = w.head
-        if w.role != "करण" or h is None or w.in_compound or w.morph is None or w.morph.vibhakti != "तृतीया":
-            continue
-        m = words[h].morph
-        if m is None or m.kind != "subanta" or m.krt != "क्त" or (m.root or "") in GATI_AKARMAKA | AKARMAKA \
-                or fearing(m) or (m.stem or words[h].form).startswith(FURNISHED):
-            continue
-        words[i] = replace(w, role="कर्ता")
-        notes.append(f"{w.form}: कर्ता of the क्त {words[h].form}, which expresses the कर्म (3.4.70, 2.3.18)")
     return words
 
 

@@ -69,15 +69,14 @@ def test_usage_class_of_forms():
     assert substantive(word("सस्", "तद्")) is None  # the closed class keeps its own rules
 
 
-# a compound is one word: the demonstrative before it points at its final member
+# a compound is one word
 
-def test_demonstrative_points_at_the_compound_after_it():
+def test_noun_ending_a_compound_heads_the_demonstrative_before_it():
     r = _resolve(hand([("विश्वस्तस्", False, [replace(nom("विश्वस्तस्", "विश्वस्", NOM, krt="क्त"), root="श्वस्")]),
                        ("सस्", False, [nom("सस्", "तद्", NOM)]),
                        ("महा", True, [stem("महा")]),
                        ("कपिस्", False, [nom("कपिस्", "कपि", NOM)])]))
-    assert _r(r, "सस्") == ("विशेषण", "कपिस्")  # not the subject of the nominal clause: it points at कपिस्
-    assert following(r.words, 1) == 3 and following(r.words, 3) is None
+    assert following(r.words, 1) == 3 and following(r.words, 3) is None  # the members are skipped
     r = _resolve(hand([("सस्", False, [nom("सस्", "तद्", NOM)]),
                        ("महा", True, [stem("महा")]),
                        ("कपिस्", False, [nom("कपिस्", "कपि", NOM)]),
@@ -126,12 +125,6 @@ def _resumed(order):
              "ऋषभस्": ("ऋषभस्", False, [nom("ऋषभस्", "ऋषभ", NOM)]),
              "आगच्छत्": ("आगच्छत्", False, [_v("आगच्छत्", "गम्")])}
     return _resolve(hand([items[k] for k in order]))
-
-
-def test_tad_apart_from_its_epithets_is_the_head():
-    r = _resumed(["सस्", "च", "वनम्", "गत्वा", "वानर", "ऋषभस्", "आगच्छत्"])
-    assert _r(r, "सस्") == ("कर्ता", "आगच्छत्")
-    assert _r(r, "ऋषभस्") == ("विशेषण", "सस्")
 
 
 def test_tad_next_to_its_noun_or_after_it_is_the_determiner():
@@ -200,17 +193,6 @@ def test_nama_after_an_interrogative_is_not_a_name():
                        ("गच्छति", False, [_v("गच्छति", "गम्")])]))
     assert _r(r, "राजा") == ("कर्ता", "गच्छति")  # "which king, pray, goes?"
     assert _r(r, "कस्") == ("विशेषण", "राजा")
-
-
-def test_tad_does_not_head_a_noun_named_in_the_verbless_half_verse_before():
-    r = _resolve(_lines(hand([("गोपालस्", False, [nom("गोपालस्", "गोपाल", NOM)]),
-                              ("वीरस्", False, [nom("वीरस्", "वीर", NOM)]),
-                              ("सस्", False, [nom("सस्", "तद्", NOM)]), ("च", False, [avyaya("च")]),
-                              ("वनम्", False, [nom("वनम्", "वन", ACC, N)]),
-                              ("गत्वा", False, [avyaya("गत्वा", krt="क्त्वा")]),
-                              ("बालकस्", False, [nom("बालकस्", "बालक", NOM)]),
-                              ("आगच्छत्", False, [_v("आगच्छत्", "गम्")])]), 2))
-    assert _r(r, "सस्")[0] == "विशेषण"  # the one named in the half-verse before is spoken of
 
 
 def test_plural_of_a_name_names_a_kind():

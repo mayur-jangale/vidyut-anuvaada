@@ -4,7 +4,7 @@
   अनुदात्तं सर्वमपादादौ) and lean on the word before them: अधिकारः ते 'your right'. Directly after a
   noun they belong to it.
 * a pronoun in the षष्ठी right before another genitive noun is that noun's owner: मम मित्रस्य पुत्रः.
-* else the nearest nominal; a pronoun and a participle qualifying a noun are passed over (attach_genitives).
+* else the nearest nominal; a pronoun is passed over (attach_genitives).
 * शराणां धनुषश्च: genitives joined by च/वा share their owner (joined_genitive).
 * सुकृतेनापि ते शपे: an enclitic that is the dative as well (8.1.21–22) is the सम्प्रदान of a verb that wants
   one (dative_enclitic).
@@ -17,7 +17,6 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Callable, Optional
 
-from mayur.karaka import NO_GENITIVE
 from mayur.model import Morph, Word
 from mayur.shabdabodha import (FEAR, FIRST_PERSON, PRATHAMA, PRONOUNS, SAMBODHANA, SECOND_PERSON, SHASHTHI,
                                is_finite, lemma_class)
@@ -49,25 +48,16 @@ def genitive_after(words: list[Word], g: int, group: list[int]) -> Optional[int]
     return j if _noun(words, j) and words[j].morph.vibhakti == SHASHTHI else None
 
 
-# मतिबुद्धिपूजार्थेभ्यश्च (3.2.188): the क्त of roots of thinking, wishing, knowing and honouring has present sense
-# (राज्ञां मतः, इष्टः, बुद्धः, ज्ञातः, विदितः, पूजितः, अर्चितः), and its agent stands in the genitive (2.3.67)
-PRESENT_KTA_ROOTS = frozenset({"मन्", "इष्", "बुध्", "ज्ञा", "विद्", "पूज्", "पूजि", "अर्च्", "अर्चि"})  # (पूजि, अर्चि: चुरादि)
-
-
 def _passed_over(words: list[Word], j: int, over_verb: bool, g: int) -> bool:
     """Words a genitive reaches across to its owner: particles, compound members (a compound is reached at
     its final member), an address (it stands outside the clause, 2.3.47 / 8.1.19: नाघम् प्रजेश बालानाम्; not
     the word of selection of the genitive ``g``, see ``_address``), with
-    ``over_verb`` a finite verb, and the words that do not own it (see attach_genitives): a pronoun (तस्य सा
-    प्रिया, धनुषः अहम् अनृणः) and a participle qualifying a noun (अस्य सम्भूतं नेत्रम्): 2.3.69 denies such a kṛt
-    the genitive of its agent and object (2.3.65), and the owner the reference sets give is the noun. Not a क्त
-    of present sense (3.2.188), which takes the genitive of its agent (2.3.67: राज्ञां पूजितः ब्राह्मणः)."""
+    ``over_verb`` a finite verb, and a pronoun, which does not own it (see attach_genitives: तस्य सा प्रिया,
+    धनुषः अहम् अनृणः)."""
     w = words[j]
     m = w.morph
     return m.kind == "avyaya" or (over_verb and is_finite(m)) or w.in_compound or _address(words, j, g) \
-        or m.lemma in PRONOUNS or (m.krt in NO_GENITIVE and w.role in ("विशेषण", "विधेय") and w.head is not None
-                                   and words[w.head].morph is not None and words[w.head].morph.kind == "subanta"
-                                   and not (m.krt == "क्त" and (m.root or "") in PRESENT_KTA_ROOTS))
+        or m.lemma in PRONOUNS
 
 
 # Words that single one out of a class (निर्धारण): the class stands in the genitive (2.3.41 यतश्च निर्धारणम्),
@@ -190,10 +180,9 @@ def _as_dative(word: Word, verb: int) -> Word:
 def attach_genitives(words_in: list[Word], genitives: list[list[int]],
                      verb_of: Callable[[int], Optional[int]]) -> list[Word]:
     """Each genitive phrase: सम्बन्ध of the adjacent nominal (2.3.50), else an argument of its clause's verb
-    (``verb_of``); returns a new list. Taken over by a genitive's owner: a pronoun
-    (it stands for one already named: the speaker, the one addressed, one pointed at) and a participle
-    qualifying a noun (2.3.69 न लोकाव्ययनिष्ठाखलर्थतृनाम् denies it a genitive): the reference sets never give
-    a genitive either as owner."""
+    (``verb_of``); returns a new list. Passed over on the way to a genitive's owner: a pronoun (it stands for
+    one already named: the speaker, the one addressed, one pointed at); the reference sets never give a
+    genitive a pronoun as owner."""
     from mayur import vakya
 
     words = list(words_in)
