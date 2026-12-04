@@ -47,7 +47,7 @@ def gender(word: Word, fallback: Optional[str] = None) -> Optional[str]:
     """The stem's own gender (kosha and DCS dictionary), else ``fallback``, else by its ending."""
     stem = st.stem_of(word)
     own = st.own_genders(stem)
-    if fallback and (not own or fallback in own or st._adjectival(stem)):
+    if fallback and (not own or fallback in own or st.adjectival(stem)):
         return fallback
     if stem.endswith(("ा", "ी")) and (st.F in own or not own):
         return st.F

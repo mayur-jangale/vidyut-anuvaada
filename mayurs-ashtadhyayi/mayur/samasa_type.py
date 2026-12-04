@@ -24,7 +24,8 @@ from mayur.model import Morph, Reading, Word
 from mayur.terms import PARTICIPLE_KRT
 from mayur.samasa_tables import (AVYAYIBHAVA_FIRST, BV_HEADS, BV_HEADS_ALWAYS, INNER_DVANDVA_FINALS,  # noqa: F401
                                  NAN, NINI_FINALS, NUMERALS, PAIRED, PERSONAL, POSSESSED, PRADI, QUANTITY,
-                                 RELATION, RELATIONAL, SAHA, SARVADI, UPAMANA_GUNA, UPAPADA_FINALS, UPAPADA_KRT)
+                                 RELATION, RELATIONAL, SAHA, SARVADI, THING_PARTS, UPAMANA_GUNA, UPAPADA_FINALS,
+                                 UPAPADA_KRT)
 
 TATPURUSHA = "तत्पुरुष"
 KARMADHARAYA = "कर्मधारय"
@@ -92,7 +93,8 @@ def lexical_lingas(stem: str) -> frozenset[str]:
     return frozenset(out)
 
 
-def _corpus_class(stem: str) -> str:
+def corpus_class(stem: str) -> str:
+    """The corpus tag class of the lemma (``freq.lemma_class``: noun, adjective, verb ...; chosen by frequency)."""
     try:
         from mayur import freq
         return freq.lemma_class(stem)
@@ -101,7 +103,8 @@ def _corpus_class(stem: str) -> str:
 
 
 @lru_cache(maxsize=20_000)
-def _stem_krts(stem: str) -> frozenset[str]:
+def stem_krts(stem: str) -> frozenset[str]:
+    """The कृत् suffixes with which the lexicon derives the stem (any root, any sense)."""
     try:
         from mayur import lexicon
         return frozenset(m.krt for m in lexicon.stems(stem) if m.krt)
@@ -110,20 +113,27 @@ def _stem_krts(stem: str) -> frozenset[str]:
 
 
 @lru_cache(maxsize=50_000)
-def dcs_grammar(stem: str) -> frozenset[str]:
-    """Genders (पुंलिङ्ग ...) and "adj" that the DCS dictionary gives the stem's senses."""
+def dcs_senses(stem: str) -> tuple[dict, ...]:
+    """The DCS dictionary's senses of the stem (each with "grammar" and "meanings"); () if the table is missing."""
     try:
         from mayur import resources
-        senses = (resources.derived("dcs_dict.json") or {}).get(stem, [])
+        return tuple((resources.derived("dcs_dict.json") or {}).get(stem, []))
     except Exception:  # noqa: BLE001 - table missing
-        return frozenset()
+        return ()
+
+
+def gender_letters(code: str) -> frozenset[str]:
+    """पुंलिङ्ग ... of a DCS grammar code made of m/f/n ("mn"); empty for any other code ("adj", "2.P.")."""
+    return frozenset(_LETTER[c] for c in code) if code and set(code) <= set("mfn") else frozenset()
+
+
+@lru_cache(maxsize=50_000)
+def dcs_grammar(stem: str) -> frozenset[str]:
+    """Genders (पुंलिङ्ग ...) and "adj" that the DCS dictionary gives the stem's senses."""
     out: set[str] = set()
-    for sense in senses:
+    for sense in dcs_senses(stem):
         g = str(sense.get("grammar", ""))
-        if g.startswith("adj"):
-            out.add("adj")
-        elif set(g) <= set("mfn"):
-            out |= {_LETTER[c] for c in g}
+        out |= {"adj"} if g.startswith("adj") else gender_letters(g)
     return frozenset(out)
 
 
@@ -147,9 +157,9 @@ def word_class(word: Word) -> tuple[str, str]:
         return "personal", "pronoun stem"
     if m is not None and m.kind == "avyaya":
         return "indeclinable", "analysis"
-    corpus = _corpus_class(stem)
+    corpus = corpus_class(stem)
     krt = m.krt if m is not None and m.krt in PARTICIPLE_KRT else None
-    if krt is None and word.in_compound and _stem_krts(stem) & {"क्त", "क्तवतु", "शतृ", "शानच्"}:
+    if krt is None and word.in_compound and stem_krts(stem) & {"क्त", "क्तवतु", "शतृ", "शानच्"}:
         krt = "क्त"
     if krt and not (word.in_compound and corpus == "noun"):
         return "participle", f"कृत् {krt}"
@@ -180,10 +190,10 @@ def agreeing_word(reading: Reading, members: Sequence[int]) -> Optional[int]:
     return None
 
 
-def _adjectival(stem: str) -> bool:
+def adjectival(stem: str) -> bool:
     """Used as an adjective: the corpus tags it so, or (unseen there) it has only adjective senses
     or all three genders in the kosha."""
-    corpus = _corpus_class(stem)
+    corpus = corpus_class(stem)
     if corpus:
         return corpus == "adjective"
     return dcs_grammar(stem) == {"adj"} or len(lexical_lingas(stem)) == 3
@@ -192,7 +202,7 @@ def _adjectival(stem: str) -> bool:
 def base_stem(stem: str) -> str:
     """The noun under a final member that took टाप् as a qualifier (लोचना → लोचन), else the stem."""
     if stem.endswith("ा") and own_genders(stem[:-1]) and F not in own_genders(stem[:-1]) \
-            and F not in lexical_lingas(stem) and _corpus_class(stem) != "noun":
+            and F not in lexical_lingas(stem) and corpus_class(stem) != "noun":
         return stem[:-1]
     return stem
 
@@ -205,10 +215,10 @@ def gender_shift(word: Word) -> str:
         return ""
     stem = stem_of(word)
     base = base_stem(stem)
-    if base != stem and m.linga == F and not _adjectival(base):
+    if base != stem and m.linga == F and not adjectival(base):
         return f"{base} ({'/'.join(sorted(own_genders(base)))}) takes टाप् (4.1.4) as a qualifier"
     own = own_genders(stem)
-    if own and not _adjectival(stem):
+    if own and not adjectival(stem):
         return "" if m.linga in own else f"the compound is {m.linga}, {stem} is {'/'.join(sorted(own))}"
     long = stem + "ा"
     if not own and own_genders(long) == {F} and m.linga != F:
@@ -235,7 +245,8 @@ def _upapada(final: Word, final_stem: str) -> Optional[tuple[str, str]]:
 
 # क्त forms that are nouns in their own right as first members (भूतपति "lord of beings"): not participles there.
 KTA_NOUNS = frozenset({"भूत", "हित", "मत", "कृत", "वृत्त", "जात", "ऋत", "सुकृत", "दुष्कृत", "अमृत", "मृत", "गीत", "जीवित",
-                       "चरित", "सुभाषित", "व्रत", "सित", "असित", "पण्डित", "दूत", "सूत", "सुत", "युक्त", "इष्ट", "दिष्ट", "पुष्ट"})
+                       "चरित", "सुभाषित", "व्रत", "सित", "असित", "पण्डित", "दूत", "सूत", "सुत", "युक्त", "इष्ट",
+                       "दिष्ट", "पुष्ट", "भक्त"})
 
 
 def _d(samasa: str, rule: str, note: str, **kw: str) -> Decision:
@@ -320,7 +331,7 @@ def _main(reading: Reading, members: Sequence[int], words: Sequence[Word], fcls:
         return _d(BAHUVRIHI, "बहुव्रीहि", f"quantity + noun qualifying another word ({sig}): 2.2.24 "
                   "अनेकमन्यपदार्थे")
     if pcls == "numeral" and len(words) == 2 and fcls == "noun":
-        if sig and noun in POSSESSED:
+        if sig and (noun in POSSESSED or noun in THING_PARTS):
             return _d(BAHUVRIHI, "बहुव्रीहि", f"numeral + part noun qualifying another word ({sig}): 2.2.24")
         return _d(DVIGU, "द्विगु", "numeral first member: 2.1.52 संख्यापूर्वो द्विगुः (2.1.51 तद्धितार्थोत्तरपद...)")
     if noun in POSSESSED and (fcls == "noun" or noun != fstem):
@@ -331,7 +342,7 @@ def _main(reading: Reading, members: Sequence[int], words: Sequence[Word], fcls:
             return _d(BAHUVRIHI, "उपमान-बहुव्रीहि", f"noun + part/quality noun qualifying another word ({sig}): "
                       "2.2.24 with the वार्त्तिक सप्तम्युपमानपूर्वपदस्य बहुव्रीहिरुत्तरपदलोपश्च")
     if prev.morph is not None and prev.morph.krt == "क्त" and (pcls == "participle" or pstem not in KTA_NOUNS) \
-            and fcls in ("noun", "") and sig and ("agrees with" in sig or sig.startswith("gender shift")):
+            and fcls in ("noun", "adjective", "") and sig and ("agrees with" in sig or sig.startswith("gender shift")):
         return _d(BAHUVRIHI, "बहुव्रीहि", f"क्त participle + noun {fstem}, the whole qualifying another word ({sig}): "
                   "2.2.24 अनेकमन्यपदार्थे, with the participle first by 2.2.36 निष्ठा")
     rel = _final_relation(fstem)
