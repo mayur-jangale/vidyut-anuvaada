@@ -1,0 +1,740 @@
+# verse 1
+roles: 0=पूर्वकालक्रिया>5 1=समासपूर्वपद>2 2=कर्म>0 3=कर्म>5 4=कर्ता>5 5=क्रिया>- 6=अव्यय>5 7=क्रिया>- 8=कर्ता>7 9=समासपूर्वपद>11 10=समासपूर्वपद>11 11=विशेषण>8 12=विशेषण>8
+compounds: 1,2=कर्मधारय|सर्वे सम्भाराः ; 9,10,11=तत्पुरुष|बलवता योगेन (बलवद्योगः, कर्मधारय) युक्ता
+anvaya: 6 4 1 2 0 3 5 12 9 10 11 8 7
+english: Then she, having gathered all the requisites, worked sorcery against Indra; the goddess, rich in austerity, endowed with powerful yoga, paralysed [him].
+issues: अभ्यचरत् (5) = practised abhicāra (hostile rite) against Indra (3, कर्म). The object of तस्तम्भ (7) is unexpressed (Indra, whom she paralysed); an intransitive reading "stood firm" is less likely. सा (4) and देवी (8) are the same goddess, each the subject of its own clause. तपोधना kept whole by gold.
+# verse 2
+roles: 0=अव्यय>8 1=अव्यय>8 2=विशेषण>5 3=अव्यय>4 4=विशेषण>7 5=कर्म>4 6=समासपूर्वपद>7 7=कर्ता>8 8=क्रिया>- 9=समासपूर्वपद>10 10=विधेय>7 11=अव्यय>8 12=सम्बन्ध>13 13=विशेषण>7
+compounds: 6,7=बहुव्रीहि|यतं व्रतं येन सः ; 9,10=कर्मधारय|परमं प्रीतः
+anvaya: 0 1 12 13 6 7 3 2 5 4 11 9 10 8
+english: Then once, seeing those birds there, [he] of restrained vows, the best of the wise, became then supremely pleased.
+issues: No noun or pronoun for the subject: the epithets यतव्रतः (7) and मतिमतां वरः (13) both designate him; the first heads (§4.2) and वरः is विशेषण to it (वरः could equally head). पश्यन् (4) qualifies the subject. परमप्रीतः (10) is विधेय with the copula बभूव. ततः, कदाचित्, तदा (0, 1, 11) all go to बभूव; तत्र (3) to पश्यन्.
+# verse 3
+roles: 0=अव्यय>1 1=क्रिया>- 2=विशेषण>3 3=अधिकरण>1 4=समासपूर्वपद>5 5=विशेषण>1 6=समासपूर्वपद>10 7=समासपूर्वपद>10 8=समासपूर्वपद>10 9=समासपूर्वपद>10 10=करण>11 11=विशेषण>1 12=विशेषण>1
+compounds: 4,5=तत्पुरुष|ऋद्ध्या विनाकृताः ; 6,7,8,9,10=द्वन्द्व|वीर्यं च सत्त्वं च बलं च उत्साहः च तेजः च
+anvaya: 6 7 8 9 10 11 4 5 12 2 3 0 1
+english: How will you dwell in the impassable forests, bereft of prosperity, lean, [you who are] not lean in valour, courage, strength, energy and splendour?
+issues: The subject (you, plural) is unexpressed: विनाकृताः, अकृशाः, कृशाः (5, 11, 12) qualify it and are headed to the verb (§4.4). दुर्गेषु (2) is tagged NOUN by gold; read as the adjective "impassable" qualifying वनेषु (a separate locative "in difficult places" is possible). तेजोभिः (10) is an instrumental of respect with अकृशाः. अकृश kept whole by gold.
+# verse 4
+roles: 0=कर्ता>12 1=कर्ता>12 2=कर्ता>12 3=अव्यय>2 4=कर्ता>12 5=कर्ता>12 6=कर्ता>12 7=अव्यय>6 8=विशेषण>6 9=विधेय>0 10=अव्यय>12 11=अव्यय>10 12=क्रिया>- 13=विधेय>0
+compounds:
+anvaya: 0 1 2 3 4 5 8 6 7 9 10 11 13 12
+english: The Yakṣas, Nāgas and Piśācas, the world-guardians, the fires and all beings were assembled right there, humbled.
+issues: आसन् (12) is the copula with predicate समागताः (13); न्यग्भूताः (9) taken as a second state predicate (विधेय, as a list of states §4.4); it could instead be an attribute of भावाः or of the whole list. Six coordinated subjects, each कर्ता>आसन्; the विधेय point to the first, यक्षाः (0). सर्वे (8) qualifies भावाः, though it may sum up the whole list. लोकपाल kept whole by gold.
+# verse 5
+roles: 0=समासपूर्वपद>1 1=करण>6 2=समासपूर्वपद>4 3=समासपूर्वपद>4 4=विशेषण>1 5=अव्यय>6 6=क्रिया>- 7=कर्ता>6 8=कर्म>6 9=अव्यय>6 10=करण>6 11=समासपूर्वपद>12 12=कर्म>13 13=विशेषण>10 14=समासपूर्वपद>15 15=कर्म>6
+compounds: 0,1=तत्पुरुष|काञ्च्याः गुणाः ; 2,3,4=तत्पुरुष|काञ्चनरत्नैः (काञ्चनं च रत्नानि च, द्वन्द्व) चित्राः ; 11,12=तत्पुरुष|हंसानां रुतम् ; 14,15=कर्मधारय|पादाः अम्बुजानि इव
+anvaya: 7 2 3 4 0 1 8 5 6 9 11 12 13 10 14 15
+english: Young women do not adorn [their] hips with girdle-strings variegated with gold and jewels, nor [their] lotus-feet [that share the beauty of lotuses] with anklets that imitate the cry of swans.
+issues: The gold split omits the last word अम्बुजकान्तिभाञ्जि ("sharing the beauty of lotuses", attribute of पादाम्बुजानि); supplied in the English. Gold tags हंसरुतम् (12) and पादाम्बुजानि (15) Nom; both are accusative (objects of भजद्भिः and of the gapped भूषयन्ति). Line 2 gaps भूषयन्ति: नूपुरैः (10), पादाम्बुजानि (15) and न (9) are attached to 6. पादाम्बुज is an upamita-कर्मधारय.
+# verse 6
+roles: 0=कर्ता>- 1=अव्यय>0 2=विधेय>0 3=विधेय>0 4=सम्बन्ध>0 5=विशेषण>0 6=समासपूर्वपद>7 7=विधेय>0 8=विधेय>11 9=अव्यय>8 10=विधेय>11 11=कर्ता>- 12=समासपूर्वपद>13 13=कर्ता>- 14=अव्यय>13 15=सम्बन्ध>13 16=विधेय>13
+compounds: 6,7=बहुव्रीहि|मग्ने चूचुके ययोः तौ ; 12,13=द्वन्द्व|पार्श्वे च उरः च (समाहारः)
+anvaya: 4 5 0 1 2 3 6 7 11 8 9 10 15 12 13 14 16
+english: And these breasts of mine are close-set, full, with sunken nipples; and [my] navel is deep and hollowed, and my sides and chest are well filled.
+issues: Three verbless clauses, each with its own root: स्तनौ (0), नाभिः (11), पार्श्वोरस्कम् (13); their predicates are विधेय. Gold मम (15) stands for the text's enclitic मे. उत्सङ्गिनी (10) rendered "hollowed" (uncertain; it may mean "with raised rim"). च (9) is attached to the word before it (§4.5) though it links the clause.
+# verse 7
+roles: 0=सम्बन्ध>3 1=क्रिया>7 2=विशेषण>3 3=कर्ता>1 4=समासपूर्वपद>5 5=सम्बन्ध>6 6=कर्म>0 7=विशेषण>8 8=कर्ता>12 9=सम्बन्ध>8 10=विधेय>8 11=विशेषण>0 12=क्रिया>-
+compounds: 4,5=द्वन्द्व|माता च पिता च
+anvaya: 11 4 5 6 0 2 3 1 7 9 8 10 12
+english: The time that passes for good men while they neglect honouring mother and father, that portion of life becomes useless.
+issues: The relative clause यः कालः याति is headed to the correlative तत् (7), which agrees with खण्डम् rather than कालः. कुर्वताम् (0) and साधूनाम् (11) refer to the same people but stand in different halves; with no noun the first heads (§4.2) and is attached as सम्बन्ध to कालः; साधूनाम् could instead be read as a genitive with आयुषः. मातापित्रोः (5) is the object genitive of the verbal noun अपूजनम्. उपजायते is treated as a copula "becomes", व्यर्थम् विधेय>खण्डम्.
+# verse 8
+roles: 0=विशेषण>3 1=कर्ता>2 2=क्रिया>9 3=सम्बन्ध>4 4=कर्म>2 5=अव्यय>2 6=अव्यय>5 7=अव्यय>2 8=अव्यय>12 9=सम्बन्ध>10 10=कर्ता>12 11=सम्बोधन>12 12=क्रिया>- 13=कर्म>12
+compounds:
+anvaya: 1 5 6 7 0 3 4 2 11 9 10 13 8 12
+english: The enemies of that good [ruler] whose land the Brahmins always direct do not, O king, rule the earth.
+issues: Gold विप्र (1) Voc Sing is better read विप्राः Nom Pl ("the Brahmins", विप्रा अनुशासन्ति with vowel contraction), the subject of अनुशासन्ति; annotated as कर्ता on the gold token (a vocative "O Brahmin" would clash with राजन् 11 in the same verse). यस्य (0) is the relative with साधोः (3). The relative verb अनुशासन्ति (2) is headed to the correlative तस्य (9). हि (7) goes to its clause root अनुशासन्ति.
+# verse 9
+roles: 0=अव्यय>13 1=समासपूर्वपद>2 2=विशेषण>3 3=सम्बन्ध>4 4=अपादान>5 5=समासपूर्वपद>6 6=विशेषण>14 7=समासपूर्वपद>8 8=अधिकरण>13 9=अव्यय>10 10=करण>13 11=समासपूर्वपद>12 12=अव्यय>13 13=क्रिया>- 14=कर्ता>13
+compounds: 1,2=तत्पुरुष|इन्द्रियाणां सुखम् ; 5,6=बहुव्रीहि|अनुगृहीतः मन्मथः येन सः ; 7,8=तत्पुरुष|शैलराजस्य (शैलानां राजा) भवनम् ; 11,12=तत्पुरुष|मासस्य मात्रम्
+anvaya: 0 1 2 3 4 5 6 14 10 9 7 8 11 12 13
+english: Thus, having gratified Manmatha by following the path pleasing to the senses, the bull-bannered [Śiva] dwelt with Umā in the palace of the king of mountains for just a month.
+issues: सेवनात् (4) is an ablative of cause attached to the compound member अनुगृहीत (5) (sāpekṣa): Manmatha was favoured through that pursuit. वर्त्मनः (3) is the object genitive of सेवन. मासमात्रम् (11,12) is an adverbial accusative of duration (अव्यय); मात्र is properly the taddhita मात्रच्, listed as a compound per the gold split. सह (9) is a separate word with उमया (§4.6). शैलराज kept whole by gold.
+# verse 10
+roles: 0=विशेषण>1 1=अधिकरण>9 2=अव्यय>9 3=समासपूर्वपद>5 4=समासपूर्वपद>5 5=विशेषण>9 6=समासपूर्वपद>8 7=समासपूर्वपद>8 8=विशेषण>9 9=कर्ता>- 10=समासपूर्वपद>13 11=समासपूर्वपद>13 12=समासपूर्वपद>13 13=विशेषण>9
+compounds: 3,4,5=तत्पुरुष|दिव्यैः पुष्पैः (दिव्यपुष्पाणि, कर्मधारय) विभूषिता ; 6,7,8=तत्पुरुष|सर्वासाम् अप्सरसां (सर्वाप्सरसः, कर्मधारय) वरा ; 10,11,12,13=बहुव्रीहि|पूर्णचन्द्रेण (पूर्णः चन्द्रः) निभम् आननं यस्याः सा
+anvaya: 0 1 2 6 7 8 3 4 5 10 11 12 13 9
+english: Meanwhile, there, Rambhā, the best of all the Apsarases, adorned with divine flowers, her face like the full moon, …
+issues: No verb in the verse: रम्भा (9) is the subject of a verb in the next verse, so कर्ता>-; the time and place adjuncts एतस्मिन् अन्तरे (0, 1) and तत्र (2) are attached to that root for lack of a verb. एतस्मिन् अन्तरे = "meanwhile".
+
+# verse 11
+roles: 0=विधेय>2 1=विशेषण>2 2=कर्ता>10 3=अव्यय>7 4=समासपूर्वपद>5 5=कर्म>7 6=विशेषण>5 7=क्रिया>10 8=कर्ता>7 9=अव्यय>7 10=पूर्वकालक्रिया>16 11=समासपूर्वपद>12 12=विशेषण>15 13=विशेषण>15 14=कर्म>16 15=कर्ता>16 16=क्रिया>-
+compounds: 4,5=तत्पुरुष|धूर्तानां रचना ; 11,12=बहुव्रीहि|शोभना प्रज्ञा यस्याः सा
+anvaya: 13 11 12 15 1 2 0 3 8 6 4 5 7 9 10 14 16
+english: Having reflected, "What is this dharma? Surely this rogues' contrivance has been devised by her," that very wise Devasmitā said to her: …
+issues: gold marks रचना (5) as a compound member with no case; it is the final member (Nom. fem. sg.) of धूर्तरचना, and इयम् (6) is a separate word (compound 4,5 only). सु (11) split off by the gold as ADV, treated as compound member of the bahuvrīhi सुप्रज्ञा. Two quoted clauses (verbless कः अयं धर्मः, rooted in धर्मः; passive क्त clause कृता with agent अनया) are headed to the absolutive of thinking संचिन्त्य (as D9 चिन्तयन्); इति (9) attached to the nearer quoted root कृता. कः (0) is the interrogative predicate of अयं धर्मः. ताम् (14) = accusative of the person addressed (the female ascetic); what Devasmitā said follows in the next verse.
+# verse 12
+roles: 0=सम्बन्ध>12 1=अव्यय>2 2=क्रिया>- 3=अव्यय>2 4=करण>12 5=करण>12 6=करण>12 7=अव्यय>6 8=करण>12 9=अव्यय>8 10=करण>12 11=अव्यय>10 12=विशेषण>14 13=विशेषण>14 14=कर्ता>2 15=अधिकरण>2
+compounds:
+anvaya: 0 4 5 6 7 8 9 10 11 12 13 14 15 1 2 3
+english: For there is no other king on earth equal to him in beauty, charm and lineage, and in valour and in majesty.
+issues: तस्य (0) is the genitive of the compared person with तुल्य (तुल्यार्थैः … षष्ठी), सम्बन्ध>तुल्यः; the five instrumentals are instrumentals of respect completing तुल्यः (करण). अस्ति read as existential (नृपतिः कर्ता, तुल्यः attributive); alternatively तुल्यः is the predicate of a copula ("no other king is equal to him").
+# verse 13
+roles: 0=अव्यय>2 1=विशेषण>2 2=क्रिया>6 3=अव्यय>2 4=कर्म>6 5=अव्यय>6 6=क्रिया>- 7=अपादान>11 8=विशेषण>6 9=अव्यय>8 10=अव्यय>8 11=विशेषण>6 12=कर्ता>11 13=अव्यय>12
+compounds:
+anvaya: 5 12 13 7 8 9 10 11 4 0 1 2 3 6
+english: Then, struck by Āṅgirasa from behind and face to face, they said to one another, "Ah, we have been deceived!"
+issues: स्म (2) is tagged PART; it is स्मः (1st pl. pres. of अस्, visarga lost in स्मः इति → स्मेति), the copula of the periphrastic विवञ्चिताः स्मः: annotated as the quoted root (क्रिया>अब्रुवन्), with विवञ्चिताः (1) विशेषण>स्म because the subject वयम् is unexpressed. The gold splits ताडिताङ्गिरसेन as compound member ताडित (11) + अङ्गिरसेण; it is ताडिताः (Nom. pl.) + आङ्गिरसेन, so 11 is annotated as a separate word (no compound). Gold form अङ्गिरसेण / lemma अङ्गिरस (12) should be आङ्गिरसेन / आङ्गिरस (Bṛhaspati); it is the agent of the passive participle ताडिताः (कर्ता). पृष्ठात् (7) is the gold reading of the tasil adverb पृष्ठतः (annotated as ablative, अपादान>ताडिताः). ताडिताः and अभिमुखाः qualify the unexpressed subject of अब्रुवन् (विशेषण>verb), although अभिमुखाः is semantically coordinated with पृष्ठतः as a circumstance of the striking; line 2 could also be a separate clause with ताडिताः as predicate. परस्परम् (4) = addressee of ब्रू (कर्म). अहो (0) attached to the quoted root. तु (13) is a verse filler.
+# verse 14
+roles: 0=विशेषण>4 1=अव्यय>0 2=कर्म>7 3=सम्बोधन>6 4=कर्ता>6 5=अव्यय>6 6=क्रिया>- 7=तुमर्थ>6 8=अव्यय>6 9=अव्यय>6 10=विशेषण>11 11=कर्ता>6 12=अव्यय>16 13=विशेषण>18 14=समासपूर्वपद>15 15=विधेय>18 16=क्रिया>- 17=समासपूर्वपद>18 18=कर्ता>16 19=अव्यय>16 20=अव्यय>16 21=विशेषण>22 22=कर्ता>16
+compounds: 14,15=तत्पुरुष|भारस्य सहाः ; 17,18=कर्मधारय|महत् कुलम् (महाकुलम्), तत्र जाताः (ख-प्रत्ययः, तद्धितः)
+anvaya: 3 0 1 4 5 2 7 6 10 11 9 8 12 13 17 18 14 15 16 21 22 20 19
+english: Even a slender syandana [tree], O king, is indeed able to carry a load; other trees are not so. Likewise the high-born, [when] yoked, become bearers of burdens; other men are not so.
+issues: स्यन्दनः is the syandana tree (tiniśa, whose wood is used for chariots), as the contrast with अन्ये महीजाः "other trees" shows. शक्तः (6) = participial predicate (कर्तरि क्त) with infinitive वोढुम्; भवन्ति (16) a copula with subject महाकुलीनाः and predicate भारसहाः. The two न तथा clauses are gapped and attach their words to the verb they share (महीजाः, न, तथा >शक्तः; मनुष्याः, न, तथा >भवन्ति). सह in भारसह is the pacādi agent noun (अच्), so taken as a ṣaṣṭhī-tatpuruṣa; उपपद-तत्पुरुष "भारं सहन्ते इति" is also possible. महाकुलीन = taddhita ख on the karmadhāraya महाकुल, typed by the inner compound (as R79 with -त्व). एवम् (12) = "likewise", applying the simile, attached to भवन्ति.
+# verse 15
+roles: 0=कर्ता>7 1=विशेषण>2 2=कर्म>3 3=पूर्वकालक्रिया>7 4=विशेषण>2 5=समासपूर्वपद>6 6=विशेषण>2 7=क्रिया>- 8=समासपूर्वपद>9 9=विशेषण>0 10=अपादान>7 11=समासपूर्वपद>12 12=विशेषण>0
+compounds: 5,6=तत्पुरुष|रामेण निषेवितम् ; 8,9=बहुव्रीहि|महत् तेजः यस्य सः ; 11,12=बहुव्रीहि|लक्ष्मणेन सह वर्तमानः
+anvaya: 8 9 11 12 0 1 4 5 6 2 3 10 7
+english: He, of great splendour, together with Lakṣmaṇa, having reached that excellent region frequented by Rāma, descended from the palanquin.
+issues: gold tags निषेवितम् (6) Nom. Neut.; it is Acc. Masc. agreeing with देशम्. स (11) split off by the gold as ADV, treated as compound member of the bahuvrīhi सलक्ष्मणः. The pronoun सः heads its epithets महातेजाः, सलक्ष्मणः (§4.2). शिबिकायाः = ablative of separation with अव-तृ.
+# verse 16
+roles: 0=कर्ता>4 1=अव्यय>0 2=समासपूर्वपद>3 3=अधिकरण>4 4=क्रिया>- 5=क्रिया>- 6=क्रिया>- 7=अव्यय>10 8=सम्बन्ध>9 9=कर्ता>10 10=क्रिया>- 11=कर्ता>10 12=अव्यय>11 13=विशेषण>15 14=अव्यय>15 15=क्रिया>-
+compounds: 2,3=कर्मधारय|भवः एव अम्भोधिः
+anvaya: 0 1 2 3 4 5 6 8 9 11 12 7 10 13 14 15
+english: In the ocean of existence the One alone was, is and will be; you have neither bondage nor liberation; [your] task accomplished, go about happily.
+issues: the gold splits भवाम्भोधौ into the imperative भव (2, "be!") and अम्भोधौ; it is the noun भव as first member of the rūpaka compound भवाम्भोधि, treated as compound 2,3. एकः (0) = "the One", the shared subject of the three coordinated existential verbs, attached to the first (आसीत्). बन्धः and मोक्षः are coordinated subjects of अस्ति; ते (8) possessive genitive attached to बन्धः. कृतकृत्य kept whole by the gold; it qualifies the unexpressed subject of चर (विशेषण>verb).
+# verse 17
+roles: 0=अव्यय>4 1=समासपूर्वपद>2 2=करण>4 3=विशेषण>5 4=क्रिया>12 5=कर्म>4 6=कर्ता>4 7=अव्यय>4 8=विशेषण>11 9=विशेषण>13 10=समासपूर्वपद>11 11=कर्ता>12 12=विशेषण>13 13=कर्ता>14 14=क्रिया>-
+compounds: 1,2=तत्पुरुष|शिष्यायाः प्रसादः ; 10,11=तत्पुरुष|वणिजः पुत्राः
+anvaya: 8 10 11 6 0 1 2 3 5 4 7 12 9 13 14
+english: Asked by those merchant's sons, "How has so much wealth been obtained by you through the favour of [your] female disciple?", the female ascetic said: …
+issues: the quoted passive clause (धनम् कर्म, त्वया कर्ता of प्राप्तम्) is headed to the participle of asking पृष्टा (as D9 चिन्तयन्), which is attributive to प्रव्राजिका; वणिक्पुत्रैः = agent of पृष्टा. What the ascetic said follows in the next verse.
+# verse 18
+roles: 0=विशेषण>3 1=अव्यय>0 2=विशेषण>5 3=कर्म>2 4=कर्ता>7 5=सम्बन्ध>4 6=विशेषण>4 7=क्रिया>- 8=कर्म>13 9=समासपूर्वपद>10 10=सम्बन्ध>8 11=कर्म>13 12=अव्यय>11 13=क्रिया>-
+compounds: 9,10=कर्मधारय|सर्वाणि भूतानि
+anvaya: 0 1 3 2 5 6 4 7 9 10 8 11 12 13
+english: For you who do only your own work there will be Brāhmī glory; you will attain [the rank of] the standard and the guide of all beings.
+issues: gold श्रियस् (4) Nom. Plur. should be श्रीः Sing. (agrees with ब्राह्मी and भविष्यति); gold form ब्राह्मा (6) should be ब्राह्मी. भविष्यति is existential with the possessive genitive वः (attached to श्रीः); कुर्वताम् (2) agrees with वः. प्रमाणम्, प्रग्रहम् = accusatives of the state reached with गम् (कर्म); सर्वभूतानाम् governs both, attached to the first.
+# verse 19
+roles: 0=समासपूर्वपद>1 1=विशेषण>- 2=समासपूर्वपद>4 3=समासपूर्वपद>4 4=विशेषण>1 5=समासपूर्वपद>6 6=विशेषण>1 7=समासपूर्वपद>8 8=विशेषण>1 9=विशेषण>1 10=समासपूर्वपद>12 11=समासपूर्वपद>12 12=विशेषण>1
+compounds: 0,1=बहुव्रीहि|प्रज्ञा नाभिः यस्य सः ; 2,3,4=बहुव्रीहि|सर्वाणि तन्त्राणि (सर्वतन्त्राणि, कर्मधारय) प्रतोदः यस्य सः ; 5,6=बहुव्रीहि|ज्ञानं सारथिः यस्य सः ; 7,8=तत्पुरुष|क्षेत्रज्ञेन अधिष्ठितः ; 10,11,12=बहुव्रीहि|श्रद्धादमौ (श्रद्धा च दमः च, द्वन्द्व) पुरःसरौ यस्य सः
+anvaya: 0 1 2 3 4 5 6 7 8 9 10 11 12
+english: … having wisdom as its nave, all the sciences as its goad, knowledge as its charioteer, presided over by the knower of the field, steady, with faith and self-restraint going before [it] …
+issues: no noun or verb in the verse: all six items are attributes of a noun in a neighbouring verse (the allegorical chariot, रथः, of this passage). With no head in the verse the first, प्रज्ञानाभिः (1), is given head - and the others are विशेषण>1 (§4.2 "no noun at all"). क्षेत्रज्ञाधिष्ठितः = agent tatpuruṣa with a passive participle.
+# verse 20
+roles: 0=विशेषण>9 1=अव्यय>0 2=करण>0 3=करण>0 4=अव्यय>5 5=विशेषण>9 6=समासपूर्वपद>7 7=कर्म>8 8=पूर्वकालक्रिया>10 9=कर्ता>10 10=क्रिया>- 11=समासपूर्वपद>13 12=समासपूर्वपद>13 13=कर्म>10
+compounds: 6,7=तत्पुरुष|मम पृष्ठम् ; 11,12,13=कर्मधारय|आकाशम् एव महार्णवः (महान् अर्णवः, कर्मधारय)
+anvaya: 2 0 1 3 5 4 9 6 7 8 11 12 13 10
+english: As if conversing with the moon, like Suvarcalā with the sun, you, having mounted my back, cross the great ocean of the sky.
+issues: gold form कथयती (0) should be कथयन्ती; it qualifies त्वम्, and इव (1) after it = "as it were". The second simile is elliptic (सूर्येण [कथयन्ती] सुवर्चला इव): सुवर्चला (the sun's consort) is the standard in apposition to त्वम् (विशेषण), इव (4) attached to its standard सुवर्चला rather than the word before it, and सूर्येण shares the participle कथयन्ती (करण>0). आकाशमहार्णवम् is a rūpaka karmadhāraya.
+
+# verse 21
+roles: 0=समासपूर्वपद>1 1=विशेषण>11 2=समासपूर्वपद>3 3=विशेषण>11 4=समासपूर्वपद>5 5=विशेषण>11 6=समासपूर्वपद>7 7=विशेषण>11 8=क्रिया>- 9=अव्यय>8 10=कर्म>11 11=तुमर्थ>8 12=अव्यय>11
+compounds: 0,1=बहुव्रीहि|मित्रैः सह वर्तमानम् ; 2,3=बहुव्रीहि|अमात्यैः सह वर्तमानम् ; 4,5=बहुव्रीहि|सोदर्यैः सह वर्तमानम् ; 6,7=बहुव्रीहि|अनुगैः सह वर्तमानम्
+anvaya: 9 0 1 2 3 4 5 6 7 12 10 11 8
+english: If I could bring [him] back again onto the path, together with [his] friends, together with [his] ministers, together with [his] brothers, together with [his] followers …
+issues: स/सह of सहमित्रम्, सहामात्यम्, ससोदर्यम्, सहानुगम् split by gold as ADV; treated as members of four सह-bahuvrīhis. They qualify the unexpressed accusative person (the one to be set on the path, the causative's प्रयोज्यकर्ता), whose noun is in a neighbouring verse, so they are headed to the infinitive अवतारयितुम् (11), as D54. The यदि-clause's main clause is outside the verse, so शक्नुयाम् (8) is root. Gold form पथिनम् (10) should be पन्थानम्; it is the goal of the causative of motion (कर्म). सोदर्य, अनुग tagged ADJ, used as nouns.
+# verse 22
+roles: 0=समासपूर्वपद>1 1=करण>6 2=अव्यय>6 3=कर्म>6 4=विशेषण>5 5=कर्ता>6 6=क्रिया>- 7=समासपूर्वपद>8 8=अपादान>6 9=सम्बन्ध>8 10=समासपूर्वपद>12 11=समासपूर्वपद>12 12=विशेषण>5
+compounds: 0,1=कर्मधारय|बहुः मानः ; 7,8=तत्पुरुष|अतिशयितः भारः ; 10,11,12=तत्पुरुष|निःश्वासोच्छ्वासाभ्यां (निःश्वासः च उच्छ्वासः च, द्वन्द्व) वर्जितः
+anvaya: 10 11 12 4 5 0 1 2 3 9 7 8 6
+english: Deprived of breathing out and in, Janārdana, the god of gods, [bearing] Rudra with great reverence indeed, [was] wearied by the excessive weight of Rudra.
+issues: the verse has no finite verb, and रुद्रम् (3) needs a verb of bearing (supplied in English, presumably expressed in a neighbouring verse). खिन्नः (6), an eventive participle with its own cause अतिभारात्, is taken as the predicate (root); for want of their verb रुद्रम् and बहुमानेन are attached to it (as dev_pool v163). Uncertain: if the finite verb "bore" stands in the next verse, खिन्नः and वर्जितः are only attributes of जनार्दनः. अति split as ADP (treated as prādi compound member 7,8). Name जनार्दनः heads देवदेवः (kept whole by gold). वै headed to the clause root.
+# verse 23
+roles: 0=सम्बोधन>2 1=कर्म>2 2=क्रिया>- 3=कर्ता>2
+compounds:
+anvaya: 0 1 3 2
+english: O friend, [she] who has been made to enjoy love by the wearer of the forest garland …
+issues: refrain of a Gītagovinda song; its main clause with the correlative (सा …) is in the stanza lines outside this verse, so the participial predicate रमिता (2) of the relative clause is root (as D31). रमिता = causative passive क्त: या its nominative patient (कर्म), वनमालिना the instrumental agent (कर्ता). वनमालिन् kept whole by gold.
+# verse 24
+roles: 0=कर्ता>1 1=क्रिया>- 2=कर्ता>6 3=सम्बन्ध>2 4=समासपूर्वपद>5 5=विशेषण>2 6=क्रिया>1 7=कर्ता>6 8=अव्यय>7 9=अव्यय>7 10=सम्बोधन>6 11=पूर्वकालक्रिया>6 12=समासपूर्वपद>13 13=सम्बन्ध>14 14=कर्म>11 15=कर्ता>17 16=समासपूर्वपद>17 17=विशेषण>14
+compounds: 4,5=तत्पुरुष|सुष्ठु महत् ; 12,13=तत्पुरुष|पाण्डोः कुमाराः ; 16,17=तत्पुरुष|सुष्ठु दुष्करम्
+anvaya: 0 1 10 3 4 5 2 7 8 9 12 13 15 16 17 14 11 6
+english: Dhṛtarāṣṭra said: "O Saṃjaya, a very great fear has arisen in me, and astonishment as well, having heard of the deed of the sons of Pāṇḍu, extremely hard to accomplish [even] for the gods."
+issues: gold मम (3) for text मे. सु split twice as ADV (treated as compound members 4,5 and 16,17). जातम् = कर्तरि क्त predicate shared by the two subjects भयम् and विस्मयः (both कर्ता); the quoted clause is headed to उवाच. चैव stacked: both >विस्मयः. श्रुत्वा's agent is the experiencer मे, headed to the predicate जातम्. देवैः (15) = instrumental agent of the khal-formation दुष्कर (marked कर्ता).
+# verse 25
+roles: 0=सम्बोधन>13 1=समासपूर्वपद>3 2=समासपूर्वपद>3 3=विशेषण>0 4=विशेषण>0 5=विशेषण>0 6=कर्ता>9 7=सम्बन्ध>6 8=विशेषण>6 9=क्रिया>- 10=कर्म>12 11=सम्प्रदान>12 12=तुमर्थ>13 13=क्रिया>-
+compounds: 1,2,3=तत्पुरुष|सर्वेषां भूतानां (सर्वभूतानां, कर्मधारय) ईशः
+anvaya: 0 1 2 3 4 5 7 8 6 9 11 10 12 13
+english: O Lord, lord of all beings, trident-handed one, [you] of great vows, a great doubt has arisen in me; you should explain it to me.
+issues: gold मम (7, 11) for text मे. मम (11) is the person told with व्याख्यातुम् (सम्प्रदान, as R46/R62). The string of vocative epithets is headed by the first, भगवन्, and addressed to the second-person अर्हसि. जातः = कर्तरि क्त predicate. शूलपाणि, महाव्रत kept whole by gold.
+# verse 26
+roles: 0=अपादान>3 1=अव्यय>0 2=अव्यय>0 3=क्रिया>- 4=विशेषण>6 5=समासपूर्वपद>6 6=कर्म>3 7=विशेषण>8 8=सम्बन्ध>9 9=अधिकरण>3 10=क्रिया>3 11=क्रिया>3 12=अव्यय>10
+compounds: 5,6=तत्पुरुष|रुदितस्य स्वनः
+anvaya: 0 1 2 7 8 9 10 11 12 4 5 6 3
+english: And after a moment, as it were, I heard in the house of that brahmin a piteous sound of weeping: "[He] is being carried off, [he] is being carried off!"
+issues: ह्रियते repeated (vīpsā): both copies are the root of the cry that was heard, headed to अश्रौषम् like a quote; इति to the first. इव and च stacked after मुहूर्तात् (both headed to the host, as चैव). मुहूर्तात् = ablative "after a moment". भवने (9) taken with अश्रौषम् (place of the weeping). Subject of ह्रियते unexpressed (the brahmin's child).
+# verse 27
+roles: 0=समासपूर्वपद>1 1=विशेषण>3 2=अव्यय>1 3=कर्म>4 4=क्रिया>- 5=विशेषण>4 6=अव्यय>8 7=विशेषण>6 8=क्रिया>4 9=अव्यय>10 10=क्रिया>4 11=विधेय>13 12=विशेषण>13 13=कर्ता>10
+compounds: 0,1=बहुव्रीहि|निर्वातुं कामः येषां तान्
+anvaya: 5 0 1 2 3 4 7 6 8 12 13 11 9 10
+english: And with joined palms I entreat the Jinas who wish to pass into nirvāṇa: "May [they] remain for endless aeons; let this world not be blind."
+issues: the entreaty (तिष्ठन्तु, मा भूत्) is its content without इति; both clauses headed to याचयामि and placed after it. कल्पान् (6) = accusative of duration (अव्यय). अन्धम् = predicate with the copula भूत्, जगत् its subject. Gold form/lemma जगन्त् (13) should be जगत्. निर्वातुकाम = infinitive + काम bahuvrīhi (-म् of the infinitive dropped). कृताञ्जलिः kept whole by gold; it qualifies the unexpressed subject (headed to the verb).
+# verse 28
+roles: 0=समासपूर्वपद>1 1=विशेषण>- 2=अव्यय>1 3=समासपूर्वपद>6 4=समासपूर्वपद>6 5=समासपूर्वपद>6 6=विशेषण>8 7=समासपूर्वपद>8 8=करण>1 9=समासपूर्वपद>13 10=समासपूर्वपद>13 11=समासपूर्वपद>13 12=समासपूर्वपद>13 13=विशेषण>8
+compounds: 0,1=बहुव्रीहि|कृतम् आह्वानं येन तत् ; 3,4,5,6=तत्पुरुष|प्रांशूनां प्राकाराणां (कर्मधारय) शिखरेषु (प्रांशुप्राकारशिखरेषु, तत्पुरुष) उच्छ्रितानि ; 7,8=तत्पुरुष|ध्वजानाम् अंशुकानि ; 9,10,11,12,13=बहुव्रीहि|मृदुना मरुता (कर्मधारय) विक्षिप्ताः च आक्षिप्ताः च (मृदुमरुद्विक्षिप्ताक्षिप्ताः, तत्पुरुष) पल्लवाः येषां तानि
+anvaya: 9 10 11 12 13 3 4 5 6 7 8 0 1 2
+english: … [the city] which, as it were, was issuing a summons with the banner-cloths raised on the summits of [its] lofty ramparts, [their] fringes tossed out and drawn back by the gentle breeze …
+issues: a descriptive fragment with no clause of its own: the bahuvrīhi कृताह्वानम् (1) qualifies a noun (the city) in a neighbouring verse, so it is given head - (as R74, D31); ध्वजांशुकैः (8) = means of the summons (करण>1). पल्लव = fringe of the cloth. विक्षिप्ताक्षिप्त = karmadhāraya of two participles ("tossed out and drawn back"); referent's gender (neuter assumed in the vigraha) uncertain.
+# verse 29
+roles: 0=समासपूर्वपद>1 1=कर्म>2 2=क्रिया>- 3=विशेषण>4 4=कर्ता>2 5=सम्प्रदान>2 6=सम्बन्ध>5 7=विशेषण>1 8=विशेषण>1 9=विशेषण>1
+compounds: 0,1=तत्पुरुष|उत्तमश्लोकस्य चरितम्
+anvaya: 3 4 6 5 7 8 9 0 1 2
+english: The blessed sage composed the story of Uttamaśloka for the supreme good of the world, blessed, bringing well-being, great.
+issues: in the standard text (BhP 1.3.40) the object noun (इदं भागवतं नाम पुराणम्) stands in the preceding line, outside this verse; here चरितम् heads as the object, with धन्यम्, स्वस्त्ययनम्, महत् as its attributes. निःश्रेयसाय = dative of purpose (सम्प्रदान, as dev_pool v181 निर्मोक्षाय). भगवान् taken as attribute of ऋषिः. उत्तमश्लोक, स्वस्त्ययन kept whole by gold.
+# verse 30
+roles: 0=कर्ता>1 1=क्रिया>- 2=विशेषण>3 3=कर्म>5 4=सम्बोधन>5 5=क्रिया>1 6=सम्बन्ध>5 7=विशेषण>3 8=विशेषण>3 9=समासपूर्वपद>11 10=समासपूर्वपद>11 11=विशेषण>3 12=कर्म>13 13=पूर्वकालक्रिया>1 14=सम्बन्ध>12 15=अव्यय>13 16=समासपूर्वपद>17 17=कर्म>13 18=अव्यय>17 19=समासपूर्वपद>20 20=कर्म>13
+compounds: 9,10,11=तत्पुरुष|सत्यधर्मयोः (सत्यं च धर्मः च, द्वन्द्व) अनुवृत्तिः ; 16,17=द्वन्द्व|प्रियं च अप्रियं च ; 19,20=तत्पुरुष|आत्मनः वशः
+anvaya: 0 1 4 6 2 3 7 8 9 10 11 5 14 12 15 13 16 17 18 19 20
+english: The Swan said: "O immortals, this duty has been heard by me: steadfastness, calm, adherence to truth and dharma; having wholly untied the knot of the heart, [one should bring] the pleasant and the unpleasant too under the control of the self."
+issues: DCS word list omits नयीत (text चात्मवशं नयीत), the finite verb of the second sentence; supplied in brackets in English only. As in a line with no finite verb (dev_pool v163), the absolutive विनीय (13) stands as the head of that sentence (headed, as a quoted root, to उवाच) and the missing verb's two objects प्रियाप्रिये (17) and आत्मवशम् (20, destination) are attached to it. Gold मम (6) for text मे: genitive agent of the क्त संश्रुतम् (सम्बन्ध, like D40 genitive agent of the gerundive). धृतिः, शमः, सत्यधर्मानुवृत्तिः taken as apposition to एतत् कार्यम्. सर्वम् (15) read adverbially "wholly" with विनीय (it could also be the object "everything" of the missing verb). सत्यधर्म could also be KDh "true dharma".
+
+# verse 31
+roles: 0=अधिकरण>1 1=समासपूर्वपद>2 2=विशेषण>3 3=कर्ता>- 4=समासपूर्वपद>7 5=समासपूर्वपद>7 6=समासपूर्वपद>7 7=करण>8 8=विशेषण>3 9=अव्यय>8 10=कर्म>8 11=समासपूर्वपद>15 12=समासपूर्वपद>15 13=समासपूर्वपद>15 14=समासपूर्वपद>15 15=विशेषण>3 16=समासपूर्वपद>18 17=समासपूर्वपद>18 18=कर्ता>20 19=अव्यय>20 20=विशेषण>3
+compounds: 1,2=बहुव्रीहि|अधिश्रिता वधूः यस्य सः ; 4,5,6,7=तत्पुरुष|उदारौ हासावलोकौ (हासः च अवलोकः च, द्वन्द्व) (उदारहासावलोकौ), तयोः कला ; 11,12,13,14,15=बहुव्रीहि|पार्श्वयोः भ्रमन्ति व्यजनचामराणि (व्यजनानि च चामराणि च, द्वन्द्व) एव राजहंसाः यस्य सः ; 16,17,18=कर्मधारय|श्वेतम् आतपत्रम् (श्वेतातपत्रम्) एव शशी
+anvaya: 0 1 2 4 5 6 7 10 8 9 11 12 13 14 15 19 16 17 18 20 3
+english: [He,] the wearer of the forest-garland, on whose breast [his] bride has taken her place, delighting the world with the grace of [his] generous smiles and glances, whose royal swans are the fans and chowries moving at [his] sides, being made radiant above by the moon that is [his] white parasol.
+issues: No finite verb: a string of nominative epithets of Viṣṇu continuing a sentence whose predicate is in an earlier verse (apparently उपानीतः "was brought", BhP 4.7.19, a passive, so strictly the subject is its कर्म); वनमाली (3), the only noun, heads as कर्ता>- and the other epithets (2, 8, 15, 20) are विशेषण to it. वक्षसि (0) depends on the compound member अधिश्रित (sāpekṣa). रज्यमानः (20) is tagged passive: शशिना (18) taken as its agent (कर्ता); करण is possible if रज्यमानः is read intransitively ("glowing with"). Compounds 11-15 and 16-18 are rūpaka (fans and chowries as royal swans, the white parasol as the moon). च (9) follows रमयन्.
+# verse 32
+roles: 0=कर्म>1 1=पूर्वकालक्रिया>- 2=अव्यय>1 3=अव्यय>1 4=विशेषण>3 5=समासपूर्वपद>7 6=समासपूर्वपद>7 7=विशेषण>9 8=अव्यय>7 9=कर्म>1 10=कर्म>11 11=पूर्वकालक्रिया>- 12=अव्यय>11 13=अव्यय>12 14=विशेषण>12 15=समासपूर्वपद>16 16=विशेषण>18 17=अव्यय>16 18=कर्म>11
+compounds: 5,6,7=बहुव्रीहि|ऋषभेण एकेन अधिकं शतं यासां ताः ; 15,16=बहुव्रीहि|ऋषभः एकादशः यासां ताः
+anvaya: 0 1 2 4 3 5 6 7 8 9 10 11 14 12 13 15 16 17 18
+english: Having killed a Vaiśya, [one should keep the vow for] two years and [give] cows, a hundred with one bull besides; having killed a Śūdra, one year only, and cows with a bull as the eleventh.
+issues: The finite verbs of the penance (keeping the vow for the period, giving the cows) are elided from the context; each हत्वा (1, 11) is taken as the root of its half (पूर्वकालक्रिया>-, cf. R74) and the period (3, 12, adverbial accusatives of time, अव्यय) and the cows (9, 18, कर्म) are attached to it, as with an unexpressed frame verb in the tuning files. ऋषभैकशताः (5-7) = a hundred cows plus one bull; ऋषभैकादशाः (15,16) = cows of which a bull is the eleventh, i.e. ten cows and a bull (cf. Manu's वृषभैकसहस्राः, वृषभैकादशाः).
+# verse 33
+roles: 0=कर्म>4 1=अव्यय>0 2=विशेषण>3 3=करण>4 4=क्रिया>- 5=विशेषण>7 6=अव्यय>5 7=कर्ता>4 8=अधिकरण>9 9=विशेषण>7 10=अव्यय>9 11=समासपूर्वपद>12 12=विशेषण>7
+compounds: 11,12=बहुव्रीहि|महान् रथः यस्य सः
+anvaya: 5 6 8 9 10 11 12 7 2 3 0 1 4
+english: And Alambuṣa, the great chariot-warrior, smiling as it were, as if dancing on the floor of [his] chariot, struck each one with three arrows.
+issues: text अलम्बुसो, gold form/lemma अलम्बुष (spelling variant). स्मयन् (5) and नृत्यन् (9) are attributive participles of the subject, each with its own इव ("as it were"). रथोपस्थे (8) taken with नृत्यन्. च (1) links to the preceding verse.
+# verse 34
+roles: 0=सम्बन्ध>6 1=विशेषण>0 2=अव्यय>12 3=समासपूर्वपद>4 4=विशेषण>6 5=अव्यय>12 6=कर्ता>12 7=समासपूर्वपद>9 8=समासपूर्वपद>9 9=अपादान>12 10=समासपूर्वपद>11 11=कर्म>12 12=क्रिया>-
+compounds: 3,4=कर्मधारय|स्वादु भूतम् ; 7,8,9=तत्पुरुष|महोदधेः गुणाः (महोदधिगुणाः), तेषाम् अभ्यासः ; 10,11=अज्ञात|लवणस्य भावः
+anvaya: 5 1 0 2 3 4 6 7 8 9 10 11 12
+english: Just as the water of the Gaṅgā, the river of the gods, sweet as it is, attains saltiness through constant contact with the qualities of the great ocean …
+issues: यथा-clause whose correlative main clause (तथा …) is in the next verse: निगच्छति (12) is given head - and यथा (5) is attached to it. सुरनद्याः (1) is in apposition to the name गङ्गायाः (name heads). लवणत्वम् (10,11): त्व is the taddhita suffix, not a samāsa; the gold split is kept as member + final, type अज्ञात (as स्वर्गवत् in the tuning files). स्वादुभूतम् (3,4) with भूत "being" typed कर्मधारय. अभ्यासात् (9) = ablative of cause (अपादान).
+# verse 35
+roles: 0=कर्ता>2 1=अव्यय>2 2=क्रिया>6 3=अव्यय>2 4=विशेषण>5 5=कर्म>6 6=क्रिया>- 7=अव्यय>12 8=अव्यय>12 9=कर्म>12 10=अव्यय>9 11=विशेषण>9 12=क्रिया>- 13=सम्बोधन>12
+compounds:
+anvaya: 0 1 2 3 4 5 6 7 13 8 9 10 11 12
+english: "[We] must indeed fight together" – this agreement was made; why then, O king, do you put up with the very enemies [who are] killing [us]?
+issues: योद्धव्यम् (2) is an impersonal gerundive, root of the quoted agreement; सहितैः (0, "by [us] united") is its instrumental agent (कर्ता). The quote is headed to कृतः (6), the verb of the clause that states it (cf. §4.12), with इति attached to the quote root; समयः (5) is the nominative patient of the passive participle कृतः (कर्म). नाम (1) = emphatic "indeed", attached to the verb (as D55). कस्मात् (8) "why" is tagged ADV and marked अव्यय (as किम् "why"); by case it would be अपादान. घ्नतः (11) is predicative ("as they kill"), विशेषण of परान्; the object of killing is unexpressed.
+# verse 36
+roles: 0=पूर्वकालक्रिया>7 1=अव्यय>0 2=समासपूर्वपद>3 3=कर्म>0 4=समासपूर्वपद>5 5=विशेषण>3 6=कर्ता>7 7=क्रिया>- 8=विशेषण>12 9=विशेषण>12 10=समासपूर्वपद>11 11=विधेय>12 12=कर्ता>7 13=विशेषण>6 14=विशेषण>6
+compounds: 2,3=कर्मधारय|महान् स्तम्भः ; 4,5=अज्ञात|जातरूपस्य विकारः ; 10,11=तत्पुरुष|तस्य पक्षाः
+anvaya: 8 9 12 10 11 13 14 6 4 5 2 3 0 1 7
+english: And having pulled up a great pillar made of gold, Bala, enraged, struck down [those] other kings who were his partisans.
+issues: बलः occurs twice (6, 14), perhaps a corruption of बली "the mighty"; the first heads (कर्ता), the second and कुपितः (13) are attached to it as विशेषण; the repetition is not rendered in the English. ये अन्ये तत्पक्षाः भूभृतः is a verbless relative clause whose correlative (तान्, object of जघान) is unexpressed: ये is विशेषण of भूभृतः, भूभृतः is its root (कर्ता) headed to the main verb (§4.9), तत्पक्षाः its predicate (विधेय); alternatively the nominatives stand loosely for the object. जातरूपमयम् (4,5): मय is the taddhita मयट्, not a samāsa; type अज्ञात. तद् (10) = Rukmin. च (1) links to the preceding verse.
+# verse 37
+roles: 0=कर्ता>- 1=अव्यय>0 2=सम्बन्ध>6 3=समासपूर्वपद>4 4=विशेषण>0 5=विशेषण>2 6=विधेय>0 7=विधेय>0 8=अव्यय>7 9=अधिकरण>10 10=अधिकरण>17 11=समासपूर्वपद>12 12=विशेषण>9 13=विशेषण>9 14=समासपूर्वपद>15 15=सम्बन्ध>13 16=विधेय>18 17=क्रिया>- 18=कर्ता>17 19=करण>17 20=अव्यय>19
+compounds: 3,4=बहुव्रीहि|महान्तौ बाहू यस्य सः ; 11,12=उपपद-तत्पुरुष|वरं ददाति इति ; 14,15=कर्मधारय|सर्वे सात्वन्तः
+anvaya: 3 4 0 1 5 2 6 7 8 14 15 13 11 12 9 10 18 19 20 16 17
+english: For this mighty-armed one is the shelter and the armour of all these; when he, the boon-giver, the bull of all the Sātvatas, is seized, the Pāṇḍavas together with the Somakas will be left without exertion.
+issues: Verbless first clause: the pronoun अयम् (0) heads with the epithet महाबाहुः (4); शर्म, वर्म (6, 7) are its predicates (विधेय), एषाम् (2) attached to the first; हि attached to the root. Locative absolute अस्मिन् गृहीते (9, 10), both अधिकरण (§4.8), the epithets वरदे, ऋषभे attached to the pronoun. Gold form सात्वन्ताम् and lemma सात्वन्त् (15) should be सात्वताम्, सात्वत् (text सात्वताम्). सह (20) is a separate word: सोमकैः करण>verb (§4.6). निरुद्यमाः (16) predicate of पाण्डवाः with the copula भविष्यन्ति. The one to be seized is apparently Kṛṣṇa (Duryodhana's plan), not named in the verse.
+# verse 38
+roles: 0=पूर्वकालक्रिया>12 1=कर्म>0 2=अव्यय>0 3=सम्बोधन>12 4=सम्प्रदान>0 5=कर्ता>12 6=अव्यय>5 7=सम्बोधन>12 8=अव्यय>0 9=विशेषण>4 10=अव्यय>12 11=कर्म>12 12=क्रिया>-
+compounds:
+anvaya: 10 3 7 5 6 9 4 2 8 1 0 11 12
+english: O king, having given food according to rule [and] duly to worthy brahmins, you too, O lord, will then attain heaven.
+issues: gold form राज्ञ् (3) should be the vocative राजन्. Both vocatives (3, 7) are attached to the verb. विधिवत्, यथावत् (2, 8) taken with दत्त्वा; यथावत् could instead go with अनुरूपेभ्यः ("duly worthy").
+# verse 39
+roles: 0=सम्बन्ध>1 1=अधिकरण>2 2=क्रिया>- 3=कर्म>2 4=अव्यय>3 5=कर्ता>2 6=विशेषण>9 7=अधिकरण>8 8=क्रिया>- 9=कर्ता>8 10=विशेषण>9 11=अव्यय>10 12=अव्यय>10
+compounds:
+anvaya: 5 0 1 3 4 2 6 10 11 12 9 7 8
+english: At the closing bath of the sacrifice Śaṇḍa and Amarka [were] to be seen by the gods; these battles, twelve in all, took place in the [war of the] gods and asuras.
+issues: दृश्यौ (2) is a gerundive predicate with nominative patient शण्डामर्कौ (कर्म) and instrumental agent दैवतैः (कर्ता); its exact sense in this list of battles is uncertain. शण्डामर्कौ (a dvandva) and देवासुरे (samāhāra dvandva, "the gods-and-asuras [war]") are kept whole by the gold. द्वादश (10) is tagged Neut Sing; it agrees with masc. pl. संग्रामाः. Stacked एव तु (11, 12) both attached to द्वादश. वृत्ताः (8) taken as the eventive participle predicate; alternatively एते is the subject and संग्रामाः द्वादश its predicate ("these are the twelve battles").
+# verse 40
+roles: 0=क्रिया>- 1=सम्बन्ध>2 2=विशेषण>3 3=कर्म>0 4=क्रिया>- 5=कर्म>4 6=कर्म>11 7=अव्यय>11 8=अव्यय>7 9=विशेषण>6 10=विशेषण>11 11=क्रिया>- 12=सम्बन्ध>6
+compounds:
+anvaya: 1 2 3 0 5 4 7 8 10 12 9 6 11
+english: I know your husband Śakra, I know the lord of the thirty [gods]; even so I, a mortal woman, am having this Pārijāta of yours carried off.
+issues: Satyabhāmā to Śacī. Gold form मानुषा (10) should be the feminine मानुषी (text मानुषी); it qualifies the unexpressed subject अहम् (विशेषण>verb). Name heads: शक्रम् (3) with पतिम् (2) in apposition. The second जानामि (4) repeats the verb with त्रिदशेश्वरम् as object (Śakra understood). तथा अपि = "even so": तथा>verb, अपि>तथा. हारयामि is the causative of हृ ("I cause to be carried off"); its प्रयोज्यकर्ता (Kṛṣṇa) is unexpressed. ते (12) taken as possessive genitive with पारिजातम्; it could be read as the person deprived ("from you") with the verb.
+
+# verse 41
+roles: 0=समासपूर्वपद>1 1=कर्म>8 2=समासपूर्वपद>3 3=विशेषण>1 4=समासपूर्वपद>5 5=विशेषण>1 6=समासपूर्वपद>7 7=विशेषण>1 8=पूर्वकालक्रिया>13 9=समासपूर्वपद>10 10=विशेषण>1 11=विशेषण>12 12=कर्म>13 13=क्रिया>-
+compounds: 0,1=बहुव्रीहि|हिरण्यस्य वर्णः इव वर्णः यस्याः ताम् ; 2,3=बहुव्रीहि|पिङ्गे अक्षिणी यस्याः ताम् ; 4,5=बहुव्रीहि|वत्सेन सह वर्तमानाम् ; 6,7=बहुव्रीहि|कांस्यं दोहनं यस्याः ताम् ; 9,10=तत्पुरुष|वस्त्रेण संवीताम्
+anvaya: 0 1 2 3 4 5 6 7 9 10 8 11 12 13
+english: Having given away [a cow] golden in colour, tawny-eyed, with [her] calf, with a milking-pail of bronze [and] covered with cloth, [he] attains the world of Kubera.
+issues: the object noun (the cow, गाम्) and the subject (the donor) are unexpressed: the first epithet हिरण्यवर्णाम् (1) heads as कर्म of प्रदाय, the other four epithets (3, 5, 7, 10) are विशेषण to it (§4.2 no noun). Gold form अक्षाम् (3) should be अक्षीम् (पिङ्गाक्षीम्: samāsānta षच् + ङीष्, from अक्षि). स (4) split by gold as ADV; treated as compound member of सवत्साम् (4,5). कांस्यदोहनाम् = given together with a bronze milking-vessel.
+# verse 42
+roles: 0=समासपूर्वपद>1 1=विशेषण>2 2=कर्म>5 3=अव्यय>5 4=विशेषण>6 5=क्रिया>- 6=कर्ता>5 7=कर्ता>8 8=क्रिया>5 9=करण>8 10=क्रिया>5 11=अव्यय>10 12=सम्प्रदान>10 13=कर्म>10
+compounds: 0,1=बहुव्रीहि|अल्पम् अन्तरं यस्य तत्
+anvaya: 3 4 6 2 0 1 5 7 9 8 12 13 10 11
+english: The men of old have always held this [to be] of little difference: one who would sacrifice with the horse-sacrifice, or would give the earth to a worthy man.
+issues: अल्पान्तरम् (0,1) read as a bahuvrīhi "differing little", accusative object complement of इदम् (विशेषण, §4.3); it could also be a karmadhāraya "a small difference". इदम् (2) is cataphoric, its content the relative clause; with no correlative or antecedent noun, the relative verbs यजेत् (8) and दद्यात् (10) are headed to the main verb मेनिरे (as R77). The one relative यः (7) is the subject of both alternatives joined by वा; attached to the first verb (§4.13). साधवे (12) substantivised adjective "a worthy man". शश्वत् (3) "always" taken with मेनिरे.
+# verse 43
+roles: 0=विशेषण>5 1=अव्यय>2 2=क्रिया>- 3=अधिकरण>2 4=कर्म>2 5=कर्ता>2 6=अव्यय>8 7=कर्म>8 8=क्रिया>- 9=अव्यय>8 10=समासपूर्वपद>11 11=अधिकरण>8 12=समासपूर्वपद>13 13=सम्बोधन>8
+compounds: 10,11=तत्पुरुष|गवाम् अर्थे ; 12,13=तत्पुरुष|भरतानाम् ऋषभः
+anvaya: 0 1 5 3 4 2 6 12 13 10 11 7 8 9
+english: For by this one, a mere child, Pūtanā was slain in [his] infancy; likewise, O bull of the Bharatas, Govardhana was held up [by him] for the sake of the cows.
+issues: अनेन शिशुना (0, 5): demonstrative + noun, the noun शिशुना heads (§4.2), though in sense it is predicative ("[while still] a child"); alternatively अनेन heads with शिशुना as apposition. Two passive participle predicates, each a root; the agent of धारितः (8) is gapped and shared with हता (attached to the first, §4.13). तथा (6) taken as introducing the second clause (>its root); it could instead close the first ("so, thus"). गवार्थे (10,11) locative of purpose (अधिकरण). Vocative headed to the verb of the clause it stands in.
+# verse 44
+roles: 0=कर्ता>- 1=विशेषण>0 2=विशेषण>0 3=समासपूर्वपद>6 4=समासपूर्वपद>6 5=समासपूर्वपद>6 6=विशेषण>0 7=समासपूर्वपद>8 8=विशेषण>0 9=समासपूर्वपद>10 10=विशेषण>0 11=विशेषण>0 12=विशेषण>0 13=विशेषण>0
+compounds: 3,4,5,6=तत्पुरुष|भूतभव्यभवताम् (भूतं च भव्यं च भवत् च, द्वन्द्व) प्रभुः ; 7,8=उपपद-तत्पुरुष|भूतानि करोति इति ; 9,10=उपपद-तत्पुरुष|भूतानि बिभर्ति इति
+anvaya: 0 1 2 3 4 5 6 7 8 9 10 11 12 13
+english: The All, Viṣṇu, the Vaṣaṭ-call, the Lord of what has been, what is to be and what is, the Maker of beings, the Sustainer of beings, Being, the Self of beings, the Bringer-forth of beings [are His names].
+issues: verbless list of names of one entity (Viṣṇusahasranāma): the first name विश्वम् (0) is the root, the rest are appositions (विशेषण), as D11. विश्वम् is neuter, used as a name of the Lord. भूतात्मा (12) and भूतभावनः (13) kept whole by gold (no compound entry). कृत्, भृत् (8, 10) are क्विप् finals, hence upapada-tatpuruṣa.
+# verse 45
+roles: 0=समासपूर्वपद>2 1=समासपूर्वपद>2 2=अधिकरण>4 3=अव्यय>2 4=कर्ता>- 5=समासपूर्वपद>6 6=विशेषण>4 7=समासपूर्वपद>8 8=कर्ता>- 9=समासपूर्वपद>10 10=अधिकरण>8 11=समासपूर्वपद>12 12=कर्ता>- 13=अव्यय>14 14=अव्यय>12
+compounds: 0,1,2=तत्पुरुष|आधारशक्तेः (आधारभूता शक्तिः, कर्मधारय) मध्ये ; 5,6=तत्पुरुष|सृष्टेः कारणम् ; 7,8=बहुव्रीहि|बिन्दुः मात्रा यस्य तत् ; 9,10=तत्पुरुष|कलायाः मध्ये ; 11,12=बहुव्रीहि|नादः आकारः यस्य तत्
+anvaya: 0 1 2 3 5 6 4 9 10 7 8 13 14 11 12
+english: In the middle of the Ādhāra-śakti [there is] the lotus, the cause of creation; in the middle of the Kalā, [a form] the size of a dot; beyond this, [one] having the form of Nāda.
+issues: three verbless existential clauses (a meditative description), each root noun कर्ता>- (4, 8, 12) with its locative attached to it; context outside the verse. सृष्टिकारणम् (6) taken as apposition to कमलम्; it could be its predicate ("the lotus [is] the cause of creation"). अतः परम् as D51 (अतः>परम्, परम्>the root). नादाकारम् is neuter while आकार is masculine, so read as a bahuvrīhi used substantively; likewise बिन्दुमात्रम् "having the measure of a dot" (alternatively तत्पुरुष "the mere Bindu").
+# verse 46
+roles: 0=क्रिया>- 1=अव्यय>2 2=सम्बोधन>9 3=अव्यय>9 4=विशेषण>5 5=सम्बन्ध>9 6=कर्म>9 7=समासपूर्वपद>8 8=विशेषण>5 9=क्रिया>0 10=कर्ता>9 11=अव्यय>10
+compounds: 7,8=तत्पुरुष|कंसात् भीतेन
+anvaya: 0 1 2 3 4 7 8 5 10 11 6 9
+english: [And Kṛṣṇa] said: "[O mother,] O father, at long last you two have been seen by me, who was longing [for you] yet afraid of Kaṁsa, and by Saṅkarṣaṇa."
+issues: text उवाच चाम्ब: the words च and अम्ब (vocative "mother") are missing from the gold split (supplied in the English). Text मे; gold मम (5, Gen). It stands for the agent of the passive दृष्टौ (its attributes उत्कण्ठितेन, कंसभीतेन are instrumental); marked सम्बन्ध as a genitive agent (D40), alternatively कर्ता like संकर्षणेन (10). कंसभीतेन (8) could instead go with संकर्षणेन, or both attributes with both agents. भोः (1) attached to the vocative तात (no tuning precedent). चिरात् (3) "at last" taken with दृष्टौ. The quote (root दृष्टौ) follows उवाच (no इति); speaker unexpressed. भवन्तौ (6) = honorific "you two", nominative patient (कर्म).
+# verse 47
+roles: 0=विधेय>1 1=कर्म>2 2=क्रिया>7 3=अव्यय>2 4=समासपूर्वपद>6 5=समासपूर्वपद>6 6=विशेषण>1 7=कर्ता>13 8=समासपूर्वपद>9 9=विशेषण>7 10=अव्यय>9 11=सम्बोधन>13 12=अव्यय>13 13=क्रिया>- 14=कर्म>13
+compounds: 4,5,6=बहुव्रीहि|वर्णावरः (वर्णेषु अवरः, तत्पुरुष) परिग्रहः यस्य सः ; 8,9=बहुव्रीहि|सर्वाः विद्याः यस्य सः
+anvaya: 11 8 9 10 7 14 12 13 1 4 5 6 3 0 2
+english: A brāhmaṇa who was formerly made the foremost [and] whose wife is of the lowest varṇa, even if he knows all the sciences, O king, does not deserve the invitation [to the rite].
+issues: relative clause without correlative: its predicate कृतः (2) is headed to the antecedent ब्राह्मणः (7), subject of अर्हति; यः (1) = nominative patient of the passive कृतः, अग्रणीः (0) its nominative complement (विधेय, as D22). Gold tags अग्रणी (0) Fem; with यः it refers to the brāhmaṇa (Masc). Uncertain: the sense may be that a wife of lower varṇa was made his first wife (cf. Manu 3.12 सवर्णाग्रे), with अग्रणीः (Fem) and यः referring to परिग्रहः; the verse is annotated on the surface agreement यः ... ब्राह्मणः. परिग्रह = wife; वर्णावर = the lowest of the varṇas. Gold form राज्ञ् (11) should be the vocative राजन्. केतनम् = invitation (to a śrāddha).
+# verse 48
+roles: 0=अव्यय>10 1=कर्ता>10 2=पूर्वकालक्रिया>10 3=समासपूर्वपद>6 4=समासपूर्वपद>6 5=समासपूर्वपद>6 6=विशेषण>7 7=कर्म>2 8=पूर्वकालक्रिया>10 9=करण>8 10=क्रिया>- 11=समासपूर्वपद>12 12=विशेषण>1
+compounds: 3,4,5,6=बहुव्रीहि|दीप्ताग्निना (दीप्तः अग्निः, कर्मधारय) सदृशम् (तत्पुरुष) ईक्षणं यस्य तम् ; 11,12=बहुव्रीहि|आयते लोचने यस्याः सा
+anvaya: 0 11 12 1 3 4 5 6 7 2 9 8 10
+english: Then the mountain's daughter, the long-eyed one, having seen Hara, whose gaze was like a blazing fire, [and] having bowed with her head, looked [at him].
+issues: हरम् (7) is the shared object of both absolutives, attached to the first (दृष्ट्वा). The object of ददर्श is unexpressed (Hara, or what the next verse describes). गिरिसुता (1) kept whole by gold.
+# verse 49
+roles: 0=विशेषण>2 1=सम्बन्ध>2 2=कर्ता>- 3=विधेय>2 4=समासपूर्वपद>7 5=समासपूर्वपद>7 6=समासपूर्वपद>7 7=विधेय>2 8=कर्ता>12 9=समासपूर्वपद>10 10=विशेषण>8 11=विशेषण>8 12=क्रिया>- 13=कर्म>12
+compounds: 4,5,6,7=तत्पुरुष|सर्वप्राणिसुखस्य (सर्वे प्राणिनः, कर्मधारय, तेषां सुखम्) आवहम् ; 9,10=बहुव्रीहि|भीमः संकाशः यस्य तत्
+anvaya: 1 0 2 3 4 5 6 7 9 10 11 8 13 12
+english: My western face [is] gentle, bringing happiness to all living beings; the southern [face], terrible in appearance [and] fierce, destroys the creatures.
+issues: text मे, gold मम (1). First clause verbless: मुखम् (2) subject, सौम्यम् (3) and सर्वप्राणिसुखावहम् (7) its predicates. In the second clause मुखम् is understood; दक्षिणम् (8) heads as a substantivised adjective, subject of संहरति. आवह is an अच् agent noun, so the compound is a ṣaṣṭhī-tatpuruṣa, not upapada (as dev-pool शस्त्रधर). Speaker presumably Śiva describing his faces.
+# verse 50
+roles: 0=कर्म>3 1=अव्यय>0 2=विशेषण>0 3=पूर्वकालक्रिया>13 4=समासपूर्वपद>5 5=विशेषण>13 6=समासपूर्वपद>7 7=विशेषण>13 8=विशेषण>13 9=कर्म>10 10=पूर्वकालक्रिया>13 11=कर्म>13 12=अव्यय>13 13=क्रिया>-
+compounds: 4,5=बहुव्रीहि|उपाध्यायैः सह वर्तमानः ; 6,7=बहुव्रीहि|बान्धवैः सह वर्तमानः
+anvaya: 12 4 5 6 7 8 2 0 1 3 9 10 11 13
+english: And having performed the highest worship, [he], together with [his] preceptors and together with [his] kinsmen, with joined palms, having asked after [his] welfare, then spoke to Viśvāmitra.
+issues: the subject (the receiving king) is unexpressed; सोपाध्यायः, सबान्धवः, प्राञ्जलिः qualify it and are headed to अब्रवीत् (§4.4). स (4, 6) split by gold as ADV; treated as compound members of सोपाध्यायः (4,5) and सबान्धवः (6,7). प्राञ्जलिः (8) kept whole by gold. विश्वामित्रम् (11) attached to अब्रवीत् as addressee; he is also the person asked with पृष्ट्वा (object unexpressed there).
+
+# verse 51
+roles: 0=सम्बन्ध>1 1=विशेषण>3 2=कर्ता>4 3=कर्म>4 4=क्रिया>8 5=विशेषण>3 6=अव्यय>5 7=सम्बन्ध>5 8=विशेषण>10 9=अव्यय>13 10=कर्ता>- 11=अधिकरण>13 12=अधिकरण>11 13=विधेय>10 14=समासपूर्वपद>15 15=विधेय>10
+compounds: 14,15=उपपद-तत्पुरुष|अनृतं वदन्ति इति
+anvaya: 2 3 0 1 7 5 6 4 9 8 10 12 11 13 14 15
+english: Those who called me the chief queen of a sacrificer and the wife of a performer of sattras, they all today, Rāma being slain, [are] ignorant [and] speakers of untruth.
+issues: महिषीम् (1) and पत्नीम् (5) are accusative object complements of माम् with ऊचुः (§4.3, विशेषण>माम्). The relative verb ऊचुः (4) is headed to the correlative ते (8); ते सर्वे without a noun: सर्वे (10) heads (R48) and is the root of the verbless main clause. अद्य (9) and the locative absolute हते रामे (11, 12) attach to the first predicate अज्ञानिनः (13), as dev_pool 153 attaches ततः to the predicate of a verbless clause. वादिन् is णिनि (ताच्छील्य), so अनृतवादिनः is upapada.
+# verse 52
+roles: 0=अव्यय>1 1=कर्ता>- 2=समासपूर्वपद>3 3=विशेषण>1 4=समासपूर्वपद>7 5=समासपूर्वपद>7 6=समासपूर्वपद>7 7=कर्ता>1 8=कर्म>10 9=कर्ता>10 10=क्रिया>- 11=करण>10 12=अव्यय>11 13=कर्म>10 14=अव्यय>13
+compounds: 2,3=बहुव्रीहि|मधूनि (मधुराणि) फलानि येषां ते ; 4,5,6,7=कर्मधारय|दिव्यम् अमृतं (दिव्यामृतम्, कर्मधारय) तन्मय्यः (मयट्) आपगाः
+anvaya: 0 2 3 1 4 5 6 7 9 11 12 8 13 14 10
+english: There [are] trees with honey-sweet fruits [and] rivers made of divine nectar; they bring forth garments, and ornaments too, with [their] fruits.
+issues: First line taken as a verbless existential clause: वृक्षाः (1) root, आपगाः (7) coordinated subject (कर्ता>1, §4.13), तत्र attached to the root noun; alternatively मधुफलाः is predicative ("the trees there are honey-fruited"). मय (6) is the taddhita suffix मयट्, split by the gold as a member. प्रसूयन्ते = सू (दिवादि, ātmanepada) "bring forth", active, with ते (= the trees) as subject. फलैः (11) is "with/as [their] fruits" (means or accompaniment), करण.
+# verse 53
+roles: 0=अव्यय>9 1=अव्यय>9 2=कर्म>8 3=कर्ता>4 4=विशेषण>5 5=कर्ता>9 6=समासपूर्वपद>7 7=विशेषण>5 8=पूर्वकालक्रिया>9 9=क्रिया>- 10=कर्म>9 11=अव्यय>12 12=विशेषण>5
+compounds: 6,7=बहुव्रीहि|काञ्चनं भूषणं येषां ते
+anvaya: 0 1 3 4 6 7 5 2 8 10 12 11 9
+english: For today the gold-adorned arrows released by me, having torn you open, will plunge in, like snakes into an anthill.
+issues: मया (3) is the agent of the passive participle मुक्ताः (कर्ता). पन्नगाः (12) is the upamāna in apposition to शराः (विशेषण>5) and इव (11) is attached to it, its standard, not to the word before (as dev_pool 108, 114); वल्मीकम् (10) is the goal in the gapped simile clause, attached to the shared verb निपतिष्यन्ति (कर्म, goal of motion).
+# verse 54
+roles: 0=विशेषण>7 1=समासपूर्वपद>2 2=विशेषण>0 3=विशेषण>7 4=विशेषण>3 5=समासपूर्वपद>6 6=विशेषण>3 7=कर्म>9 8=अव्यय>9 9=क्रिया>- 10=अव्यय>9 11=समासपूर्वपद>12 12=कर्ता>9
+compounds: 1,2=बहुव्रीहि|कुप्यं भूयिष्ठं यस्मिन् तत् ; 5,6=अज्ञात|कोशेन रहितम् (न कोशवत्) ; 11,12=तत्पुरुष|संधौ विशारदः
+anvaya: 11 12 10 1 2 0 4 5 6 3 7 8 9
+english: Gold that is mostly base metal, an ally that is weakened [and] without a treasury: such contrary [terms] one skilled in treaties should not himself accept.
+issues: The first line lists the contrary terms, summed up by विपरीतान् (7), the object; हिरण्यम् (0) and मित्रम् (3) stand in apposition to it (विशेषण>7, as dev_pool 122 एतत् चतुष्टयम्). Gold tags 0, 2, 3, 4 Nom; construed as accusatives (identical neuter forms). विपरीतान् is Masc Plur, perhaps with an understood संधीन् or लाभान्; alternatively it is a third, separate object ("hostile [men]"). अकोशवत् is a single word, न + कोशवत् (possessive suffix वत्), not a samāsa; the gold splits it as member + ADV, so it is listed as one word with type अज्ञात (as dev_pool 119 उन्मत्तवत्).
+# verse 55
+roles: 0=अव्यय>4 1=समासपूर्वपद>2 2=अधिकरण>4 3=सम्बन्ध>2 4=क्रिया>- 5=कर्म>4 6=समासपूर्वपद>7 7=कर्ता>4 8=समासपूर्वपद>9 9=अधिकरण>4 10=विशेषण>11 11=कर्ता>4 12=विशेषण>13 13=कर्ता>4 14=समासपूर्वपद>15 15=अधिकरण>4
+compounds: 1,2=तत्पुरुष|बाह्वोः युग्मानि ; 6,7=द्वन्द्व|वलयानि च अङ्गदानि च ; 8,9=कर्मधारय|नितम्बाः बिम्बानि इव ; 14,15=कर्मधारय|पीनाः पयोधराः
+anvaya: 6 7 3 1 2 5 0 4 10 11 8 9 12 13 14 15
+english: Bracelets and armlets do not come into contact with the pairs of arms of amorous women, [nor] new silk with [their] orb-like hips, [nor] fine muslin with [their] full breasts.
+issues: The second line is two gapped clauses sharing न ... सङ्गं प्रयान्ति; their subjects (11, 13) and locatives (9, 15) are attached to प्रयान्ति (§4.13). विलासिनीनाम् (3) is attached to the first locative and understood with the others. सङ्गम् (5) = goal of प्रया (कर्म). नितम्बबिम्ब taken as upamita-karmadhāraya; "the orbs of the hips" (षष्ठी-तत्पुरुष) is possible. Gold keeps तनु (12) as a separate word (text तन्वंशुकम्).
+# verse 56
+roles: 0=अव्यय>5 1=अव्यय>5 2=सम्बन्ध>5 3=कर्ता>5 4=कर्म>5 5=क्रिया>- 6=समासपूर्वपद>7 7=विधेय>8 8=कर्ता>- 9=अव्यय>7 10=अव्यय>9 11=सम्बन्ध>8 12=अव्यय>7 13=अव्यय>7
+compounds: 6,7=बहुव्रीहि|अनिष्पन्ना (न निष्पन्ना) क्रिया यस्य तत्
+anvaya: 1 3 2 0 4 5 9 10 12 11 8 6 7 13
+english: Here everything has been done by me for the world as was fitting; yet why [is] my mind as though its work [were] unaccomplished?
+issues: यथार्हम् (0), tagged ADJ Acc, is the adverbial avyayībhāva "as is fitting" (अव्यय). सर्वम् (4) = nominative patient of the passive participle विचेष्टितम्, मया its agent; लोकस्य (2) genitive of interest, attached to the predicate. Second clause verbless: चेतः (8) subject, अनिष्पन्नक्रियम् (7) predicate; तथा अपि "nevertheless", किम् "why" and यथा "as it were" (= इव) are attached to the predicate. यथा uncertain: किं यथा might instead be "how [is it] so?".
+# verse 57
+roles: 0=अधिकरण>9 1=अव्यय>0 2=अधिकरण>0 3=अधिकरण>9 4=अधिकरण>3 5=अव्यय>4 6=अधिकरण>9 7=सम्बन्ध>8 8=विधेय>6 9=अधिकरण>- 10=अधिकरण>9
+compounds:
+anvaya: 2 0 1 5 4 3 6 10 7 8 9
+english: But when the warriors had been slain, and likewise Duryodhana slain, [and] the earth had been made free of rivals for the son of Pāṇḍu in battle, …
+issues: Three locative absolutes whose main verb is in the next verse: the last participle कृते (9) takes head - and the other two are chained to it (as R74 इष्ट्वा>दत्त्वा>-). पृथिव्याम् (6) is the subject of the third absolute and निःसपत्ने (8) its predicative complement (विधेय, as with passive verbs of making); gold gives निःसपत्ने and कृते Neut, not agreeing with the Fem पृथिव्याम् (possibly impersonal "when it had been made rivalless on earth"). पाण्डवेयस्य (7) is the genitive with the adjective निःसपत्न ("rivalless for"). तथा (5) "likewise" attached to the added item दुर्योधने.
+# verse 58
+roles: 0=विशेषण>2 1=अव्यय>0 2=कर्ता>4 3=विशेषण>2 4=क्रिया>- 5=समासपूर्वपद>6 6=अधिकरण>4 7=अव्यय>10 8=कर्ता>4 9=कर्म>10 10=पूर्वकालक्रिया>4 11=सम्बन्ध>9 12=विशेषण>11
+compounds: 5,6=तत्पुरुष|पर्वतस्य निर्झरः
+anvaya: 0 1 3 2 5 6 4 8 12 11 9 7 10
+english: And this lovely lotus-pond has arisen in a mountain cascade; this [one] has not [arisen] by reaching the abode of the great-souled Kubera.
+issues: जाता (4) is the कर्तरि क्त predicate of the first clause. The second line is taken as a gapped clause sharing जाता: इयम् (8) and आसाद्य (10) attach to it (§4.13), and न (7) negates आसाद्य ("not by reaching", the pond did arise). Uncertain: the second line may instead continue into the next verse, or न may be interrogative ("is this not by Kubera's abode?").
+# verse 59
+roles: 0=समासपूर्वपद>2 1=समासपूर्वपद>2 2=विशेषण>9 3=समासपूर्वपद>5 4=समासपूर्वपद>5 5=विशेषण>9 6=समासपूर्वपद>8 7=समासपूर्वपद>8 8=विशेषण>9 9=कर्ता>- 10=अव्यय>9 11=समासपूर्वपद>12 12=विधेय>9
+compounds: 0,1,2=तत्पुरुष|परस्य दाराः (परदाराः), तेषाम् अभिहर्तारः ; 3,4,5=उपपद-तत्पुरुष|परस्य दाराः (परदाराः), तान् अभिमृशन्ति इति ; 6,7,8=तत्पुरुष|परस्य दाराः (परदाराः), तेषां प्रयोक्तारः ; 11,12=उपपद-तत्पुरुष|निरयं गच्छन्ति इति
+anvaya: 0 1 2 3 4 5 6 7 8 9 10 11 12
+english: Abductors of others' wives, violators of others' wives, those who make use of others' wives: they indeed [are] bound for hell.
+issues: Verbless clause: ते (9) is subject and root, with the three agent-noun compounds as its epithets (pronoun heads, R46) and निरयगामिनः (12) as predicate; वै (10)>ते as in dev_pool 130. अभिहर्तृ and प्रयोक्तृ are तृच् agent nouns (षष्ठी-तत्पुरुष); अभिमर्शिन् and गामिन् are णिनि (upapada). Gold form अभिमर्शिणस् (5) should be अभिमर्शिनः.
+# verse 60
+roles: 0=करण>1 1=क्रिया>9 2=कर्म>1 3=अधिकरण>1 4=समासपूर्वपद>5 5=विशेषण>0 6=विशेषण>9 7=सम्बन्ध>6 8=अव्यय>6 9=कर्ता>- 10=विधेय>9 11=सम्बन्ध>13 12=समासपूर्वपद>13 13=विशेषण>9
+compounds: 4,5=बहुव्रीहि|सूर्यस्य वर्चः इव वर्चः यस्य तेन ; 12,13=तत्पुरुष|सततम् अर्चितः
+anvaya: 0 4 5 3 2 1 7 6 8 11 12 13 9 10
+english: That sun-bright [weapon] with which you slay [your] enemies in battle, like the thunderbolt of the Thunderbolt-wielder, ever honoured by you, is this one.
+issues: The relative verb सूदयसे (1) is headed to the correlative सः (9), the root of the verbless main clause; अयम् (10) is its predicate ("is this one here"). Gold gives येन (0) Neut, but its correlative सः is Masc (form ambiguous). सूर्यवर्चसा (5), tagged NOUN, is a bahuvrīhi qualifying येन. वज्रः (6) is the upamāna in apposition to सः, with इव attached to it as the head of its standard phrase (as dev_pool 114). ते (11) is the genitive agent of the पूजार्थ क्त अर्चितः (सम्बन्ध, as D40). वज्रधर kept whole by the gold.
+
+# verse 61
+roles: 0=कर्ता>1 1=क्रिया>- 2=अधिकरण>4 3=कर्ता>1 4=विधेय>3 5=अधिकरण>4 6=अव्यय>5 7=कर्ता>3 8=विशेषण>10 9=अव्यय>8 10=सम्बन्ध>12 11=कर्म>12 12=क्रिया>1
+compounds:
+anvaya: 0 1 3 2 4 7 5 6 8 9 10 11 12
+english: Yudhiṣṭhira said: "On earth Naimiṣa [is] holy, and in the atmosphere Puṣkara; of all three worlds Kurukṣetra is distinguished [above the rest]."
+issues: Speaker frame युधिष्ठिरः उवाच; the quoted roots नैमिषम् (3, verbless clause, पुण्यम् विधेय) and विशिष्यते (12) are headed to उवाच. The second clause is gapped (पुण्यम् understood): पुष्करम् (7) is coordinated with नैमिषम् (कर्ता>3, §4.13) and its locative अन्तरिक्षे is attached to the shared predicate पुण्यम्, like पृथिव्याम्. विशिष्यते is passive ("is distinguished", i.e. excels): कुरुक्षेत्रम् is the nominative patient (कर्म). त्रयाणां लोकानाम् is a nirdhāraṇa genitive ("among the three worlds"), attached to विशिष्यते, the word expressing pre-eminence; it could also go to कुरुक्षेत्रम्. अपि with the numeral = "all three".
+# verse 62
+roles: 0=अपादान>1 1=पूर्वकालक्रिया>7 2=अव्यय>1 3=कर्म>1 4=समासपूर्वपद>5 5=विशेषण>11 6=विशेषण>11 7=क्रिया>- 8=विशेषण>9 9=करण>7 10=कर्म>7 11=कर्ता>7
+compounds: 4,5=तत्पुरुष|प्रेम्णा विह्वलितः
+anvaya: 6 4 5 11 0 3 1 2 8 9 10 7
+english: And having steadied [his] mind with difficulty, the wise Prajāpati, overwhelmed with love, praised the Lord with sincere feeling.
+issues: Context: Dakṣa (प्रजापतिः) praising Śiva (ईशम्). कृच्छ्रात् (0) is an ablative of manner ("with difficulty"), marked अपादान and attached to संस्तभ्य. च (2) attached to the word before it, संस्तभ्य (it links to the preceding verse). प्रेमविह्वलितः and सुधीः are epithets of the expressed subject प्रजापतिः. शशंस = "praised".
+# verse 63
+roles: 0=अव्यय>2 1=अव्यय>2 2=क्रिया>15 3=कर्ता>2 4=समासपूर्वपद>5 5=अव्यय>2 6=कर्म>7 7=अव्यय>2 8=अव्यय>11 9=अव्यय>8 10=विशेषण>12 11=क्रिया>15 12=कर्म>11 13=अव्यय>15 14=कर्ता>15 15=क्रिया>- 16=विशेषण>14
+compounds: 4,5=तत्पुरुष|शमस्य अर्थम्
+anvaya: 0 1 3 4 5 6 7 2 10 12 8 9 11 13 16 14 15
+english: When formerly Kṛṣṇa went to the Kauravas for the sake of peace, and did not obtain that wish, then this war came about.
+issues: Gold form लब्धवन् (11) should be लब्धवान्. Both predicates of the यदा-clause, गतः (2, कर्तरि क्त of motion) and लब्धवान् (11, क्तवतु), are headed to the main verb अभूत्; the shared subject कृष्णः is attached to the first. ततः (13) taken as the correlative "then" of यदा (it could also mean "therefore"). शमार्थम् is an adverbial accusative of purpose (अव्यय, as R51 प्रत्ययार्थम्). कौरवान् कर्म>प्रति, प्रति>गतः (§4.6). अभूत् is existential: युद्धम् कर्ता with इदम् attributive, no विधेय.
+# verse 64
+roles: 0=कर्ता>1 1=क्रिया>- 2=कर्ता>4 3=अव्यय>4 4=क्रिया>1 5=कर्म>4 6=अव्यय>4 7=विशेषण>5 8=कर्ता>11 9=अव्यय>11 10=कर्म>11 11=क्रिया>12 12=कर्म>13 13=क्रिया>1 14=अव्यय>13
+compounds:
+anvaya: 0 1 6 2 7 5 3 4 9 8 10 11 12 14 13
+english: Sūta said: "Formerly the sage Mārkaṇḍeya was asked [this] by Ambarīṣa; what has been spoken by you today, that I tell exactly as it is."
+issues: पृष्टः (4) is the passive participle predicate of its own quoted clause: मार्कण्डेयः, the person asked, is its nominative patient (कर्म) and अम्बरीषेण its agent (कर्ता); मुनिः (7) is in apposition to the name. The relative clause यत् … प्रोक्तम् (passive: यत् कर्म, युष्माभिः कर्ता) is headed to the correlative तत्. Both quoted clauses (4, 13) are headed to उवाच; they stand side by side with no connective (sense: what you asked today was once asked of Mārkaṇḍeya by Ambarīṣa). यथातथम् (14), tagged ADJ Acc, is read adverbially ("exactly as it is", अव्यय).
+# verse 65
+roles: 0=समासपूर्वपद>4 1=समासपूर्वपद>4 2=समासपूर्वपद>4 3=समासपूर्वपद>4 4=विशेषण>6 5=पूर्वकालक्रिया>9 6=कर्म>5 7=कर्म>9 8=अव्यय>7 9=विशेषण>10 10=सम्बन्ध>11 11=कर्ता>13 12=अव्यय>13 13=क्रिया>14 14=विशेषण>15 15=कर्ता>17 16=सम्बन्ध>18 17=क्रिया>- 18=समासपूर्वपद>19 19=तुमर्थ>17 20=विशेषण>15
+compounds: 0,1,2,3,4=तत्पुरुष|पातालमूलेश्वरभोगेषु (पातालमूले ईश्वरस्य भोगाः, तत्पुरुष) संहतौ ; 18,19=तत्पुरुष|माङ्गल्यस्य विवृद्धिः
+anvaya: 0 1 2 3 4 6 5 7 8 9 10 11 12 13 14 15 20 16 18 19 17
+english: He who, having set [his] two feet pressed upon the coils of the lord at the root of Pātāla, bears the earth, [and] of whom there has been no equal – may that Acyuta, Hari, be for the increase of my welfare.
+issues: संहतौ (4) is annotated as the gold participle (Acc Du agreeing with पादौ, "pressed upon", विशेषण>पादौ); it may instead be the locative singular of संहति, "on the mass of coils" (then अधिकरण>विन्यस्य), with the same sense. पातालमूलेश्वर = Śeṣa/Ananta. बिभ्रतः (9, gen.) agrees with यस्य; विन्यस्य and पृथिवीम् are attached to it, च (8) to पृथिवीम्. The relative clause (बभूव) is headed to the correlative सः. सः अच्युतः … हरिः: two names of one entity, the first heads (D11), सः विशेषण. विवृद्धये (19) is a dative of purpose of an action noun, marked तुमर्थ as in the dev_pool tuning (वृद्धये). मम (16) depends on the compound member माङ्गल्य (sāpekṣa). उपमानः (11), tagged ADJ, is used as a noun ("equal"), existential subject of न बभूव.
+# verse 66
+roles: 0=समासपूर्वपद>1 1=कर्म>11 2=समासपूर्वपद>3 3=कर्म>11 4=समासपूर्वपद>5 5=कर्म>11 6=अव्यय>5 7=अव्यय>5 8=अव्यय>5 9=समासपूर्वपद>10 10=विधेय>1 11=क्रिया>15 12=समासपूर्वपद>13 13=विधेय>1 14=अव्यय>11 15=कर्ता>-
+compounds: 0,1=तत्पुरुष|सुरायाः पानम् ; 2,3=तत्पुरुष|ब्रह्मणः हत्या ; 4,5=तत्पुरुष|गुरोः तल्पम् ; 9,10=नञ्-तत्पुरुष|न निर्देश्यानि ; 12,13=बहुव्रीहि|प्राणान्तः (प्राणानाम् अन्तः, तत्पुरुष) येषां तानि
+anvaya: 0 1 2 3 4 5 6 7 8 9 10 12 13 11 14 15
+english: Drinking liquor, killing a brahmin, or else [violating] the teacher's bed – [these] are held to be inexpiable, ending [only] with [the end of] life: such is the settled view.
+issues: मन्यन्ते (11) is read as passive ("are held"): the three listed sins (ब्रह्महत्या is a feminine nominative) are its nominative patients (each कर्म), and अनिर्देश्यानि, प्राणान्तानि (tagged Acc; the neuter Nom has the same form) are their predicative complements (विधेय, attached to the first item). On an active reading ("they consider") they would be object complements (विशेषण). अ (9) is split by the gold as PART; treated as the नञ् member of अनिर्देश्यानि. अथ अपि वा (6-8) is a stacked "or else" after गुरुतल्पम्; all three are attached to it (§4.5 stacks). The इति-clause is the content of the noun धारणा, root of the verbless frame "[such is] the settled view"; its verb मन्यन्ते is headed to धारणा, and इति to मन्यन्ते. गुरुतल्पम् is metonymy for violating the teacher's bed.
+# verse 67
+roles: 0=समासपूर्वपद>2 1=समासपूर्वपद>2 2=कर्ता>- 3=सम्बोधन>16 4=समासपूर्वपद>6 5=समासपूर्वपद>6 6=कर्ता>2 7=अव्यय>6 8=समासपूर्वपद>9 9=विधेय>12 10=समासपूर्वपद>11 11=विधेय>12 12=कर्ता>13 13=कर्ता>16 14=अव्यय>16 15=अव्यय>16 16=क्रिया>-
+compounds: 0,1,2=तत्पुरुष|अनर्थस्य (न अर्थः, नञ्-तत्पुरुष) आचरितम् ; 4,5,6=तत्पुरुष|परस्वस्य (परस्य स्वम्, तत्पुरुष) स्पृहणम् ; 8,9=तत्पुरुष|स्वेन संतुष्टः ; 10,11=उपपद-तत्पुरुष|स्वधर्मे तिष्ठति इति
+anvaya: 0 1 2 7 4 5 6 3 12 8 9 10 11 13 14 15 16
+english: … the doing of what is harmful, my son, [and] excessive coveting of others' property; he who is content with his own [and] abides in his own dharma, he indeed prospers happily.
+issues: Line 1 has no predicate in the verse (it probably ends a list begun in the preceding verse): अनर्थाचरितम् (2) is taken as the root of a verbless fragment, with परस्वस्पृहणम् (6) coordinated to it (कर्ता>2); the two neuters could also be accusative objects of a verb outside the verse. अन् (0) is split by the gold; treated as the नञ् member of अनर्थ inside the compound 0-2. भृशम् (7) modifies the verbal noun स्पृहणम्. The vocative तात is headed to the only finite verb, एधते. Verbless relative clause: यः (12) is its subject with the predicates स्वसंतुष्टः, स्वधर्मस्थः (विधेय), headed to the correlative सः. स्वधर्म is kept whole by the gold. सुखम् is tagged ADV (adverbial "happily").
+# verse 68
+roles: 0=कर्ता>17 1=कर्ता>17 2=अव्यय>1 3=कर्ता>17 4=अव्यय>3 5=अव्यय>9 6=समासपूर्वपद>7 7=विधेय>9 8=अव्यय>7 9=कर्ता>17 10=कर्ता>17 11=अव्यय>10 12=कर्ता>17 13=अव्यय>12 14=विधेय>12 15=सम्बोधन>17 16=अव्यय>17 17=क्रिया>- 18=कर्म>17
+compounds: 6,7=तत्पुरुष|यक्ष्मणा हतः
+anvaya: 15 0 1 2 3 4 5 9 6 7 8 10 11 12 13 14 18 16 17
+english: O king, one with white leprosy, a leper and a eunuch, and likewise one who is stricken with consumption, an epileptic, and one who is blind do not deserve honour.
+issues: Gold form राज्ञ् (15) should be the vocative राजन्. The substantivised adjectives श्वित्री, कुष्ठी, क्लीबः, अपस्मारी (0, 1, 3, 10) are coordinated subjects of अर्हन्ति, each कर्ता. यक्ष्महतः च यः and यः च अन्धः are headless verbless relative clauses ("he who [is] …"): the relative pronoun (9, 12) is their subject and, with no correlative or antecedent, is headed to the main verb; the adjective is its predicate (विधेय). Alternatively यः could be विशेषण of the adjective, with the adjective as कर्ता. तथा (5) is attached to the item it introduces (its head यः, 9).
+# verse 69
+roles: 0=कर्म>5 1=विशेषण>2 2=सम्बन्ध>0 3=विशेषण>2 4=सम्बोधन>5 5=क्रिया>- 6=सम्प्रदान>5 7=विशेषण>6 8=समासपूर्वपद>9 9=विधेय>11 10=अव्यय>11 11=कर्ता>-
+compounds: 8,9=बहुव्रीहि|विष्वक्सेनः आश्रयः यस्य सः
+anvaya: 4 7 6 1 3 2 0 5 11 10 8 9
+english: O best of the good, tell me, who have faith, the deeds of that royal sage, the first king; for he had Viṣvaksena as [his] refuge.
+issues: राजर्षेः (2) heads its group; तस्य and the title आदिराजस्य (Pṛthu) are विशेषण to it (§4.7 genitive apposition). मे (6) is the dative of the addressee, with the participle श्रद्दधानाय as its attribute. The हि-clause is verbless: असौ (11) subject, विष्वक्सेनाश्रयः predicate, a bahuvrīhi "having Viṣvaksena as refuge" (like मदाश्रयः); it could also be a tatpuruṣa "the abode of Viṣvaksena" (Pṛthu as Viṣṇu's aṃśa). सत्तम (4), tagged ADJ, is a vocative used substantively.
+# verse 70
+roles: 0=कर्म>6 1=कर्म>6 2=अव्यय>1 3=विशेषण>0 4=समासपूर्वपद>5 5=विशेषण>0 6=क्रिया>- 7=सम्बन्ध>8 8=कर्ता>6 9=समासपूर्वपद>10 10=करण>11 11=विशेषण>8
+compounds: 4,5=बहुव्रीहि|महान् रथः ययोः तौ ; 9,10=तत्पुरुष|शराणां वर्षम्
+anvaya: 9 10 11 7 8 3 4 5 0 1 2 6
+english: Your son received Nakula and Sahadeva, the two great chariot-warriors, [as they came] hastening, checking [them] with a shower of arrows.
+issues: The duals त्वरमाणौ and महारथौ qualify the pair नकुलं सहदेवं च; they are attached to the first name (names head over titles, §4.2). महारथ is typed बहुव्रीहि as in D1. वारयन् (11) qualifies the expressed subject पुत्रः; its object (the twins) is understood. प्रतिजग्राह = "received, engaged [in battle]". ते = "your" (Dhṛtarāṣṭra addressed).
+
+# verse 71
+roles: 0=क्रिया>- 1=कर्म>0 2=क्रिया>- 3=कर्म>2 4=कर्म>6 5=विशेषण>4 6=क्रिया>- 7=पूर्वकालक्रिया>9 8=सम्बन्ध>10 9=क्रिया>- 10=कर्ता>9 11=कर्ता>13 12=कर्म>13 13=क्रिया>- 14=विशेषण>11
+compounds:
+anvaya: 1 0 3 2 5 4 6 8 10 7 9 14 11 12 13
+english: The heroes [are] slain, sin [has been] committed, [our] own realm [has been] destroyed; having killed, our wrath has gone; this grief chokes me.
+issues: Three passive क्त clauses (0, 2, 6), each a root with its nominative patient as कर्म (agent unexpressed); विगतः (9) is a कर्तरि क्त predicate with मन्युः as कर्ता. हत्वा (7) has the speakers ("we", implied by नः) as agent, not मन्युः (असमानकर्तृक absolutive); attached to विगतः by §4.10. नः (8) taken as genitive with मन्युः ("our wrath"); a sense "has left us" is also possible. अयम् (14) demonstrative with शोकः (noun heads).
+
+# verse 72
+roles: 0=अव्यय>10 1=समासपूर्वपद>2 2=करण>6 3=कर्म>10 4=अव्यय>3 5=अव्यय>3 6=विशेषण>3 7=विशेषण>3 8=कर्म>10 9=अव्यय>8 10=क्रिया>- 11=समासपूर्वपद>12 12=विशेषण>8 13=अव्यय>10 14=अव्यय>10
+compounds: 1,2=तत्पुरुष|हस्तस्य मात्रम् ; 11,12=बहुव्रीहि|इषुः मात्रा यस्य तत्
+anvaya: 0 1 2 6 7 3 4 5 11 12 8 9 13 14 10
+english: In the middle a fine fire-pit, a hand's measure in extent, or else a sthaṇḍila of an arrow's measure, should be made, again and again.
+issues: The gerundive प्रकर्तव्यम् (10) is the root; its nominative patients कुण्डम् (3) and स्थण्डिलम् (8), joined by वा, are each कर्म (as D18). -मात्र is properly the taddhita मात्रच् of measure (प्रमाणे), treated as a compound per the gold split: हस्तमात्रेण (1,2) is an instrumental of measure completing आयतम् (6); इषुमात्रम् (11,12) is adjectival to स्थण्डिलम्, hence बहुव्रीहि. Stacked चैव (4, 5) both to कुण्डम्. Gold lemma आयम् for the participle आयत (आ-यम्). पुनः पुनः (13, 14) "again and again" (perhaps "at each performance"): sense uncertain out of context.
+
+# verse 73
+roles: 0=करण>1 1=विशेषण>3 2=अव्यय>1 3=कर्म>8 4=अव्यय>8 5=कर्ता>8 6=समासपूर्वपद>7 7=अधिकरण>8 8=क्रिया>- 9=विशेषण>3 10=समासपूर्वपद>12 11=समासपूर्वपद>12 12=विशेषण>3
+compounds: 6,7=तत्पुरुष|ऊरोः देशः ; 10,11,12=कर्मधारय|मुक्तचूत्कारः (मुक्तः चूत्कारः येन सः, बहुव्रीहि) च असौ कातरः च
+anvaya: 4 5 6 7 9 0 1 2 3 10 11 12 8
+english: And once an ant bit him, the child crawling about on [his] knees, on the thigh, [leaving him] frightened [and] letting out a shriek.
+issues: एनम् (9) resumes बालम् (3) as an anaphoric pronoun; the noun heads (§4.2). मुक्तचूत्कारकातरम् (10-12) is proleptic (the result of the bite), marked विशेषण>बालम् as an object complement (§4.3); compound analysis uncertain (alternatively a तत्पुरुष "frightened, with shrieks let out"). च (2) links to the preceding narrative; attached to the word before it.
+
+# verse 74
+roles: 0=समासपूर्वपद>2 1=समासपूर्वपद>2 2=विशेषण>8 3=विशेषण>8 4=अव्यय>3 5=विशेषण>8 6=विशेषण>9 7=विशेषण>8 8=करण>6 9=कर्म>-
+compounds: 0,1,2=बहुव्रीहि|वराहरुधिरस्य (वराहस्य रुधिरम्, तत्पुरुष) आभा इव आभा यस्य तेन
+anvaya: 0 1 2 3 4 5 7 8 6 9
+english: [Him,] the scorcher of foes, anointed with costly sandal-paste, pure and fragrant, having the hue of boar's blood …
+issues: No finite verb in the verse: परंतपम् (9) is the object of a verb in a neighbouring verse and heads as कर्म>- (cf. R74). The epithet परंतपम् (kept whole by the gold; उपपद-तत्पुरुष परान् तापयति इति) is taken as the substantivised head over the participle अनुलिप्तम् (6), which is attributive and governs the instrumental चन्दनेन (8, करण). सुगन्धि (5) kept whole by the gold. Referent (the hero described) is outside the verse.
+
+# verse 75
+roles: 0=अपादान>7 1=अव्यय>7 2=अव्यय>7 3=अधिकरण>7 4=अव्यय>7 5=समासपूर्वपद>6 6=कर्ता>7 7=क्रिया>- 8=अव्यय>7 9=कर्ता>7 10=कर्म>12 11=कर्ता>12 12=क्रिया>-
+compounds: 5,6=तत्पुरुष|भ्रमराणां पङ्क्तयः
+anvaya: 2 1 4 5 6 8 9 3 0 7 11 10 12
+english: For then, in battle, as rows of bees [fly out], so the arrows fly out from Gāṇḍīva; Mātali applauded that.
+issues: यथा … तथा comparison with one verb: the यथा-clause (4-6) is gapped and shares निष्पतन्ति (7) with the main clause, so भ्रमरपङ्क्तयः (6) is कर्ता>7 (§4.13) and both यथा (4) and तथा (8) are attached to that verb (§4.9, §4.5). निष्पतन्ति is a historical present. तत् (10) = the shooting just described, object of अपूजयत्.
+
+# verse 76
+roles: 0=कर्ता>1 1=क्रिया>- 2=कर्म>8 3=विशेषण>2 4=सम्बन्ध>5 5=तुमर्थ>7 6=कर्ता>7 7=विशेषण>2 8=क्रिया>1 9=कर्ता>8 10=अव्यय>8 11=समासपूर्वपद>12 12=अपादान>8 13=कर्म>25 14=सम्बन्ध>13 15=कर्ता>25 16=समासपूर्वपद>20 17=समासपूर्वपद>20 18=समासपूर्वपद>20 19=समासपूर्वपद>20 20=विशेषण>13 21=सम्बोधन>25 22=समासपूर्वपद>23 23=विशेषण>24 24=करण>25 25=क्रिया>1
+compounds: 11,12=तत्पुरुष|दक्षे कोपः ; 16,17,18,19,20=कर्मधारय|शवशयनाभः (शवशयनस्य आभा इव आभा यस्य, बहुव्रीहि, शवानां शयनम् श्मशानम्) च असौ शान्तमेधः (शान्ताः मेधाः यस्मिन्, बहुव्रीहि) च ; 22,23=बहुव्रीहि|नलिनस्य रुक् इव रुक् यस्याः तया
+anvaya: 0 1 10 9 11 12 3 6 4 5 7 2 8 21 15 22 23 24 14 16 17 18 19 20 13 25
+english: The wives said: "This sacrifice, created by Ka (Brahmā) for your worship, has today been destroyed by Paśupati out of anger at Dakṣa. O Soul of sacrifice, with your lotus-lustrous gaze purify that [sacrifice] of ours, which looks like a cremation ground, its victims slain."
+issues: Both quoted clauses (8, 25) are headed to ऊचुः, placed after it. सृष्टः (7) is attributive to यज्ञः; विध्वस्तः (8) is the passive predicate (यज्ञः कर्म, पशुपतिना कर्ता). केन (6) read with the commentators as "by Ka (Prajāpati/Brahmā)"; the gold lemma क PRON also allows the interrogative "by whom?"; कर्ता>सृष्टः either way. यजनाय (5) is a dative of purpose of an action noun (= यष्टुम्, तुमर्थाच्च भाववचनात्), marked तुमर्थ; तव its object genitive. नः (14) tagged Acc by the gold; read as genitive "our" (नः = अस्माकम्) with तम्. तम् (13) stands for यज्ञम् with only the epithet compound beside it, so the pronoun heads (§4.2). शवशयनाभशान्तमेधम् split after Śrīdhara (श्मशानतुल्यम्, शान्ता मेधाः पशवो यस्मिन्); alternatively one bahuvrīhi "whose victims lie still like corpses". यज्ञात्मन् (21) kept whole by the gold.
+
+# verse 77
+roles: 0=समासपूर्वपद>1 1=विशेषण>14 2=समासपूर्वपद>3 3=विशेषण>7 4=विशेषण>7 5=विशेषण>7 6=समासपूर्वपद>7 7=कर्ता>12 8=कर्ता>12 9=अव्यय>8 10=समासपूर्वपद>11 11=विशेषण>14 12=क्रिया>- 13=विशेषण>14 14=कर्म>12
+compounds: 0,1=बहुव्रीहि|कृतः आहारः येन तम् ; 2,3=बहुव्रीहि|कृतः आहारः यैः ते ; 6,7=बहुव्रीहि|विदुरः आदिः येषां ते ; 10,11=तत्पुरुष|कुरूणां श्रेष्ठः
+anvaya: 2 3 4 5 6 7 8 9 13 0 1 10 11 14 12
+english: Having [themselves] taken their meal, all of them, Vidura and the others, and the Pāṇḍavas attended upon that king, the best of the Kurus, [who] had taken his meal.
+issues: विदुरादयः (7) and पाण्डवाः (8) are coordinated subjects, each कर्ता>उपातिष्ठन्त; कृताहाराः, सर्वे, ते (3, 4, 5) attached to the first, though they may cover both groups. नृपम् (14) heads its epithets (no proper name in the phrase). उप-स्था (ātmanepada) "attend upon" with accusative.
+
+# verse 78
+roles: 0=क्रिया>- 1=अव्यय>0 2=समासपूर्वपद>3 3=कर्ता>0 4=क्रिया>- 5=विशेषण>7 6=अव्यय>7 7=कर्ता>4 8=विधेय>10 9=अव्यय>10 10=कर्ता>- 11=सम्बन्ध>10 12=सम्बोधन>10
+compounds: 2,3=तत्पुरुष|आशीविषैः निभाः
+anvaya: 2 3 0 1 6 5 7 4 12 9 11 10 8
+english: There are [brahmins] like venomous snakes, and likewise there are others [who are] mild; manifold here are the ways of life of brahmins, O Yudhiṣṭhira.
+issues: The two सन्ति clauses are existential ("there are …"), so no विधेय: the substantivised आशीविषनिभाः (3) is the subject of the first (referent ब्राह्मणाः, from line 2); in the second the pronominal अपरे (7) heads and मन्दाः (5) is its attribute; तथा (6) "likewise" introduces अपरे (§4.5). Line 2 is a verbless clause: वृत्तानि (10) subject, विविधानि (8) predicate; the vocative and इह attached to its root. -निभ compound typed as the instrumental tatpuruṣa of comparison (as संनिभ in the tuning files).
+
+# verse 79
+roles: 0=अव्यय>3 1=अव्यय>3 2=अव्यय>3 3=क्रिया>- 4=विशेषण>5 5=कर्म>3 6=अव्यय>3 7=कर्ता>4 8=अधिकरण>11 9=अव्यय>8 10=कर्ता>11 11=क्रिया>- 12=अपादान>11 13=समासपूर्वपद>14 14=विशेषण>10
+compounds: 13,14=कर्मधारय|परमं दारुणः
+anvaya: 0 1 5 7 4 2 3 6 13 14 10 12 8 9 11
+english: Again and again I cannot bear the army slain by the Pāṇḍavas; upon me alone falls, from fate, a most dreadful rod [of punishment].
+issues: हतम् (4) is predicative to सैन्यम् (object complement, §4.3), with पाण्डवैः (7) as its instrumental agent (कर्ता). पुनः पुनः (0, 1) attached to मृष्यामि by default; they could equally qualify हतम् ("slain again and again"). स्म (6) attached to the finite verb (§4.5); with the present it can mark past (लट् स्मे), but here it reads as a filler.
+
+# verse 80
+roles: 0=विशेषण>2 1=समासपूर्वपद>2 2=कर्ता>5 3=करण>5 4=कर्ता>9 5=विशेषण>4 6=समासपूर्वपद>7 7=विशेषण>11 8=विशेषण>11 9=क्रिया>- 10=समासपूर्वपद>11 11=कर्म>9
+compounds: 1,2=तत्पुरुष|द्विजानां गणाः ; 6,7=बहुव्रीहि|अनेके वर्णाः यासां ताः ; 10,11=तत्पुरुष|पुष्पाणां वृष्टयः
+anvaya: 0 1 2 3 5 4 6 7 8 10 11 9
+english: The sāla trees, struck with [their] wings by flocks of birds flying up, released many-coloured, manifold showers of flowers.
+issues: पुष्पवृष्टयः (11) with अनेकवर्णाः, विविधाः (7, 8) is nominative in form (gold Nom) but is the object of the active मुमुचुः, whose subject is सालाः (4): ārṣa nominative for the accusative वृष्टीः, marked कर्म. द्विजगणैः (2) is the instrumental agent of the passive participle समाहताः (कर्ता); पक्षैः (3) the means (करण).
+
+# verse 81
+roles: 0=समासपूर्वपद>1 1=सम्बन्ध>2 2=अधिकरण>9 3=अव्यय>2 4=समासपूर्वपद>5 5=विशेषण>9 6=समासपूर्वपद>7 7=विशेषण>9 8=अव्यय>9 9=पूर्वकालक्रिया>12 10=समासपूर्वपद>11 11=करण>9 12=पूर्वकालक्रिया>- 13=करण>12 14=अव्यय>13
+compounds: 0,1=कर्मधारय|मध्यं पद्मम् ; 4,5=बहुव्रीहि|कूर्चेन सह वर्तमानम् ; 6,7=बहुव्रीहि|अक्षतैः सह वर्तमानम् ; 10,11=तत्पुरुष|वस्त्रयोः युग्मम्
+anvaya: 0 1 2 3 4 5 6 7 8 10 11 9 13 14 12
+english: And in the middle of the central lotus, having wrapped [the vessel], furnished with kūrca-grass and with unbroken grain, in due order, with a pair of cloths, and having covered [it] with a lotus …
+issues: no finite verb: the governing verb is in a neighbouring verse, so the last absolutive प्रच्छाद्य (12) is root and आवेष्ट्य (9) is chained to it (R74). The object (the ritual vessel) is unexpressed; its attributes सकूर्चम्, साक्षतम् (5, 7) and the shared adjuncts मध्ये (2), क्रमात् (8) are attached to the first absolutive आवेष्ट्य (§4.13); they may instead qualify a noun in the previous verse (head -). स split as ADV twice by gold (treated as compound members 4,5 and 6,7); Gender Neut on 5, 7 is the member nouns' own, the bahuvrīhis are Acc (Masc/Neut same form). अक्षत kept whole by gold.
+# verse 82
+roles: 0=कर्म>4 1=अव्यय>3 2=करण>3 3=विशेषण>0 4=क्रिया>- 5=कर्ता>4 6=सम्बोधन>7 7=क्रिया>4 8=अव्यय>7 9=कर्ता>7 10=कर्म>11 11=पूर्वकालक्रिया>7 12=विशेषण>10
+compounds:
+anvaya: 5 1 2 3 0 4 6 9 8 12 10 11 7
+english: To him, thus engaged in austerity, Harivāhana [Indra] said: "Mataṅga, why do you practise austerities, having abandoned human enjoyments?"
+issues: तप्यसे (7) is tagged Pass, but तप् "practise austerity" takes this form with active sense (कर्मकर्तरि, तपस्तपःकर्मकस्यैव 3.1.88), so त्वम् (9) is कर्ता. किम् (8) = "why". तम् (0) = person addressed, कर्म of उवाच; the quote after the उवाच-frame follows the verb in the anvaya and is headed to it. तथा (1) attached to युक्तम्. हरिवाहन kept whole by gold.
+# verse 83
+roles: 0=समासपूर्वपद>1 1=कर्ता>9 2=विशेषण>1 3=सम्बोधन>9 4=विशेषण>5 5=सम्बन्ध>1 6=विशेषण>1 7=विधेय>1 8=अव्यय>7 9=क्रिया>- 10=सम्बन्ध>11 11=अधिकरण>9 12=विशेषण>11
+compounds: 0,1=तत्पुरुष|आक्रीडस्य भूमिः
+anvaya: 3 4 5 2 6 0 1 10 12 11 7 8 9
+english: That beautiful pleasure-ground of those Apsarases, O king, on the excellent bank of the Sarasvatī, [is] renowned as "Subhūmikā".
+issues: name with इति: सुभूमिका (7) is विधेय>भूमिः with इति>7 (D47); the gold marks सुभूमिक as a compound member, but it is a separate word (Nom Fem सुभूमिका), so no compound entry. विख्याता (9) is the participial predicate with its nominative as कर्ता (D27 ख्यातः). Gold form राज्ञ् (3) should be राजन् (voc.). अप्सरसाम् (5) attached to the compound final भूमिः.
+# verse 84
+roles: 0=कर्ता>- 1=समासपूर्वपद>2 2=कर्ता>0 3=कर्ता>0 4=कर्ता>0 5=कर्ता>0 6=समासपूर्वपद>7 7=कर्ता>0 8=कर्ता>0 9=कर्ता>0 10=समासपूर्वपद>11 11=कर्ता>0
+compounds: 1,2=उपपद-तत्पुरुष|भ्रूणं हन्ति इति ; 6,7=तत्पुरुष|ग्रामस्य प्रेष्यः ; 10,11=उपपद-तत्पुरुष|सर्वं विक्रीणीते इति
+anvaya: 0 1 2 3 4 5 6 7 8 9 10 11
+english: A gambler, a slayer of an embryo, a consumptive, a herdsman, one who neglects [his Vedic duties], a village servant, a usurer, a singer, a seller of everything …
+issues: verbless list fragment (persons, presumably declared unfit, with the predicate in a neighbouring verse): the first item कितवः (0) is root, the others coordinated to it (कर्ता>0, §4.13, tuning v117). भ्रूणहा (1,2, क्विप्) and सर्वविक्रयी (10,11, णिनि) taken as उपपद-तत्पुरुष; सर्वविक्रयी could also be read as a ṣaṣṭhī-tatpuruṣa सर्वस्य विक्रयी. यक्ष्मी, निराकृतिः are substantivised. पशुपाल, निराकृति, वार्धुषिक kept whole by gold (spelled वार्द्धुषिक).
+# verse 85
+roles: 0=पूर्वकालक्रिया>14 1=अव्यय>0 2=कर्म>0 3=कर्ता>14 4=अधिकरण>0 5=अव्यय>6 6=कर्म>0 7=विशेषण>6 8=समासपूर्वपद>11 9=समासपूर्वपद>11 10=समासपूर्वपद>11 11=विशेषण>3 12=अव्यय>11 13=अधिकरण>14 14=क्रिया>- 15=विशेषण>3
+compounds: 8,9,10,11=उपपद-तत्पुरुष|मृष्टमृष्टान्नं (मृष्टमृष्टम् अन्नम्, कर्मधारय) ददाति इति
+anvaya: 8 9 10 11 12 3 4 2 5 7 6 0 1 13 15 14
+english: Having given food in the world, and likewise an excellent lodging, a man, a giver of the most exquisite food, dwells in heaven, honoured.
+issues: read as one clause: नरः (3) is the subject of वसति, मृष्टमृष्टान्नदायी (8-11) in apposition (विशेषण>नरः), सत्कृतः (15) qualifies नरः; दत्त्वा (0) with objects अन्नम्, स्थानम् and locative लोके is the absolutive of वसति. Alternative: two clauses, an understood verb ("obtains") governing स्थानम् अनुत्तमम् ("the highest abode") in line 1 and तु (12) contrastive (uncertain). तथा (5) introduces the item स्थानम्. मृष्टमृष्ट = repeated adjective, "most exquisite"; दायिन् = णिनि, so an upapada compound. सत्कृत, अनुत्तम kept whole by gold.
+# verse 86
+roles: 0=विशेषण>3 1=क्रिया>- 2=विशेषण>3 3=कर्ता>1 4=समासपूर्वपद>5 5=सम्बन्ध>3 6=अधिकरण>1 7=समासपूर्वपद>8 8=अधिकरण>10 9=अव्यय>10 10=विशेषण>3 11=सम्बन्ध>10 12=विशेषण>11 13=सम्बोधन>1
+compounds: 4,5=द्वन्द्व|वृष्णिः च पार्षतः च ; 7,8=तत्पुरुष|आमिषस्य अर्थे
+anvaya: 13 0 4 5 2 3 6 1 9 12 11 7 8 10
+english: That tumultuous fight between the Vṛṣṇi and the Pārṣata took place in battle, O king, like the fight of two greedy hawks over a piece of meat.
+issues: यथा (9) is used like इव: the verbless comparison यथा … युद्धम् (10) is treated as an upamāna in apposition to युद्धम् (3), विशेषण, with यथा attached to its standard (as tuning v108 मन्मथः … इव); alternatively a clause with अभूत् understood. तत् (0, Nom Neut) taken as demonstrative with युद्धम्; अभूत् is existential (युद्धम् कर्ता, तुमुलम् attribute). वृष्णिपार्षतयोः (4,5) is a dual dvandva. आमिषार्थे (8) attached to the second युद्धम्.
+# verse 87
+roles: 0=विशेषण>6 1=क्रिया>- 2=करण>1 3=कर्म>4 4=पूर्वकालक्रिया>1 5=सम्बन्ध>6 6=कर्ता>1 7=कर्म>9 8=समासपूर्वपद>9 9=पूर्वकालक्रिया>12 10=समासपूर्वपद>11 11=विशेषण>12 12=क्रिया>- 13=अधिकरण>12 14=विशेषण>12
+compounds: 8,9=नञ्-तत्पुरुष|न सम्प्राप्य ; 10,11=तत्पुरुष|दुःखेन आर्तः
+anvaya: 0 5 6 2 3 4 1 10 11 7 8 9 14 13 12
+english: Having seen Rāma, that lord of the people rushed forward with speed; not reaching him, afflicted with grief, he fell on the ground in a swoon.
+issues: विशाम् (5) + पतिः (6) is the aluk compound विशांपति, given by the gold as two separate words (not marked as compound member): annotated as genitive सम्बन्ध>पतिः, no compound entry. अ (8) split as PART by gold: treated as the नञ् member of असम्प्राप्य (8,9). Two coordinated clauses with one subject (सः विशांपतिः, attached to the first verb); दुःखार्तः, मूर्छितः (11, 14) qualify the gapped subject of पपात and are attached to it. रामम् (3) taken as the object of दृष्ट्वा (also the goal of अभिदुद्राव).
+# verse 88
+roles: 0=पूर्वकालक्रिया>4 1=समासपूर्वपद>3 2=समासपूर्वपद>3 3=विशेषण>6 4=क्रिया>- 5=विशेषण>6 6=कर्म>4 7=विशेषण>8 8=कर्ता>- 9=अव्यय>8 10=समासपूर्वपद>11 11=विशेषण>8 12=समासपूर्वपद>13 13=विशेषण>-
+compounds: 1,2,3=तत्पुरुष|आत्मोपशमेन (आत्मनः उपशमः, तत्पुरुष) उपेतम् ; 10,11=तत्पुरुष|सिद्धानाम् ईशः ; 12,13=तत्पुरुष|कालेन विप्लुतम्
+anvaya: 0 1 2 3 5 6 4 7 10 11 8 9 12 13
+english: Having become [the sages Nara and Nārāyaṇa], [he] performed austerity hard to practise, joined with tranquillity of the self. The fifth, Kapila by name, lord of the Siddhas, [taught the Sāṅkhya] lost through time …
+issues: the verse joins the second half of one Bhāgavata śloka and the first half of the next (1.3): the complement of भूत्वा (नरनारायणौ ऋषी) is in the previous verse, and the verb (प्रोवाच) and noun (सांख्यम्) of line 2 in the next. Subject of अकरोत् (the Lord) unexpressed. कपिलः (8) is root of line 2 with its verb outside the verse (tuning v160), name heading पञ्चमः and सिद्धेशः, नाम>कपिलः. कालविप्लुतम् (13) qualifies सांख्यम् outside the verse: विशेषण with head - (tuning v113). दुश्चर kept whole by gold.
+# verse 89
+roles: 0=अव्यय>1 1=क्रिया>5 2=समासपूर्वपद>3 3=कर्म>1 4=अव्यय>1 5=कर्ता>- 6=विशेषण>5 7=क्रिया>- 8=कर्ता>7 9=कर्म>7 10=कर्ता>11 11=विशेषण>9 12=अव्यय>14 13=समासपूर्वपद>14 14=कर्ता>18 15=अव्यय>18 16=सम्प्रदान>18 17=अव्यय>16 18=क्रिया>-
+compounds: 2,3=तत्पुरुष|परस्य धनम् ; 13,14=तत्पुरुष|नियत्या दौर्बल्यम्
+anvaya: 2 3 0 1 4 6 5 8 9 10 11 7 12 13 14 15 16 17 18
+english: "Another's wealth is not to be taken" — [this is] the eternal law. The strong think it [was] set going by the weak; when weakness [comes] through fate, then it pleases these very [men].
+issues: line 1: the इति-quote (root हर्तव्यम्, gerundive with its nominative patient परधनम् as कर्म) states the content of धर्मः (5), root of the verbless clause; the quote root is attached to धर्मः (क्रिया>5); it could equally be read as the subject with धर्मः सनातनः as predicate. तम् (9) = that law; सम्प्रवर्तितम् (11) is an accusative object complement (विशेषण>तम्) with agent दुर्बलैः. Line 3: verbless यदा clause, its subject दौर्बल्यम् (14) attached to the main verb (as D57), यदा>14, अथ (correlative "then")>रोचते. एषाम् (16) is a genitive for the dative of the person pleased with रुच् (1.4.33), marked सम्प्रदान (as R46); subject of रोचते (the law) unexpressed. नियतिदौर्बल्यम् "weakness through fate" (or "weakness of fortune", uncertain).
+# verse 90
+roles: 0=कर्ता>16 1=समासपूर्वपद>4 2=समासपूर्वपद>4 3=समासपूर्वपद>4 4=विशेषण>5 5=कर्म>16 6=सम्बन्ध>8 7=विशेषण>8 8=विशेषण>5 9=समासपूर्वपद>12 10=समासपूर्वपद>12 11=समासपूर्वपद>12 12=कर्ता>13 13=विशेषण>5 14=करण>15 15=विशेषण>0 16=क्रिया>- 17=विशेषण>0 18=समासपूर्वपद>19 19=विशेषण>0
+compounds: 1,2,3,4=बहुव्रीहि|गृहीतम् अर्हणसादनोत्तमम् (अर्हणस्य सादनेषु उत्तमम्) येन तम् ; 9,10,11,12=कर्मधारय|सुनन्दनन्दादयः (सुनन्दः च नन्दः च आदी येषां ते, बहुव्रीहि) अनुगाः ; 18,19=बहुव्रीहि|कृतः अञ्जलिः येन सः
+anvaya: 17 18 19 0 14 15 1 2 3 4 6 7 8 9 10 11 12 13 5 16
+english: Self-controlled, with joined palms, joyfully praising [him], Dakṣa approached the Lord of sacrifice, who had accepted the finest vessel of offerings, the supreme preceptor of the creators of the universe, surrounded by attendants headed by Sunanda and Nanda.
+issues: गृहीतार्हणसादनोत्तमम् (1-4) is uncertain: read as a bahuvrīhi on the Lord, "by whom the finest vessel of offering was accepted"; alternatively a कर्मधारय "the Supreme one who had accepted the offering vessel". The title यज्ञेश्वरम् (5) heads गुरुम् (8, apposition). अनुगैः (12) = agent of the passive participle वृतम् (कर्ता). गृणन्, प्रयतः, कृताञ्जलिः qualify दक्षः; the object of गृणन् is the Lord (shared with प्रपेदे). यज्ञेश्वर, विश्वसृज् kept whole by gold.
+
+# verse 91
+roles: 0=पूर्वकालक्रिया>6 1=कर्ता>6 2=कर्म>0 3=विशेषण>2 4=विशेषण>2 5=विशेषण>2 6=क्रिया>- 7=विशेषण>8 8=कर्म>6 9=कर्म>6 10=अव्यय>9 11=समासपूर्वपद>12 12=विशेषण>9
+compounds: 11,12=बहुव्रीहि|महत् बलं यस्य तम्
+anvaya: 1 4 3 5 2 0 8 11 12 9 10 7 6
+english: Having dismissed those heroic monkeys who had done their work, he considered himself and the mighty Rāghava to have achieved [their] purpose.
+issues: कृतार्थम् (7) is an accusative object complement of मेने (विशेषण>आत्मानम्); singular in agreement with आत्मानम् but understood of राघवम् (9) too. Gold form कृतकर्म्णस् (5) should be कृतकर्मणः; कृतकर्मन् and कृतार्थ kept whole by gold. बलम् (12) tagged NOUN Masc: it is the final of the bahuvrīhi महाबलम् agreeing with राघवम्. Subject सः (Rāma's ally) not identifiable from the verse.
+# verse 92
+roles: 0=अव्यय>1 1=विशेषण>3 2=कर्ता>1 3=कर्ता>4 4=क्रिया>- 5=कर्म>4 6=पूर्वकालक्रिया>4 7=समासपूर्वपद>8 8=कर्म>6 9=समासपूर्वपद>11 10=समासपूर्वपद>11 11=अपादान>4
+compounds: 7,8=कर्मधारय|सर्वाणि भूतानि ; 9,10,11=तत्पुरुष|ब्रह्मेशानयोः (ब्रह्मा च ईशानः च, द्वन्द्व) अनुशासनम्
+anvaya: 2 0 1 3 9 10 11 7 8 6 5 4
+english: Thus addressed by the two gods of gods, the thousand-eyed one, having summoned all beings, spoke [these] words at the command of Brahmā and Īśāna.
+issues: उक्तः (1) is an attributive passive participle of सहस्राक्षः with instrumental agent देवदेवाभ्याम् (2, कर्ता) and इति>उक्तः. देवदेव and सहस्राक्ष kept whole by gold. अनुशासनात् (11) "at the command of" attached to the main verb अब्रवीत्; it could equally go with आमन्त्र्य.
+# verse 93
+roles: 0=अव्यय>3 1=अव्यय>0 2=अव्यय>0 3=क्रिया>- 4=सम्बन्ध>6 5=समासपूर्वपद>6 6=कर्ता>3 7=समासपूर्वपद>8 8=सम्बोधन>3 9=अव्यय>17 10=अव्यय>9 11=समासपूर्वपद>12 12=करण>14 13=सम्बोधन>17 14=अव्यय>16 15=कर्ता>17 16=तुमर्थ>17 17=क्रिया>-
+compounds: 5,6=तत्पुरुष|भूतानां संघाः ; 7,8=बहुव्रीहि|शुभम् आननं यस्याः सा ; 11,12=तत्पुरुष|भूतानां गणाः
+anvaya: 0 1 2 7 8 4 5 6 3 13 15 11 12 14 16 9 10 17
+english: And there indeed my hosts of beings take delight, O fair-faced one; and without the hosts of beings, O goddess, I cannot bring myself to dwell.
+issues: gold gives the form मम (4) for the text's enclitic मे. Stacked च एव (1, 2) both headed to the host तत्र. विना (14) with the instrumental (no tuning example in the guide): भूतगणैः करण>विना, विना अव्यय>वस्तुम् (as विना>स्थातुम् in the tuning). च (10) headed to the word before it, न. Two clauses, two roots (रमन्ते, उत्सहे); each vocative headed to the verb of its own clause.
+# verse 94
+roles: 0=कर्म>11 1=कर्म>11 2=विशेषण>1 3=कर्म>11 4=अव्यय>3 5=अव्यय>11 6=समासपूर्वपद>7 7=करण>11 8=अव्यय>7 9=करण>11 10=अव्यय>9 11=क्रिया>-
+compounds: 6,7=बहुव्रीहि|वामदेवः आदिः येषां तैः
+anvaya: 6 7 8 9 10 0 2 1 3 4 5 11
+english: One should place Balā, the goddess Pramathinī and Damanī in due order, together with Vāmadeva and the others, with the praṇava alone.
+issues: the names बला, प्रमथिनी, दमनी (0, 1, 3) stand in the nominative (citation form) but are the objects of विन्यसेत्, each marked कर्म>verb. देवी (2) taken as the title of प्रमथिनी (name heads); it may go with दमनी, and the names may be abbreviations of the śaktis Balapramathinī and Sarvabhūtadamanī (uncertain). सार्धम् (8) treated like सह: instrumental वामदेवादिभिः करण>verb, सार्धम् अव्यय>the instrumental. प्रणवेन (9) instrumental of means. Subject (the worshipper) unexpressed. यथाक्रमम् kept whole by gold, marked अव्यय.
+# verse 95
+roles: 0=अव्यय>10 1=कर्म>2 2=पूर्वकालक्रिया>10 3=विशेषण>11 4=समासपूर्वपद>5 5=विशेषण>11 6=विशेषण>8 7=समासपूर्वपद>8 8=अधिकरण>9 9=पूर्वकालक्रिया>10 10=क्रिया>- 11=कर्ता>10
+compounds: 4,5=तत्पुरुष|युद्धस्य अभिनन्दिनः ; 7,8=द्विगु|द्वयोः योजनयोः समाहारः
+anvaya: 0 3 4 5 11 1 2 6 7 8 9 10
+english: Then all the Kauravas, delighting in battle, having rested [their] horses [and] having gone [to a point] a little short of two yojanas, halted.
+issues: ऊने द्वियोजने (6-8) tagged Acc Dual; read as the locative singular of the dvigu samāhāra द्वियोजनम् ("at less than two yojanas"), marked अधिकरण and attached to गत्वा (it could go with प्रत्यतिष्ठन्त; taken as an accusative of distance it would be अव्यय). ऊने (6) agrees with it (विशेषण). Both absolutives headed to प्रत्यतिष्ठन्त.
+# verse 96
+roles: 0=अधिकरण>1 1=क्रिया>- 2=समासपूर्वपद>3 3=विशेषण>4 4=कर्ता>1 5=अव्यय>4 6=विशेषण>4 7=कर्ता>- 8=अव्यय>7 9=समासपूर्वपद>10 10=विशेषण>7 11=समासपूर्वपद>13 12=समासपूर्वपद>13 13=विशेषण>7
+compounds: 2,3=बहुव्रीहि|दुष्टः आत्मा यस्य सः ; 9,10=तत्पुरुष|पर्वतेषु श्रेष्ठः ; 11,12,13=बहुव्रीहि|मेघः इव गम्भीरः (मेघगम्भीरः, कर्मधारय) निःस्वनः यस्य सः
+anvaya: 0 2 3 6 4 5 1 9 10 11 12 13 7 8
+english: In which dwells the evil-souled Dānava named Naraka; and [there is] Megha, the best of mountains, whose roar is deep like a cloud's.
+issues: the antecedent of यस्मिन् (0, tagged Neut) is in the preceding verse, so the relative clause's verb वसति (1) is a root. Line 2 has no verb: मेघः (7) taken as subject of a verbless existential clause; it may instead continue the relative clause ("and in which is Megha"). Name heads: दानवः (6) in apposition to नरकः, नाम>नरकः. निःस्वनः (13) is a bahuvrīhi final with inner upamāna-karmadhāraya मेघगम्भीर.
+# verse 97
+roles: 0=अव्यय>1 1=पूर्वकालक्रिया>- 2=कर्ता>1 3=समासपूर्वपद>4 4=सम्बन्ध>5 5=अव्यय>6 6=विशेषण>7 7=कर्म>1 8=समासपूर्वपद>9 9=विशेषण>7 10=तुमर्थ>11 11=विशेषण>7
+compounds: 3,4=तत्पुरुष|नागानां राजा ; 8,9=बहुव्रीहि|देवाः परीवारः यस्य तम्
+anvaya: 0 2 3 4 5 6 8 9 10 11 7 1
+english: Then Govinda, having beheld Śakra standing upon the king of elephants, attended by the gods, arrived for battle, …
+issues: the finite verb is in the next verse: the absolutive निरीक्ष्य (1) is the root (as R74), with गोविन्दः (2) and ततः attached to it. Gold form राजा (4, Nom) is the stem नागराज- of नागराजोपरि; in sense a genitive governed by उपरि: सम्बन्ध>उपरि, उपरि अव्यय>स्थितम्. युद्धाय (10) is a dative of purpose of an action noun, marked तुमर्थ (as वृद्धये in the tuning). स्थितम् and समुपस्थितम् (6, 11) are participles describing शक्रम् (विशेषण). परीवारम् (9) tagged NOUN: bahuvrīhi final agreeing with शक्रम्.
+# verse 98
+roles: 0=विधेय>3 1=अव्यय>0 2=विशेषण>3 3=कर्ता>9 4=विधेय>3 5=अव्यय>4 6=सम्बोधन>8 7=अव्यय>8 8=क्रिया>- 9=कर्ता>8 10=अव्यय>9 11=कर्म>8 12=समासपूर्वपद>13 13=विधेय>15 14=अव्यय>15 15=कर्ता>-
+compounds: 12,13=तत्पुरुष|ब्रह्मणः विक्रयिणौ
+anvaya: 2 3 0 1 4 5 6 9 10 11 7 8 15 14 12 13
+english: The brahmin who is the questioner and [the one who is] questioned, O Bhārata, those two both do not deserve the śrāddha, for those two are sellers of the Veda.
+issues: verbless relative clause: subject विप्रः (3, with यः विशेषण) headed to the correlative तौ (9) as कर्ता; अनुयोक्ता (0) and अनुयुक्तः (4) are its predicates (two persons, hence the dual correlative). Gold form विक्रयिणस् (13) should be dual विक्रयिणौ. Last clause verbless: subject तौ (15) root, ब्रह्मविक्रयिणौ विधेय>तौ, हि>तौ. अपि (10) "both" headed to तौ.
+# verse 99
+roles: 0=अव्यय>2 1=विशेषण>3 2=क्रिया>- 3=कर्ता>2 4=अव्यय>5 5=क्रिया>- 6=अव्यय>5 7=विशेषण>8 8=कर्ता>5 9=सम्बन्ध>8 10=समासपूर्वपद>11 11=विशेषण>9 12=पूर्वकालक्रिया>5 13=कर्म>12
+compounds: 10,11=बहुव्रीहि|हेम्नः वर्णः इव वर्णः येषां तेषाम्
+anvaya: 0 1 3 2 4 10 11 9 7 8 13 12 5 6
+english: There auspicious winds blew, and spotless radiances of the gold-coloured jewels arose, outshining the sun.
+issues: हि (4) is a verse filler, headed to the root of its clause अभवन्. तत्र (0) serves both clauses; attached to the first verb. अभिभूय (12) shares its agent प्रभाः with अभवन्. वर्णानाम् (11) tagged NOUN: bahuvrīhi final agreeing with मणीनाम्.
+# verse 100
+roles: 0=सम्बोधन>3 1=कर्म>3 2=सम्बन्ध>1 3=क्रिया>- 4=अधिकरण>5 5=कर्म>3 6=सम्प्रदान>9 7=विशेषण>6 8=कर्म>9 9=कर्ता>-
+compounds:
+anvaya: 0 2 1 4 5 3 7 6 8 9
+english: O Lord, guard my rajas [and my] craving for wealth; to Īśa, the god, [my] austerity, svāhā!
+issues: mantra, reading uncertain. Gold gives मम (2) for मे. द्रव्ये (4) tagged Acc Dual: read as locative singular ("craving for wealth"), अधिकरण>तृष्णाम्. तृष्णाम् (5) taken as a second object of गोपाय. स्वाहा (9) treated like नमः as the root of a verbless clause (कर्ता>-), with ईशाय सम्प्रदान>स्वाहा and देवाय विशेषण>ईशाय; तपः (8, tagged Nom) is the thing offered, marked कर्म>स्वाहा; it could instead be the subject with स्वाहा as predicate.
+
+# verse 101
+roles: 0=कर्म>9 1=अव्यय>9 2=विशेषण>0 3=सम्प्रदान>4 4=विशेषण>0 5=अधिकरण>4 6=समासपूर्वपद>7 7=कर्ता>9 8=विशेषण>7 9=क्रिया>- 10=अधिकरण>9
+compounds: 6,7=तत्पुरुष|काम्बोजानां राजा
+anvaya: 1 8 6 7 10 5 3 4 2 0 9
+english: Then the mighty king of the Kambojas checked in battle Abhimanyu, who was advancing, poised [to strike] at Bhīṣma in the fight.
+issues: मृधे (5) taken with अभ्युद्यतम्, संयुगे (10) with वारयामास (both "in battle"). भीष्माय (3) = dative of the one attacked with अभ्युद्यत, marked सम्प्रदान. तदा (1) attached to the main verb as the narrative "then"; it could also go with the participle आयान्तम् that it precedes. राज (7) = समासान्त टच् form of राजन्.
+# verse 102
+roles: 0=सम्बन्ध>3 1=अव्यय>3 2=विशेषण>3 3=कर्म>4 4=पूर्वकालक्रिया>12 5=विशेषण>3 6=विशेषण>3 7=कर्ता>12 8=कर्म>12 9=विशेषण>11 10=विशेषण>11 11=कर्म>12 12=क्रिया>-
+compounds:
+anvaya: 7 0 1 2 5 6 3 4 8 10 9 11 12
+english: But Rāghava, having honoured that beneficial, auspicious speech of Lakṣmaṇa, spoke these affectionate words to [his] friend.
+issues: ब्रू with two accusatives, the addressee सुहृदम् (8) and the thing said वचनम् (11), both कर्म as D53; the friend is not named in the verse. तु (1) follows the genitive that opens the phrase and is attached to the phrase head वाक्यम् (as D60 तस्मिंस्तु>अहनि). स्निग्धम् (9) agrees with वचनम्; a reading सुहृत्स्निग्धम् "friendly and affectionate" is possible.
+# verse 103
+roles: 0=सम्बन्ध>2 1=समासपूर्वपद>2 2=कर्ता>7 3=कर्ता>7 4=अव्यय>3 5=अव्यय>3 6=सम्बोधन>7 7=क्रिया>- 8=समासपूर्वपद>9 9=कर्ता>7 10=अव्यय>9 11=अव्यय>9 12=कर्ता>7 13=अव्यय>12 14=सम्बन्ध>15 15=सम्बोधन>7
+compounds: 1,2=कर्मधारय|सर्वाणि भूतानि ; 8,9=तत्पुरुष|यक्षाणां गणाः
+anvaya: 6 14 15 0 1 2 3 4 5 8 9 10 11 12 13 7
+english: O king, O lord of the people, to Krodhā were born all the Bhūtas and the Piśācas, and the hosts of Yakṣas and the Rākṣasas.
+issues: जज्ञे (7) = "was/were born" (lemma should be जन्, not ज्ञा), with the genitive of the mother क्रोधायाः attached to the first subject (as D19 मन्त्रिणाम्>तनयाः). यक्षगणान् (9) and राक्षसान् (12) are accusative in text and gold but are read as further subjects parallel to the nominatives of line 0 (कर्ता); singular जज्ञे with plural subjects. Alternatively line 1 has a transitive जज्ञे "[she] bore" with unexpressed subject (uncertain). Stacked च एव (4,5 and 10,11) both >host. विशाम् पते (14,15) = genitive + vocative, as dev_pool_101_220 v171.
+# verse 104
+roles: 0=अव्यय>3 1=अव्यय>4 2=सम्बन्ध>4 3=कर्ता>- 4=विधेय>3 5=विधेय>3 6=अव्यय>5 7=सम्बन्ध>5 8=सम्बोधन>3 9=कर्ता>- 10=कर्ता>9 11=अव्यय>10 12=अव्यय>10 13=समासपूर्वपद>15 14=समासपूर्वपद>15 15=विधेय>9
+compounds: 13,14,15=बहुव्रीहि|धनाधने (धनं च अधनं च, द्वन्द्व) निबन्धनं यस्य तत्
+anvaya: 0 8 3 1 2 4 7 5 6 9 10 11 12 13 14 15
+english: For: man is not the slave of man, but the slave of wealth, O king; honour or slightness, too, depends on wealth and the want of it.
+issues: यतः (0) introduces a quoted maxim ("for:"), attached to the root of its first clause (as D39 यतः). Verbless: नरः (3) is the subject of two predicates, दासः (4) negated by न and दासः (5) with तु (the second clause shares the subject). Second sentence: गौरवम् (9) subject, coordinated लाघवम् (10) कर्ता>9 (as D28), stacked वा अपि both >लाघवम्; धनाधननिबन्धनम् = bahuvrīhi predicate. अधन (14) taken as "absence of wealth".
+# verse 105
+roles: 0=विशेषण>6 1=विशेषण>6 2=विशेषण>6 3=समासपूर्वपद>4 4=विशेषण>6 5=विशेषण>6 6=अधिकरण>8 7=अव्यय>8 8=कर्ता>- 9=अव्यय>10 10=कर्ता>- 11=अव्यय>12 12=कर्ता>- 13=अव्यय>12 14=अव्यय>12
+compounds: 3,4=कर्मधारय|चित् एव आकाशः
+anvaya: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+english: In you, who are one, imperishable, tranquil, the sky of consciousness, stainless, whence [is] birth, whence action, and whence even the ego?
+issues: three verbless interrogative (existential) clauses with roots जन्म, कर्म, अहंकारः (कर्ता>-), each कुतः attached to its root. The locative त्वयि (6), shared by the three clauses, is attached to the first root; the pronoun heads its epithets. Stacked एव च both >अहंकारः. चिदाकाश taken as a rūpaka-karmadhāraya ("consciousness that is space"); a genitive tatpuruṣa "space of consciousness" is possible.
+# verse 106
+roles: 0=समासपूर्वपद>3 1=समासपूर्वपद>3 2=समासपूर्वपद>3 3=विशेषण>8 4=समासपूर्वपद>5 5=विशेषण>8 6=समासपूर्वपद>7 7=विशेषण>8 8=करण>9 9=कर्म>- 10=समासपूर्वपद>11 11=विशेषण>8
+compounds: 0,1,2,3=तत्पुरुष|भस्माङ्गरागेण (भस्म एव अङ्गरागः, कर्मधारय) सिता ; 4,5=बहुव्रीहि|शेखरीकृतः चन्द्रः यया सा ; 6,7=बहुव्रीहि|पिशङ्गाः जटाः यस्याः सा ; 10,11=बहुव्रीहि|शूलं हस्ते यस्याः सा
+anvaya: 0 1 2 3 4 5 6 7 10 11 8 9
+english: [Him,] graced by a form white with ash for body-unguent, that had made the moon its crest-ornament, with tawny matted locks [and] a trident in hand …
+issues: no noun or verb for शोभितम् (9, Acc Masc) in the verse: the person it describes (Śiva or one in his guise) and its governing verb lie in a neighbouring verse, so the participle heads as कर्म>- (as dev_pool_101_220 v128, v170, v217). मूर्त्या (8) = instrumental of means with शोभितम् (करण); the four fem. instrumental compound finals qualify मूर्त्या. शेखरीकृत (4) is a cvi formation (शेखर + च्वि + कृत) kept as one member by the gold.
+# verse 107
+roles: 0=अव्यय>15 1=विशेषण>2 2=कर्ता>15 3=विशेषण>5 4=पूर्वकालक्रिया>15 5=कर्म>4 6=सम्बन्ध>7 7=अव्यय>4 8=अव्यय>9 9=क्रिया>11 10=अव्यय>9 11=पूर्वकालक्रिया>15 12=समासपूर्वपद>13 13=अधिकरण>15 14=कर्म>15 15=क्रिया>-
+compounds: 12,13=तत्पुरुष|स्वस्य कण्ठः
+anvaya: 0 1 2 3 5 6 7 4 8 9 10 11 12 13 14 15
+english: Then that Ḍomba, having placed that drum beneath [his] feet [and] having said, "This is how it is done," put the noose on his own neck.
+issues: पादयोः (6) is tagged Loc; with the अतसर्थ adverb अधस् it is genitive (the dual forms coincide), marked सम्बन्ध>अधः, and अधः is attached to दत्त्वा (postposition rule, §4.6). The quoted impersonal passive क्रियते is headed to उक्त्वा. अर्पयत् (15) is an augmentless imperfect (classical आर्पयत्), as in the text.
+# verse 108
+roles: 0=अव्यय>4 1=अव्यय>4 2=सम्बन्ध>0 3=अव्यय>4 4=विशेषण>10 5=विशेषण>10 6=अव्यय>5 7=कर्म>10 8=अव्यय>10 9=अव्यय>10 10=क्रिया>- 11=समासपूर्वपद>12 12=अव्यय>10
+compounds: 11,12=अज्ञात|दासेन तुल्यम् (वति-प्रत्ययः, तद्धितः, not a samāsa)
+anvaya: 2 0 1 5 6 4 3 8 9 11 12 7 10
+english: How shall I, who have blazed high above the kings like the sun, follow behind Yudhiṣṭhira like a slave?
+issues: the subject "I" is unexpressed: ज्वलितः (4) and its upamāna भास्करः (5) are attached to the verb (§4.4), यथा (6) = "like", attached to its standard. उपर्युपरि (0,1) = repeated postposition "high above" with the genitive राज्ञाम् (attached to the first उपरि); both उपरि attached to ज्वलितः, as is वै (inside the participial phrase). दासवत् = दास + taddhita वति, gold-split as member + ADV, listed as अज्ञात (as dev_pool_101_220 v119, v154).
+# verse 109
+roles: 0=अव्यय>9 1=अपादान>5 2=विशेषण>4 3=समासपूर्वपद>4 4=कर्ता>9 5=विशेषण>4 6=कर्म>9 7=अव्यय>9 8=अव्यय>9 9=क्रिया>- 10=कर्ता>16 11=अव्यय>10 12=विशेषण>10 13=कर्ता>12 14=अव्यय>16 15=कर्म>16 16=क्रिया>- 17=समासपूर्वपद>18 18=करण>16
+compounds: 3,4=तत्पुरुष|वत्सानाम् ईशः ; 17,18=तत्पुरुष|रूपस्य संपत्
+anvaya: 0 1 5 2 3 4 8 6 7 9 13 12 10 11 17 18 15 14 16
+english: Therefore that lord of Vatsa, fearing her, does not ask for you here; and she, whom I have seen, does not rival you in wealth of beauty.
+issues: तस्याः (1) is tagged Gen; with भी it is the ablative of the feared (same form), marked अपादान>बिभ्यत् (as D6). बिभ्यत् (5) is attributive to the expressed subject वत्सेशः. दृष्टा मया taken as an attributive passive participle of सा with agent मया (कर्ता); it could also be a separate clause "and she has been seen by me" (दृष्टा क्रिया>-, सा कर्म). रूपसंपदा = instrumental of respect (करण). त्वाम् (6) = the one asked for [in marriage].
+# verse 110
+roles: 0=अव्यय>3 1=अव्यय>0 2=कर्म>3 3=क्रिया>10 4=सम्बोधन>3 5=अव्यय>3 6=समासपूर्वपद>7 7=विशेषण>2 8=अव्यय>10 9=अव्यय>10 10=क्रिया>- 11=समासपूर्वपद>12 12=विशेषण>10 13=समासपूर्वपद>14 14=विशेषण>10
+compounds: 6,7=तत्पुरुष|क्षौमेण संवृताम् ; 11,12=बहुव्रीहि|सूतः पुत्रः यया ताम् ; 13,14=तत्पुरुष|गुणैः अन्विताम्
+anvaya: 4 0 1 5 6 7 2 3 8 9 11 12 13 14 10
+english: And as I welcome you today, O bride, clad in linen, so shall I welcome [you] again when you have borne a son, endowed with virtues.
+issues: the यथा-clause is headed to the main verb अभिनन्दिष्ये, यथा to its own verb, correlative तथा to the main verb (§4.9). सूतपुत्राम् (11,12) is the bahuvrīhi "who has borne a son" (सूत = past participle of सू), as the feminine पुत्राम् shows; the gold lemma सूत NOUN ("charioteer") gives the wrong sense. The object of अभिनन्दिष्ये is understood (= त्वा): its attributes सूतपुत्राम्, गुणान्विताम् are attached to the verb (as for an unexpressed subject, §4.4). त्वा (2) = enclitic accusative of युष्मद्. The vocative वधु (4) addresses the first clause.
+
+# verse 111
+roles: 0=अव्यय>3 1=कर्ता>- 2=समासपूर्वपद>3 3=विधेय>1 4=समासपूर्वपद>5 5=अधिकरण>3 6=सम्बोधन>1 7=अव्यय>11 8=समासपूर्वपद>9 9=करण>10 10=विधेय>13 11=क्रिया>- 12=समासपूर्वपद>13 13=कर्ता>11 14=सम्बोधन>11
+compounds: 2,3=कर्मधारय|शस्तानि रूपाणि ; 4,5=तत्पुरुष|गानस्य योगः ; 8,9=कर्मधारय|एकः हस्तः ; 12,13=तत्पुरुष|तालस्य संघट्टनम्
+anvaya: 6 1 4 5 0 2 3 14 12 13 8 9 10 7 11
+english: O wise one, these are not approved forms in the practice of singing; O sage, the striking of the beat (tāla) would not be possible with one hand.
+issues: Two clauses: the first verbless (एतानि (1) subject, शस्तरूपाणि (3) predicate, न (0) negating the predicate as in D4), the second with the copula स्यात् (11): तालसंघट्टनम् (13) subject, the adjectival gerundive शक्यम् (10) its predicate (विधेय, as D55 with भवेत्). शस्तरूपाणि could also be a bahuvrīhi ("of approved form", शस्तं रूपं येषां तानि). एकहस्त = कर्मधारय with एक (P. 2.1.49), not a द्विगु. एकहस्तेन (9) taken as the means completing शक्यम्; it is semantically the instrument of the clapping (संघट्टन). ताल may also be read as "palm" ("clapping of the palms"). Each vocative to the root of its own clause.
+# verse 112
+roles: 0=विशेषण>1 1=कर्म>2 2=क्रिया>- 3=सम्बन्ध>1 4=अव्यय>5 5=कर्ता>- 6=कर्म>9 7=अव्यय>6 8=अव्यय>6 9=क्रिया>- 10=कर्ता>9 11=सम्बन्ध>6 12=अव्यय>11 13=सम्बोधन>9
+compounds:
+anvaya: 3 0 1 2 4 5 13 10 11 12 6 7 8 9
+english: You know all the ways of the brahmins, [there is] no doubt; and you know too the powers of all [of them], O king.
+issues: Three clauses: विजानासि (2), the existential न संशयः (5, as D15), and वेत्थ (9). त्वम् (10) stands in the second half beside वेत्थ and is attached to it; it is also the understood subject of विजानासि. सर्वेषाम् (11) used substantively for the brahmins, सम्बन्ध>प्रभावान्. चैव (7, 8) stacked, both to the host. वेत्थ is the perfect form of विद् with present meaning (P. 3.4.83), hence the gold Tense=Past tag.
+# verse 113
+roles: 0=क्रिया>- 1=क्रिया>- 2=कर्म>1 3=सम्बन्ध>2 4=समासपूर्वपद>5 5=विशेषण>3 6=विशेषण>3 7=कर्ता>6 8=विशेषण>7 9=विशेषण>3 10=अव्यय>6 11=अधिकरण>6
+compounds: 4,5=बहुव्रीहि|भावितः आत्मा येषां तेषाम्
+anvaya: 0 8 7 11 10 6 9 4 5 3 2 1
+english: Come, see the bodies of the many sages of purified selves, slain in many ways by fierce rākṣasas in the forest.
+issues: एहि (0) and पश्य (1) are two coordinated imperatives, each a root. हतानाम् (6) is an attributive passive participle on मुनीनाम् with its instrumental agent राक्षसैः (7, कर्ता). वने (11) taken with हतानाम् (slain in the forest); it could also go with पश्य.
+# verse 114
+roles: 0=कर्म>3 1=अव्यय>0 2=अव्यय>3 3=क्रिया>- 4=अव्यय>3 5=समासपूर्वपद>6 6=अव्यय>3 7=सम्बन्ध>8 8=कर्म>10 9=अव्यय>8 10=क्रिया>- 11=अव्यय>10 12=समासपूर्वपद>13 13=अव्यय>10
+compounds: 5,6=द्विगु|अष्टानां प्रकाराणां समाहारः ; 12,13=अव्ययीभाव|दक्षिणया सह
+anvaya: 2 4 5 6 0 1 3 7 8 9 12 13 10 11
+english: And [he] should offer the piṇḍa as before, separately, in eight ways; and [he] should feed a thousand brahmins, with gifts (dakṣiṇā).
+issues: The text has अष्टप्रकारतः, a तसिल् adverb ("in eight ways"); the gold gives प्रकारात् Abl (6), annotated as an adverb (अव्यय>दद्यात्, as R63 तत्त्वतः). सहस्रम् (8) is the accusative प्रयोज्यकर्ता of the causative भोजयेत् (कर्म, as R65). स of सदक्षिणम् split as ADV (12, treated as compound member); सदक्षिणम् read as an adverbial अव्ययीभाव ("with dakṣiṇā"); it could also be a bahuvrīhi qualifying the neuter सहस्रम्. The subject (the performer of the rite) is unexpressed. Two च in the second half (9, 11), each to the word before it.
+# verse 115
+roles: 0=विशेषण>7 1=अव्यय>0 2=विशेषण>7 3=समासपूर्वपद>4 4=पूर्वकालक्रिया>12 5=सम्बन्ध>7 6=सम्बन्ध>5 7=कर्म>4 8=समासपूर्वपद>9 9=विधेय>13 10=अव्यय>12 11=अव्यय>10 12=क्रिया>- 13=कर्ता>12 14=समासपूर्वपद>15 15=सम्बोधन>12 16=अव्यय>20 17=अव्यय>16 18=कर्म>20 19=अव्यय>20 20=क्रिया>- 21=कर्ता>20 22=सम्बन्ध>21 23=सम्बन्ध>24 24=सम्बोधन>20
+compounds: 3,4=नञ्-तत्पुरुष|न आदृत्य ; 8,9=बहुव्रीहि|अपह्नवेन सह वर्तमानाः ; 14,15=तत्पुरुष|पाण्डोः पूर्वजः
+anvaya: 14 15 13 0 1 2 6 5 7 3 4 10 11 8 9 12 23 24 22 21 18 19 16 17 20
+english: And, disregarding all that wrong of your sons, the Pāṇḍavas, O elder brother of Pāṇḍu, were always forbearing (concealing [their grievance]); and your sons, O lord of the people, do not esteem them highly.
+issues: अन् (3) of अनादृत्य and स (8) of सापह्नवाः split by the gold; both treated as compound members. सापह्नवाः (9) is the predicate of the copula आसन् (विधेय>पाण्डवाः); अपह्नव "concealment, denial; conciliation" – the exact sense (hiding their resentment / conciliatory) is uncertain. Gold form ते (6, 22) where the text reads तव (same genitive). बहु (19) is the adverbial accusative of बहु मन् "esteem highly" (अव्यय), though tagged ADJ. च (17) after न, to न. Vocatives each to the verb of their own clause.
+# verse 116
+roles: 0=पूर्वकालक्रिया>- 1=कर्ता>0 2=कर्म>0 3=विशेषण>2 4=करण>6 5=विशेषण>4 6=विशेषण>2 7=करण>10 8=अव्यय>7 9=विशेषण>7 10=विशेषण>2 11=समासपूर्वपद>12 12=विशेषण>2
+compounds: 11,12=बहुव्रीहि|सुविभक्ताः महापथाः यस्याः ताम्
+anvaya: 1 5 4 6 9 7 8 10 11 12 3 2 0
+english: He, having entered the delightful city, surrounded by many mansions and furnished with many wares, with well-laid-out highways, …
+issues: The finite verb is in the next verse, so प्रविश्य (0) takes head - (as R74), and the subject सः (1) is attached to it (its agent). Gold form बहुषु (9) should be बहुभिः (the tag Ins Neut Plur is right). सुविभक्त and महापथ each kept whole by the gold; the compound is a bahuvrīhi on पुरीम्. विमान here = palace/mansion.
+# verse 117
+roles: 0=विशेषण>4 1=अव्यय>0 2=पूर्वकालक्रिया>9 3=अधिकरण>2 4=कर्ता>9 5=समासपूर्वपद>6 6=विशेषण>4 7=अव्यय>6 8=अव्यय>9 9=क्रिया>- 10=क्रिया>- 11=कर्ता>10 12=अव्यय>10 13=विशेषण>14 14=करण>10 15=अव्यय>14 16=अव्यय>14 17=विशेषण>11
+compounds: 5,6=बहुव्रीहि|सः वेषः यस्याः सा
+anvaya: 0 1 4 5 6 7 3 2 8 9 17 11 12 13 14 16 15 10
+english: And that woman, having gone out at night in that very dress, went away from there; but she, Śaktimatī, stayed there together with that husband.
+issues: Two women: the first (सा स्त्री, 0, 4) leaves in the disguise; Śaktimatī (11) stays. तद्वेषा (5, 6) = "wearing that dress", probably Śaktimatī's (तस्याः वेषः) – uncertain without the story. Name शक्तिमती heads, सा (17) विशेषण. समम् (15) with the instrumental as in D35 (भर्त्रा करण>तस्थौ, समम् अव्यय>भर्त्रा). तु (16) follows the phrase तेन भर्त्रा समम् and is attached to its head भर्त्रा (as D60 >अहनि); its contrast is with the subject सा. रात्रौ (3) taken with निर्गत्य; it could go with ययौ. ततः (8) read as "from there" (could be "then").
+# verse 118
+roles: 0=पूर्वकालक्रिया>6 1=समासपूर्वपद>2 2=विशेषण>3 3=कर्म>0 4=अव्यय>3 5=अव्यय>3 6=क्रिया>- 7=अव्यय>6 8=कर्ता>6 9=विशेषण>8 10=पूर्वकालक्रिया>14 11=विशेषण>13 12=विशेषण>13 13=कर्म>10 14=क्रिया>- 15=विशेषण>13 16=विशेषण>13
+compounds: 1,2=उपपद-तत्पुरुष|आत्मनि तिष्ठति इति
+anvaya: 8 9 1 2 3 4 5 0 7 6 11 12 15 16 13 10 14
+english: And having known Hari as abiding in the self, they, imperishable, do not return; having reached that supreme abode, imperishable [and] undecaying, they rejoice.
+issues: आत्मस्थम् (2) may be predicative ("knowing Hari to abide in the self") or attributive; either way विशेषण>हरिम्. ते (8) is the shared subject of both verbs, attached to the first (§4.13). अक्षरम् अव्ययम् (15, 16) are neuter accusatives agreeing with स्थानम् (13). चैव (4, 5) both to the host हरिम्.
+# verse 119
+roles: 0=अव्यय>4 1=कर्म>4 2=समासपूर्वपद>3 3=विशेषण>1 4=क्रिया>- 5=कर्ता>4 6=कर्म>7 7=पूर्वकालक्रिया>9 8=कर्ता>9 9=क्रिया>1 10=कर्म>9 11=सम्प्रदान>9 12=अव्यय>9
+compounds: 2,3=तत्पुरुष|भूम्या गीताः
+anvaya: 0 5 2 3 1 4 6 7 8 11 10 9 12
+english: Here those who know the ancient lore recite the verses sung by the Earth, having heard which the earth was given by Jāmadagnya to Kāśyapa.
+issues: Relative clause याः … दत्ता with no correlative: its participle predicate दत्ता (9) is headed to the antecedent गाथाः (1). दत्ता is passive: भूः (10) कर्म, जामदग्न्येन (8) कर्ता; श्रुत्वा (7) shares that agent (as D39 उपसृत्य>क्षिप्तः). पुराविदः kept whole by the gold. वै (12) to the verb.
+# verse 120
+roles: 0=कर्म>11 1=समासपूर्वपद>3 2=समासपूर्वपद>3 3=विशेषण>0 4=समासपूर्वपद>6 5=समासपूर्वपद>6 6=विशेषण>7 7=करण>8 8=समासपूर्वपद>9 9=विशेषण>0 10=कर्ता>11 11=क्रिया>-
+compounds: 1,2,3=बहुव्रीहि|कमलगन्धस्य (कमलस्य गन्धः, तत्पुरुष) इव आभा यस्याः सा ; 4,5,6=तत्पुरुष|निःश्वासपवनेन (निःश्वासस्य पवनः, तत्पुरुष) आहृतैः ; 8,9=बहुव्रीहि|आकुलं मुखं यस्याः सा
+anvaya: 10 1 2 3 4 5 6 7 8 9 0 11
+english: One [woman], with the semblance of a lotus's fragrance, her face beset by bees drawn by the breeze of her breath, was freed [from them] by her lover.
+issues: परिमोचिता (11) is a passive participle predicate: काचित् (0) कर्म, कान्तेन (10) कर्ता. मधुपैः (7) depends on the member आकुल of the bahuvrīhi आकुलमुखी (sāpekṣa, करण>8). Gold form मुखा (9) should be मुखी (ङीष्, P. 4.1.54). -आभ (3, gold lemma आभ "resembling") read as "having the semblance of", i.e. her breath smelled like a lotus, which draws the bees; alternatively गन्ध and आभा form a dvandva ("having the fragrance and radiance of a lotus"): uncertain.

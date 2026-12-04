@@ -66,6 +66,10 @@ mayur analyze "श्वेतो धावति"
   (80 verses of nine books, annotated on 2026-12-03 before any rule was written for them; measure its
   aggregate lines only, at the end of a round), and the `*_B.json` reference files (second annotation
   passes, for agreement only).
+- **Check set:** `eval/review/claude/dev_pool_r3_check_C.json` (120 fresh development verses of
+  `eval/samples/devR3_check.json`, annotated 2026-12-04 while the rules of sentence round 3 were being
+  written, blind to them). Use it to switch each new rule off one at a time and drop rules that lose there;
+  after round 3 is merged it becomes a tuning set and the next round needs a new check set.
 - **Validation only:** `eval/review/claude/dev_pool_061_100_V.json`. Use it to accept or reject a
   finished rule (aggregate numbers, ablation by switching a rule off). Do not read its items to
   write a rule.
