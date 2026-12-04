@@ -90,15 +90,16 @@ readings is meant is not decided by the rules; that is the next table.
 | Measure | Sealed run 1: 200 unseen verses | Sealed run 2: 200 more unseen verses | Development: 300 verses |
 |---|---|---|---|
 | Padas identified (a compound is one pada, compared as written) | F1 0.961 | F1 0.968 | F1 0.975 |
-| Words identified, compound members counted separately | F1 0.951 | F1 0.957 | F1 0.959 |
-| Lemma (aligned words) | 2422/2442 = 99.2% | 2486/2510 = 99.0% | 3880/3912 = 99.2% |
-| All grammar features | 2344/2442 = 96.0% | 2389/2510 = 95.2% | 3719/3912 = 95.1% |
-| Full analysis: lemma and every feature | 2340/2442 = 95.8% | 2381/2510 = 94.9% | 3707/3912 = 94.8% |
-| End to end: the word found and fully analysed, of all corpus words | 2760/3066 = 90.0% | 2749/3042 = 90.4% | 4250/4735 = 89.8% |
-| Words proof-verified | 2949/3046 = 96.8% | 3017/3036 = 99.4% | 4643/4682 = 99.2% |
-| Verses with status `verified` | 123/200 = 61.5% | 182/200 = 91.0% | 267/300 = 89.0% |
+| Words identified, compound members counted separately | F1 0.951 | F1 0.957 | F1 0.960 |
+| Lemma (aligned words) | 2422/2442 = 99.2% | 2486/2510 = 99.0% | 3882/3915 = 99.2% |
+| All grammar features | 2344/2442 = 96.0% | 2389/2510 = 95.2% | 3722/3915 = 95.1% |
+| Full analysis: lemma and every feature | 2340/2442 = 95.8% | 2381/2510 = 94.9% | 3709/3915 = 94.7% |
+| End to end: the word found and fully analysed, of all corpus words | 2760/3066 = 90.0% | 2749/3042 = 90.4% | 4253/4735 = 89.8% |
+| Words proof-verified | 2949/3046 = 96.8% | 3017/3036 = 99.4% | 4646/4684 = 99.2% |
+| Verses with status `verified` | 123/200 = 61.5% | 182/200 = 91.0% | 268/300 = 89.3% |
 
-The development column is the code as it stands now (`eval/results/dev300b_r15.txt`). The two sealed
+The development column is the code as it stands now (`eval/results/dev300b_r16.txt`; with the previous
+sentence rules, `dev300b_r15.txt`, full analysis read 3707/3912: three more words align now). The two sealed
 runs were measured once, before the last sentence and English rules; they are not re-run, because a
 sealed verse is tested only once. On the development verses those later rules changed the reading of
 one verse for the worse (2 words of 4,735) and nothing else.
@@ -157,10 +158,10 @@ out of tuning altogether.
 
 | Measure | Rāmāyaṇa 1.41–79 (tuning) | 60 verses, other books (tuning) | 40 verses, other books (validation) |
 |---|---|---|---|
-| Role right, whole pipeline from raw text | 380/435 = 87.4% | 623/765 = 81.4% | 390/510 = 76.5% |
-| Head right, whole pipeline | 358/435 = 82.3% | 559/765 = 73.1% | 305/510 = 59.8% |
-| Role right when the corpus's split and grammar are given | 399/451 = 88.5% | 658/795 = 82.8% | 416/523 = 79.5% |
-| Head right when the corpus's split and grammar are given | 395/451 = 87.6% | 634/795 = 79.7% | 335/523 = 64.1% |
+| Role right, whole pipeline from raw text | 374/435 = 86.0% | 620/765 = 81.0% | 390/510 = 76.5% |
+| Head right, whole pipeline | 351/435 = 80.7% | 554/765 = 72.4% | 306/510 = 60.0% |
+| Role right when the corpus's split and grammar are given | 393/451 = 87.1% | 655/795 = 82.4% | 417/523 = 79.7% |
+| Head right when the corpus's split and grammar are given | 390/451 = 86.5% | 629/795 = 79.1% | 337/523 = 64.4% |
 | Compound type right when the split is given | 59/60 = 98.3% | 95/111 = 85.6% | 56/71 = 78.9% |
 | Agreement of two annotation passes with each other (roles / heads) | 98% / 99% | 89% / 87% | not annotated twice |
 
@@ -172,14 +173,19 @@ and two on heads. They were kept on the strength of the validation set; which of
 held-out links was not examined, so that these verses stay unseen.
 
 The role and head rows were re-taken after the sentence-structure round of 2026-12-03 (heads of agreeing
-groups, predicate against attribute, genitives and obliques, indeclinables, clause links); the held-out
-Rāmāyaṇa 1.1–20 line above was not re-taken in that round. The validation column was taken before the
-round's last change (the genitive of a word of selection, 2.3.41, and an enclitic in a genitive phrase),
-which repaired three dev300b words and gained one tuning head; the validation set was not run again. On
-the validation set, with the split given, the clause-link rules (vakya_object, vakya_clause, vakya_link)
-together cost 2 roles and gain 1 head (418/523 and 334/523 without them); which of them costs the roles
-was narrowed down but not found: not the intransitive क्त rule, the verbless-kṛt rule or the
-compound-final kṛt rule.
+groups, predicate against attribute, genitives and obliques, indeclinables, clause links), validation
+included (one run per mode, at the end); the held-out Rāmāyaṇa 1.1–20 line above was not re-taken in that
+round. Every rule of the round was then switched off one at a time on `dev_pool_101_220_A.json`, 120 further
+verses of other books annotated after the rules were written (split given: roles 1362/1737 = 78.4%, heads
+1157/1737 = 66.6%; whole pipeline 1270/1671 = 76.0%, 1061/1671 = 63.5%). Six rules that lost links there were
+taken out: a demonstrative pointing at the compound after it, a तद् standing apart heading its group, a
+participle passed over on the way to a genitive's owner, the तृतीया beside a क्त relabelled as its agent after
+the clause was built, lone qualifiers placed after the nouns among accusatives, and either verb of a
+two-clause half-verse as governor of an accusative. That cost the two older tuning files 6 + 3 roles and
+5 + 5 heads; the validation column above is the code after it (with the split given it read 416/523 and
+335/523 when last measured, before the review fixes and these removals). One rule that loses a head there
+was kept: the obliques of a copula go to its kṛt predicate, where the newer annotation attaches a locative
+to the copula and the older one (R50) to the kṛt.
 
 `python eval/eval_roles.py --claude <file> [--gold-words]`, `python eval/eval_compounds.py --claude <file> [--gold-words]`.
 
@@ -192,7 +198,7 @@ change; supplied words are bracketed in the literal line).
 | Check | Result |
 |---|---|
 | 46 plain prose sentences: readable line equal to a hand-written one (articles ignored; the rules were tuned on these) | 45/46 |
-| 99 annotated verses, structure given (`eval/eval_english.py`, gold mode): chrF of the readable line against Claude's English | 38.4 (60 verses, other books), 41.2 (Rāmāyaṇa 1.41–79). Before the compound and absolutive rewriting these read 38.5 and 42.0: joining a chain of absolutives under one "having" reads better and scores slightly lower |
+| 99 annotated verses, structure given (`eval/eval_english.py`, gold mode): chrF of the readable line against Claude's English | 41.7 (60 verses, other books), 44.7 (Rāmāyaṇa 1.41–79); 38.4 and 41.2 before the sentence-structure round of 2026-12-03. Whole pipeline (`--mode pipeline`): 40.4, 43.2, and 38.9 on the 120 verses of `dev_pool_101_220_A.json` |
 
 Bhagavadgītā 1.46–47, checked by hand at the user's request (whole pipeline):
 

@@ -52,7 +52,7 @@ mayur analyze "श्वेतो धावति"
 |---|---|---|
 | Word analysis, two sealed runs of 200 unseen verses | full analysis 95.8% and 94.9% | 95%: met, without margin |
 | Rules produce the corpus's split / analysis at all | 99.5% / 99.6% | 100%: not met |
-| Roles / heads on verse, whole pipeline | 76–87% / 60–82% | 90% / 85%: not met |
+| Roles / heads on verse, whole pipeline | 76–86% / 60–81% | 90% / 85%: not met |
 | English on plain prose | 45 of 46 equal to hand-written (rules tuned on them) | — |
 | English on verse | understandable on simple verses, stiff, wrong where roles are wrong | not met |
 | Trained translator | worse than the rule-built line; off by default | not met |
