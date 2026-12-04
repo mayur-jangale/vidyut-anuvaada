@@ -197,7 +197,11 @@ def qualified_neighbour(words: list[Word], group: list[int], head: int) -> Optio
     same thing (समानाधिकरण), so it qualifies it, विशेषण, and agrees with it in number (मृगम् एव तत् … ददर्श;
     वृत्तान्तम् सर्वम् आचख्यौ, where the analyses differ in gender and so make two agreement groups). Not a
     relative pronoun, which opens a clause of its own (``_names_thing``), nor अस्मद्/युष्मद्, whose apposition is
-    vakya_personal's and beside which a second accusative may be a second कर्म (माम् ग्रामम् गमयति, 1.4.52)."""
+    vakya_personal's and beside which a second accusative may be a second कर्म (माम् ग्रामम् गमयति, 1.4.52).
+    Never beside the कर्म of a verb that takes two (1.4.51, 1.4.52: रामः शिष्यं ग्रामं गमयति), and only if the
+    orphan has an analysis in the neighbour's gender (सर्वम् may be masculine beside वृत्तान्तम्; सीताम् and मधुरम्
+    cannot qualify वाक्यम् or सीताम्)."""
+    from mayur.karaka import two_objects
     from mayur.shabdabodha import FIRST_PERSON, SECOND_PERSON
 
     for j in (_next_word(words, min(group), -1), _next_word(words, max(group), 1)):
@@ -206,9 +210,29 @@ def qualified_neighbour(words: list[Word], group: list[int], head: int) -> Optio
         k = j if words[j].role == "कर्म" else words[j].head if words[j].role == "विशेषण" else None
         m = words[k].morph if k is not None and words[k].role == "कर्म" else None
         if m is not None and m.kind == "subanta" and m.vibhakti == "द्वितीया" and m.vacana == words[head].morph.vacana \
-                and m.lemma not in FIRST_PERSON | SECOND_PERSON | {"यद्"}:
+                and m.lemma not in FIRST_PERSON | SECOND_PERSON | {"यद्"} and _can_agree(words[head], words[k]) \
+                and not (words[k].head is not None and two_objects(words[words[k].head].morph)):
             return k
     return None
+
+
+def _can_agree(orphan: Word, neighbour: Word) -> bool:
+    """The two forms can be read in one case, number and gender: the chosen reading of each, or a reading of the
+    form the lexicon gives and the corpus attests, matches the other (the corpus tags सर्वम् neuter beside a
+    masculine noun and पुष्पकम् masculine beside तत्; सीताम् is attested only as a feminine, so मधुरम् does not
+    qualify it). A pronoun (सर्वनाम, 1.1.27) takes the gender of the noun it qualifies, so it always can."""
+    from mayur import freq, lexicon
+    from mayur.shabdabodha import PRONOUNS
+    from mayur.vakya_predicate import REFERENT_SARVANAMA
+
+    if orphan.morph is not None and orphan.morph.lemma in PRONOUNS | REFERENT_SARVANAMA:
+        return True
+
+    def keys(w: Word) -> set:
+        attested = [a for a in lexicon.padas(w.form) if freq.analysis_count(a) > 0]
+        return {(a.vibhakti, a.vacana, a.linga) for a in [w.morph, *attested]
+                if a is not None and a.kind == "subanta" and a.vibhakti == "द्वितीया"}
+    return bool(keys(orphan) & keys(neighbour))
 
 
 LAST_CONJUNCT = "तथा"  # A B तथा C: तथा stands before the last conjunct

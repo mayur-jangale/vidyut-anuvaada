@@ -105,7 +105,8 @@ RUCI_ARTHA = frozenset({"रुच्", "स्वद्"})  # 1.4.33
 KRUDHA_ARTHA = frozenset({"क्रुध्", "द्रुह्", "ईर्ष्य्", "असूय्"})  # 1.4.37
 ADHI_SHI = frozenset({"शी", "स्था", "आस्"})  # 1.4.46 with अधि
 DVIKARMAKA = frozenset({"दुह्", "याच्", "पच्", "दण्ड्", "रुध्", "प्रच्छ्", "चि", "ब्रू", "शास्", "जि", "मथ्",
-                        "मुष्", "नी", "हृ", "कृष्", "वह्"})  # 1.4.51 (the traditional list)
+                        "मुष्", "नी", "हृ", "कृष्", "वह्",
+                        "वच्"})  # 1.4.51 (the traditional list); वच् as the substitute of ब्रू (2.4.53 ब्रुवो वचिः): उवाच, उक्त
 # 1.4.52: roots of going, knowing, eating, of sound as object, and intransitives, whose agent is कर्म in the causative
 # (दृश् by the vārttika दृशेश्च). The list names the roots; whether a form is causative is read from its lemma.
 NAU_KARMA = frozenset({"गम्", "या", "इ", "चर्", "सृ", "धाव्", "व्रज्", "पत्", "क्रम्", "आप्", "बुध्", "विद्", "ज्ञा", "भुज्",
