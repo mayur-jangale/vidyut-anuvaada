@@ -52,7 +52,7 @@ mayur analyze "श्वेतो धावति"
 |---|---|---|
 | Word analysis, two sealed runs of 200 unseen verses | full analysis 95.8% and 94.9% | 95%: met, without margin |
 | Rules produce the corpus's split / analysis at all | 99.5% / 99.6% | 100%: not met |
-| Roles / heads on verse, whole pipeline | 76–86% / 60–81% | 90% / 85%: not met |
+| Roles / heads on verse, whole pipeline | 76–87% / 60–81% | 90% / 85%: not met |
 | English on plain prose | 45 of 46 equal to hand-written (rules tuned on them) | — |
 | English on verse | understandable on simple verses, stiff, wrong where roles are wrong | not met |
 | Trained translator | worse than the rule-built line; off by default | not met |
@@ -125,6 +125,12 @@ would load the half-edited code.
 - `युयुत्सवः` (Gītā 1.1) is taken as a name, not "eager to fight".
 - `त्यक्तराज्यः रामः` is typed कर्मधारय, so the English keeps "Abandon-kingdom Rāma".
 - `उत्तिष्ठ जाग्रत` reads `जाग्रत` as a vocative noun.
+- `राजा दशरथो धीमान् । प्रोवाच रामः` makes the first half-verse's nominatives epithets of रामः. "Two names,
+  two persons" would part राम … राघव as well: the meaning table classes patronymics (राघव, दाशरथि) as names.
+- `रामः सीतां वा लक्ष्मणं वा ददर्श` has the right roles; its English reads "saw or Sītā or Lakṣmaṇa".
+- The तृतीया agent of a participial attribute is attached to another verbal as करण (`दशग्रीवं हतं दृष्ट्वा
+  रामेण`: रामेण करण>दृष्ट्वा; `रावणो हत आसीद्वीरेण`: करण>हतस्). The rule that made it कर्ता lost on
+  `dev_pool_101_220_A.json` and was taken out; a better one is for the next round.
 - One development verse (Mahābhārata, "नातो विशिष्टं लोकेषु …") is now split `अतस् अविशिष्टम्`; it was
   right before the last day's rules. Which rule moved it was not found; on the half-verse alone the
   right split still wins.
