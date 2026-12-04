@@ -108,15 +108,21 @@ instrumental agent/vocatives). A fresh check set (`dev_pool_r3_check_C.json`) wa
 State at the stop:
 
 - **Agreeing groups** (`vakya_group.py`, commit fe1eabe on branch `worktree-wf_789e51f4-4d8-1`): check set,
-  split given, roles 1136 → 1149, heads 963 → 978; validation unchanged (417/337). REVIEW: see the merge note
-  below.
+  split given, roles 1136 → 1149, heads 963 → 978; validation unchanged (417/337). NOT merged: the review
+  (`docs/review_round3_groups.md`) found three major issues. Its demonstrative rule follows
+  `dev_pool_101_220_A` (सा भीरुः: the pronoun heads), which contradicts CONVENTIONS §4.2 and the older tuning
+  files (सा प्रिया: the adjective heads): the reference sets disagree with each other here, so settle the
+  convention first (and correct whichever files break it); its determiner rule breaks R77; its neighbour
+  rule moves instrumental agents onto an instrument noun of the next half-verse.
 - **Predicate** (`vakya_vidheya.py`, commit 8c8e802 on branch `worktree-wf_789e51f4-4d8-2`): check set roles
   1136 → 1149, heads 963 → 981, but NOT merged: the review (`docs/review_round3_predicate.md`) found three
   major regressions (an epithet before a demonstrative becomes the subject; the verse CONVENTIONS §4.3 cites,
   R77, breaks; `सः महान् राजा आसीत्` loses its predicate). Fix those, then re-check on the check set.
-- **Particles** and **clause heads**: the agents were stopped at 12:05 before finishing; their uncommitted
-  edits are in `.claude/worktrees/wf_789e51f4-4d8-3` and `-4` (lost if the container is reclaimed). Start
-  these two groups again from the error lists (`eval_roles.py --matrix` on the three tuning files).
+- **Particles** and **clause heads**: the agents were stopped before finishing, at the 12:15 stop; their uncommitted
+  edits are saved as local "wip" commits on the branches `worktree-wf_789e51f4-4d8-3` (particles) and
+  `worktree-wf_789e51f4-4d8-4` (clause heads), not pushed, unreviewed and unmeasured (lost if the container
+  is reclaimed). Read them for ideas, or start these two groups again from the error lists
+  (`eval_roles.py --matrix` on the three tuning files).
 - Held-out sets were not measured for round 3.
 
 ## What remains, in the order I would take it
