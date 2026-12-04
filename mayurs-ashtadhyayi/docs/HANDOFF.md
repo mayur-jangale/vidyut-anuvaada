@@ -52,7 +52,7 @@ mayur analyze "श्वेतो धावति"
 |---|---|---|
 | Word analysis, two sealed runs of 200 unseen verses | full analysis 95.8% and 94.9% | 95%: met, without margin |
 | Rules produce the corpus's split / analysis at all | 99.5% / 99.6% | 100%: not met |
-| Roles / heads on verse, whole pipeline | 76–87% / 60–81% | 90% / 85%: not met |
+| Roles / heads on verse, whole pipeline | 76–87% / 60–81%; held out 79–86% / 62–75% | 90% / 85%: not met |
 | English on plain prose | 45 of 46 equal to hand-written (rules tuned on them) | — |
 | English on verse | understandable on simple verses, stiff, wrong where roles are wrong | not met |
 | Trained translator | worse than the rule-built line; off by default | not met |
@@ -102,10 +102,11 @@ would load the half-edited code.
    --matrix` prints the confusion matrix and the most frequent wrong links. The weakest role is
    विधेय (predicate); heads on the mixed-book sets are the weakest number. Everyday verse lines are
    at 11 of 35 with every role and head right.
-2. **The held-out drop.** The clause rules of commit `c65fc0c` raised every tuning and validation
-   set and lowered Rāmāyaṇa 1.1–20 from 84.7% / 73.5% to 83.8% / 71.3% (roles / heads). Which rule
-   costs it was not examined, to keep those verses unseen. A fresh held-out set would let it be
-   looked at properly.
+2. **Generalisation.** Rules gain much more on the tuning sets than on fresh verses (round of
+   2026-12-03/04: heads +10 points on Rāmāyaṇa 1.41–79, +3.5 on the 80 held-out verses). Test every new rule
+   against verses annotated after it was written (the 120-verse tuning set served for this round; annotate
+   another batch with `scripts/annotate_tool.py` and `eval/review/claude/CONVENTIONS.md` for the next), and
+   check rules that have no gold on unseen corpus lines by hand, as the compound round did.
 3. **The translator.** Either train `scripts/train_translator.py` on the whole Itihāsa corpus (it
    saw 6,749 of about 75,000 verses; building the data takes about 5,000 verses an hour on CPU), or
    train the adapter variant on flan-t5-small (`scripts/train_translator_t5.py`, written, never

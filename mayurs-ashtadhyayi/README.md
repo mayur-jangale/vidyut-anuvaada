@@ -98,13 +98,11 @@ readings is meant is not decided by the rules; that is the next table.
 | Words proof-verified | 2949/3046 = 96.8% | 3017/3036 = 99.4% | 4646/4683 = 99.2% |
 | Verses with status `verified` | 123/200 = 61.5% | 182/200 = 91.0% | 268/300 = 89.3% |
 
-The development column is the code as it stands now (`eval/results/dev300b_r17.txt`; with the previous
-sentence rules, `dev300b_r15.txt`, full analysis read 3707/3912: three more words align now; the review
-fixes after the ablation, `dev300b_r16.txt` before them, changed the reading of one verse, Mahābhārata
-3254.27: one more word fully analysed, one fewer found). The two sealed
-runs were measured once, before the last sentence and English rules; they are not re-run, because a
-sealed verse is tested only once. On the development verses those later rules changed the reading of
-one verse for the worse (2 words of 4,735) and nothing else.
+The development column is the code as it stands now (`eval/results/dev300b_r18.txt`, after the
+sentence-structure and compound round of 2026-12-03/04; before it, `dev300b_r15.txt`, full analysis read
+3707/3912 and 267/300 verses were verified). The two sealed runs were measured once, before the sentence,
+compound and English rules of that round and the one before; they are not re-run, because a sealed verse is
+tested only once.
 
 Each sealed sample was drawn by `python scripts/sample_test.py --pool sealed_test --n 200 --label runN`
 and evaluated once (`eval/results/sealed_run1.txt`, `sealed_run2.txt`); the verses are logged in
@@ -151,55 +149,43 @@ scored separately because the corpus itself is not consistent about splitting le
 
 ### Sentence structure and compounds on verse (reference annotated by Claude, not human-verified)
 
-179 verses (Rāmāyaṇa Bāla 1.1–79 and 100 verses from other books) carry roles, heads, compound
-types, prose order and English written by Claude on top of the corpus's word split
-(`eval/review/claude/`). Rules were tuned on Rāmāyaṇa 1.41–79 and on 60 of the other verses. 40
-further verses (`dev_pool_061_100_V.json`) are a validation set: used only to accept or reject a
-finished rule, never read for writing one. Rāmāyaṇa 1.1–20 and a second annotation pass were kept
-out of tuning altogether.
+379 verses carry roles, heads, compound types, prose order and English written by Claude on top of the
+corpus's word split (`eval/review/claude/`; the conventions are written down in `CONVENTIONS.md`):
 
-| Measure | Rāmāyaṇa 1.41–79 (tuning) | 60 verses, other books (tuning) | 40 verses, other books (validation) |
-|---|---|---|---|
-| Role right, whole pipeline from raw text | 377/435 = 86.7% | 624/765 = 81.6% | 390/510 = 76.5% * |
-| Head right, whole pipeline | 353/435 = 81.1% | 556/765 = 72.7% | 306/510 = 60.0% * |
-| Role right when the corpus's split and grammar are given | 399/451 = 88.5% | 659/795 = 82.9% | 419/523 = 80.1% |
-| Head right when the corpus's split and grammar are given | 395/451 = 87.6% | 631/795 = 79.4% | 338/523 = 64.6% |
-| Compound type right when the split is given | 59/60 = 98.3% | 95/111 = 85.6% | 56/71 = 78.9% |
-| Agreement of two annotation passes with each other (roles / heads) | 98% / 99% | 89% / 87% | not annotated twice |
+- **Tuning** (rules are written from their errors): Rāmāyaṇa Bāla 1.41–79; 60 verses of 13 other books
+  (`dev_pool_001_060_A`); 120 more (`dev_pool_101_220_A`, annotated 2026-12-03).
+- **Validation** (used only to accept or reject a finished rule, by its aggregate lines): 40 verses
+  (`dev_pool_061_100_V`).
+- **Held out** (measured once at the end of a round, never read): Rāmāyaṇa 1.1–20, and 80 verses of nine
+  books (`dev_pool_221_300_H`, annotated 2026-12-03 before any rule of the round below was written).
 
-On Rāmāyaṇa 1.1–20, which no rule was tuned on: roles 181/216 = 83.8% and heads 154/216 = 71.3% for the
-whole pipeline (`--verses 1-20` of `ramayana_bala1_001_040_A.json`). Before the clause rules of the
-last round these read 182/215 = 84.7% and 158/215 = 73.5%: those rules raised every tuning and
-validation number and the everyday set, and lowered this held-out set by about one point on roles
-and two on heads. They were kept on the strength of the validation set; which of them costs the
-held-out links was not examined, so that these verses stay unseen.
+| Set | Roles, split given | Heads, split given | Roles, whole pipeline | Heads, whole pipeline | Compound type, split given |
+|---|---|---|---|---|---|
+| Rāmāyaṇa 1.41–79 (tuning) | 399/451 = 88.5% | 395/451 = 87.6% | 378/435 = 86.9% | 354/435 = 81.4% | 59/60 |
+| 60 verses, other books (tuning) | 659/795 = 82.9% | 631/795 = 79.4% | 624/765 = 81.6% | 557/765 = 72.8% | 98/111 |
+| 120 verses, other books (tuning) | 1367/1737 = 78.7% | 1162/1737 = 66.9% | 1274/1671 = 76.2% | 1069/1671 = 64.0% | 182/228 |
+| 40 verses (validation) | 417/523 = 79.7% | 337/523 = 64.4% | 390/510 = 76.5% | 306/510 = 60.0% | 57/71 |
+| 80 verses (held out) | 804/999 = 80.5% | 662/999 = 66.3% | 765/969 = 78.9% | 606/969 = 62.5% | 98/121 |
+| Rāmāyaṇa 1.1–20 (held out) | — | — | 186/216 = 86.1% | 161/216 = 74.5% | — |
 
-The role and head rows were re-taken after the sentence-structure round of 2026-12-03 (heads of agreeing
-groups, predicate against attribute, genitives and obliques, indeclinables, clause links) and the review
-fixes that closed it; the held-out Rāmāyaṇa 1.1–20 line above was not re-taken in that round. Every rule of
-the round was switched off one at a time on `dev_pool_101_220_A.json`, 120 further verses of other books
-annotated after the rules were written, and five rules that lost links there were taken out: a demonstrative
-pointing at the compound after it, a तद् standing apart heading its group, a participle passed over on the way
-to a genitive's owner, the तृतीया beside a क्त relabelled as its agent after the clause was built, and either
-verb of a two-clause half-verse as governor of an accusative. A sixth, placing lone qualifiers (an adjective,
-or a pronoun beside a noun) after the nouns among accusatives, was taken out and put back: its one loss there
-was a relative pronoun ranked as a qualifier, and a relative now counts as naming a thing. The review fixes
-added: an accusative left over beside the कर्म qualifies it; a lone neuter adjective left over is an adverb
-of the action; तथा before the last conjunct closes a coordination; the antecedent of a relative pronoun goes
-to the main verb; correlative adverbs (यत्र … तत्र) part a verbless clause in two; a rare name beside an
-agreeing adjective is the subject of a nominal clause. None of them loses a link on any tuning file with the
-split given (the counts are in the commit message). On
-`dev_pool_101_220_A.json` the code now reads, split given, roles 1364/1737 = 78.5% and heads 1160/1737 =
-66.8%; whole pipeline 1274/1671 = 76.2% and 1069/1671 = 64.0%. One rule that loses a head there was kept:
-the obliques of a copula go to its kṛt predicate, where the newer annotation attaches a locative to the
-copula and the older one (R50) to the kṛt.
+Before the round of 2026-12-03/04 (code of commit dddfb68) the same cells read, split given: Rāmāyaṇa 372 / 351,
+60 verses 612 / 538, 120 verses 1344 / 1083, validation 411 / 325, held-out 80 verses 796 / 627; whole pipeline:
+Rāmāyaṇa 353 / 323, 60 verses 586 / 480 (of 763), 120 verses 1256 / 1003 (of 1670), validation 384 / 302,
+held-out 80 verses 760 / 577, Rāmāyaṇa 1.1–20 181 / 154; compound types 59, 95, 162, 56, 89. The held-out
+sets moved less than the tuning sets: heads +3.5 points on the 80 held-out verses (split given) against
++10 on Rāmāyaṇa 1.41–79. Two annotation passes agree with each other on 98% / 99% of roles / heads
+(Rāmāyaṇa), 89% / 87% (older mixed set) and 98.0% / 97.2% (20 of the new verses, written to one guide).
 
-The validation column was taken once per mode at the end of the ablation, and once more with the split
-given after the review fixes (419/523 and 338/523; it read 417/523 and 337/523 before them). The
-whole-pipeline validation rows (*) are from the code before the review fixes and were not re-taken. The
-ablation was run on `dev_pool_101_220_A.json` only: whether any single clause-link part costs validation
-links on the final code was not measured: the validation set was not ablated rule by rule, to keep to the
-few runs it is allowed.
+The round added rules for the head of an agreeing group (a name over a common noun, a demonstrative before a
+compound, the subject of a passive verb: 3.4.69), predicate against attribute (the copula only without an
+upasarga; a passive शानच् expresses the कर्म), genitives and the oblique cases (2.3.16 datives, 2.3.41, 2.3.67),
+where indeclinables attach (by class: negation, connectives, postpositions 1.4.90, comparison by suffix), and
+links across clauses (coordinated objects, relatives and correlatives, absolutive chains, इति, the two
+objects of a causative and of ब्रू/वच्: 1.4.51–52). Every rule was switched off one at a time on the 120
+verses annotated after it was written; the rules that lost links there were taken out. The compound rules
+(बहुव्रीहि by a gender shift 2.2.24, upapada finals, numerals 2.1.51–52, द्वन्द्व of relations 2.2.29) were
+also checked on three samples of 3,000 unseen corpus lines each, with no gold types, every type change judged
+by hand: 235 of 243 right.
 
 `python eval/eval_roles.py --claude <file> [--gold-words]`, `python eval/eval_compounds.py --claude <file> [--gold-words]`.
 
@@ -212,18 +198,19 @@ change; supplied words are bracketed in the literal line).
 | Check | Result |
 |---|---|
 | 46 plain prose sentences: readable line equal to a hand-written one (articles ignored; the rules were tuned on these) | 45/46 |
-| 99 annotated verses, structure given (`eval/eval_english.py`, gold mode): chrF of the readable line against Claude's English | 41.7 (60 verses, other books), 44.7 (Rāmāyaṇa 1.41–79); 38.4 and 41.2 before the sentence-structure round of 2026-12-03. Whole pipeline (`--mode pipeline`): 40.4, 43.3, and 38.9 on the 120 verses of `dev_pool_101_220_A.json` |
+| Annotated verses, structure given (`eval/eval_english.py`, gold mode): chrF of the readable line against Claude's English | Rāmāyaṇa 1.41–79 44.7, 60 verses 41.7, 120 verses 40.6 (tuning); validation 39.4; held-out 80 verses 40.6. Before the English round of 2026-12-03: 41.2, 38.4, validation 37.1 |
+| The same, whole pipeline (`--mode pipeline`) | 43.2, 40.4, 39.0 (tuning); validation 38.8; held-out 80 verses 38.8 |
 
 Bhagavadgītā 1.46–47, checked by hand at the user's request (whole pipeline):
 
-- 1.46 — "If the Dhārtarāṣṭras, with weapon in hand, should kill me, without resistance and without weapon, in battle; it should be my greater safety."
+- 1.46 — "If the Dhārtarāṣṭras, with weapon in hand, should kill me, without resistance and without weapon, in battle; it would be my greater safety."
 - 1.47 — "Having said thus and released the bow with arrow, Arjuna, his mind agitated by grief, sat in battle in the chariot seat."
 
-Gītā 1.1 now reads "The Yuyutsus were assembled in the field of dharma in Kurukṣetra; O Sañjaya, what
-did my men and the Pāṇḍavas do?" (युयुत्सवः "eager to fight" is wrongly taken as a name), and सत्यमेव जयते
-"Truth conquers" (unverified: the middle voice of जि is labelled, not derived). Gītā 2.47 is still
-garbled ("Let your be authority ever not not be …"): four short clauses with two मा and an elided verb
-are beyond the clause rules.
+Gītā 1.1 now reads "Those eager to fight assembled in the field of dharma in Kurukṣetra; O Sañjaya, what did
+my men and the Pāṇḍavas do?", तमसो मा ज्योतिर्गमय "Send me to the light from darkness", and सत्यमेव जयते "Truth
+conquers" (unverified: the middle voice of जि is labelled, not derived). Gītā 1.13 and 2.47 are still
+garbled ("Conches are then drum, Gomukhas of drum not; …", "Let your be authority never not be …"): a list
+compound split wrongly, सहसा read as "by strength", and four short clauses with two मा and an elided verb.
 
 Both 1.46 and 1.47 are understandable and stiff. Before the last round of rules they read "If weapon-the hand
 Dhārtarāṣṭras should kill me, without resistance, without weapon in battle; …" and "Having said thus
