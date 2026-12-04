@@ -100,6 +100,25 @@ mayur html --verses 1-20 --out docs/index.html
 Do not edit files under `mayur/` while such a pass is running: each script starts a new process and
 would load the half-edited code.
 
+## Sentence round 3: where it stopped (2026-12-04, 12:15 IST)
+
+Four agents worked on the four largest groups of wrong links on the three tuning sets (914 wrong links:
+attribute heads and agreeing groups, predicate against attribute, particles, clause heads/genitives/the
+instrumental agent/vocatives). A fresh check set (`dev_pool_r3_check_C.json`) was annotated blind meanwhile.
+State at the stop:
+
+- **Agreeing groups** (`vakya_group.py`, commit fe1eabe on branch `worktree-wf_789e51f4-4d8-1`): check set,
+  split given, roles 1136 → 1149, heads 963 → 978; validation unchanged (417/337). REVIEW: see the merge note
+  below.
+- **Predicate** (`vakya_vidheya.py`, commit 8c8e802 on branch `worktree-wf_789e51f4-4d8-2`): check set roles
+  1136 → 1149, heads 963 → 981, but NOT merged: the review (`docs/review_round3_predicate.md`) found three
+  major regressions (an epithet before a demonstrative becomes the subject; the verse CONVENTIONS §4.3 cites,
+  R77, breaks; `सः महान् राजा आसीत्` loses its predicate). Fix those, then re-check on the check set.
+- **Particles** and **clause heads**: the agents were stopped at 12:05 before finishing; their uncommitted
+  edits are in `.claude/worktrees/wf_789e51f4-4d8-3` and `-4` (lost if the container is reclaimed). Start
+  these two groups again from the error lists (`eval_roles.py --matrix` on the three tuning files).
+- Held-out sets were not measured for round 3.
+
 ## What remains, in the order I would take it
 
 1. **Sentence structure on verse** (the main gap). `python eval/eval_roles.py --claude <A file>
