@@ -174,6 +174,8 @@ def _speech(*items):
              "कथा": ("कथा", False, [nom("कथा", "कथा", NOM, F)]),
              "गच्छति": ("गच्छति", False, [_v("गच्छति", "गम्")]),
              "श्रूयताम्": ("श्रूयताम्", False, [_v("श्रूयताम्", "श्रु", "लोट्", "कर्मणि")]),
+             "क्रियताम्": ("क्रियताम्", False, [_v("क्रियताम्", "कृ", "लोट्", "कर्मणि")]),
+             "यज्ञस्": ("यज्ञस्", False, [nom("यज्ञस्", "यज्ञ", NOM)]),
              "इति": ("इति", False, [Morph(form="इति", lemma="इति", kind="avyaya")])}
     return _resolve(hand([words[k] for k in items]))
 
@@ -199,6 +201,29 @@ def test_agent_named_in_the_half_verse_before_frees_the_nominative():
               ("श्रूयताम्", False, [_v("श्रूयताम्", "श्रु", "लोट्", "कर्मणि")])])
     r = _resolve(replace(r, words=[replace(w, line=int(k > 2)) for k, w in enumerate(r.words)]))
     assert _r(r, "गोपालस्") == ("कर्म", "श्रूयताम्")  # बालकस्, with no finite verb between, is the speaker
+
+
+def _two_lines(first, *rest):
+    """Half-verse one is ``first`` (hand-built items), half-verse two the words ``rest`` of _speech."""
+    second = [(w.form, w.in_compound, w.analyses) for w in _speech(*rest).words]
+    r = hand(first + second)
+    return _resolve(replace(r, words=[replace(w, line=int(k >= len(first))) for k, w in enumerate(r.words)]))
+
+
+def test_subject_of_an_earlier_kta_clause_is_not_the_speaker():
+    gatas = replace(nom("गतस्", "गम्", NOM, krt="क्त", stem="गत"), root="गम्")
+    r = _two_lines([("बालकस्", False, [nom("बालकस्", "बालक", NOM)]), ("वनम्", False, [nom("वनम्", "वन", ACC, N)]),
+                    ("गतस्", False, [gatas])], "उवाच", "गोपालस्", "श्रूयताम्")
+    assert _r(r, "गोपालस्") == ("कर्ता", "उवाच")  # बालकस् has its own predicate गतस्; गोपालस् is the speaker
+
+
+def test_subject_of_an_earlier_nominal_clause_is_not_the_speaker():
+    for pred in (replace(nom("दुःखिता", "दुःखित", NOM, F, krt="क्त", stem="दुःखित"), root="दुःख"),
+                 nom("सुन्दरी", "सुन्दर", NOM, F)):
+        r = _two_lines([("कन्या", False, [nom("कन्या", "कन्या", NOM, F)]), (pred.form, False, [pred])],
+                       "उवाच", "गोपालस्", "क्रियताम्", "यज्ञस्")
+        assert _r(r, "गोपालस्") == ("कर्ता", "उवाच"), pred.form  # "the girl (is) sad/fair. The cowherd said …"
+        assert _r(r, "यज्ञस्") == ("कर्म", "क्रियताम्")
 
 
 # can_be_subject: the सर्वनाम list in its pronominal sense only

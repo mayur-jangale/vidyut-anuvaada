@@ -261,11 +261,15 @@ def test_agent_of_a_kta_with_and_without_the_copula():
 
 
 def test_instrumental_of_a_kta_of_fearing_is_the_cause():
+    def clause(*copula):
+        return hand([("बालकस्", False, [nom("बालकस्", "बालक", NOM)]), ("भीतस्", False, [_kta("भीतस्", "भी")]),
+                     *copula, ("शब्देन", False, [nom("शब्देन", "शब्द", INS)])])
+    for r in (_resolve(clause()), _resolve(clause(("आसीत्", False, [_v("आसीत्", "अस्", "लङ्")])))):
+        assert _r(r, "शब्देन") == ("करण", "भीतस्")  # 1.4.25, 2.3.23: "afraid because of the noise"
     r = _resolve(hand([("सुग्रीवस्", False, [nom("सुग्रीवस्", "सुग्रीव", NOM)]),
-                       ("शङ्कितस्", False, [_kta("शङ्कितस्", "शङ्क्")]),
-                       ("आसीत्", False, [_v("आसीत्", "अस्", "लङ्")]),
-                       ("वीर्येण", False, [nom("वीर्येण", "वीर्य", INS, N)])]))
-    assert _r(r, "वीर्येण") == ("करण", "शङ्कितस्")  # 1.4.25: शङ्कित names the one who fears; the तृतीया is the cause
+                       ("वीर्येण", False, [nom("वीर्येण", "वीर्य", INS, N)]),
+                       ("शङ्कितस्", False, [_kta("शङ्कितस्", "शङ्क्")])]))
+    assert _r(r, "वीर्येण") == ("करण", "शङ्कितस्")  # the instrumental before the क्त, no copula
 
 
 def test_genitive_owning_the_next_genitive_is_no_conjunct():
@@ -284,6 +288,18 @@ def test_genitive_of_the_class_goes_to_the_word_of_selection_in_an_address():
                        ("धन्विनाम्", False, [nom("धन्विनाम्", "धन्विन्", GEN, vacana="बहुवचन")]),
                        ("वर", False, [nom("वर", "वर", "सम्बोधन")])]))
     assert _r(r, "धन्विनाम्")[1] == "वर"  # 2.3.41: "best of bowmen", not the pronoun before it
+
+
+def test_singular_genitive_or_compound_vocative_is_no_class_of_selection():
+    look = ("पश्य", False, [_v("पश्य", "दृश्", "लोट्", "मध्यमपुरुष")])
+    son = ("पुत्रम्", False, [nom("पुत्रम्", "पुत्र", ACC)])
+    r = _resolve(hand([("गुरोस्", False, [nom("गुरोस्", "गुरु", GEN)]),
+                       ("उत्तम", False, [nom("उत्तम", "उत्तम", "सम्बोधन")]), son, look]))
+    assert _r(r, "गुरोस्") == ("सम्बन्ध", "पुत्रम्")  # a singular genitive owns: "see the teacher's son, O best one"
+    r = _resolve(hand([("वणिजाम्", False, [nom("वणिजाम्", "वणिज्", GEN, vacana="बहुवचन")]),
+                       ("नर", True, [Morph(form="नर", lemma="नर", kind="stem", linga=M)]),
+                       ("श्रेष्ठ", False, [nom("श्रेष्ठ", "श्रेष्ठ", "सम्बोधन")]), son, look]))
+    assert _r(r, "वणिजाम्") == ("सम्बन्ध", "पुत्रम्")  # नर-श्रेष्ठ names its class (नर); "the merchants' son"
 
 
 def test_enclitic_with_an_agreeing_genitive_stays_genitive():

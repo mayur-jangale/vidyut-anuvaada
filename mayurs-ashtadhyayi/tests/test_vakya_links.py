@@ -93,6 +93,50 @@ def test_coordinated_accusative_of_a_verbless_half_verse_joins_a_verb_that_has_a
     assert _r(r, "मृगम्") == ("कर्म", "ददर्श")  # A च B च: the objects share the verb
 
 
+def test_two_accusatives_of_different_gender_closed_by_ca_are_both_objects():
+    for first, second in (("सीताम्", "लक्ष्मणम्"), ("लक्ष्मणम्", "सीताम्")):
+        items = {"सीताम्": nom("सीताम्", "सीता", ACC, F), "लक्ष्मणम्": nom("लक्ष्मणम्", "लक्ष्मण", ACC)}
+        r = _resolve(hand([("रामस्", False, [nom("रामस्", "राम", NOM)]),
+                           (first, False, [items[first]]), (second, False, [items[second]]),
+                           ("च", False, [avyaya("च")]),
+                           ("ददर्श", False, [verb("ददर्श", "दृश्")])]))
+        assert _r(r, first) == ("कर्म", "ददर्श")  # A B च: every conjunct takes the role of the coordination
+        assert _r(r, second) == ("कर्म", "ददर्श")
+
+
+def test_three_accusatives_of_three_genders_closed_by_ca_share_the_verb():
+    r = _resolve(hand([("सस्", False, [nom("सस्", "तद्", NOM)]),
+                       ("धनम्", False, [nom("धनम्", "धन", ACC, N)]),
+                       ("गाम्", False, [nom("गाम्", "गो", ACC, F)]),
+                       ("अश्वम्", False, [nom("अश्वम्", "अश्व", ACC)]),
+                       ("च", False, [avyaya("च")]),
+                       ("ददौ", False, [verb("ददौ", "दा")])]))
+    assert [_r(r, f) for f in ("धनम्", "गाम्", "अश्वम्")] == [("कर्म", "ददौ")] * 3
+
+
+def test_coordinated_accusatives_after_an_absolutive_with_its_own_object_go_to_the_verb():
+    r = _resolve(hand([("वनम्", False, [nom("वनम्", "वन", ACC, N)]),
+                       ("गत्वा", False, [_abs("गत्वा", "गम्")]),
+                       ("सीताम्", False, [nom("सीताम्", "सीता", ACC, F)]),
+                       ("लक्ष्मणम्", False, [nom("लक्ष्मणम्", "लक्ष्मण", ACC)]),
+                       ("च", False, [avyaya("च")]),
+                       ("ददर्श", False, [verb("ददर्श", "दृश्")])]))
+    assert _r(r, "वनम्") == ("कर्म", "गत्वा")
+    assert _r(r, "सीताम्") == ("कर्म", "ददर्श") and _r(r, "लक्ष्मणम्") == ("कर्म", "ददर्श")
+
+
+def test_conjuncts_each_before_a_verbal_of_its_own_keep_them():
+    r = _resolve(hand([("दृष्ट्वा", False, [_abs("दृष्ट्वा", "दृश्")]),
+                       ("वनम्", False, [nom("वनम्", "वन", ACC, N)]),
+                       ("नदीम्", False, [nom("नदीम्", "नदी", ACC, F)]),
+                       ("च", False, [avyaya("च")]),
+                       ("तीर्त्वा", False, [_abs("तीर्त्वा", "तॄ")]),
+                       ("च", False, [avyaya("च")]),
+                       ("ययौ", False, [verb("ययौ", "या")])]))
+    assert _r(r, "वनम्") == ("कर्म", "दृष्ट्वा")  # च joins the two absolutive clauses, not the two nouns
+    assert _r(r, "नदीम्") == ("कर्म", "तीर्त्वा")
+
+
 # vakya_link: relative clauses
 
 

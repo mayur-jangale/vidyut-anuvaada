@@ -118,6 +118,17 @@ def agent_expressed(m: Morph) -> bool:
     return not (m.linga == "नपुंसकलिङ्ग" and m.vacana == "एकवचन")
 
 
+def fearing(m: Morph) -> bool:
+    """A क्त of a root of fearing (1.4.25 भीत्रार्थानां भयहेतुः: भीत, त्रस्त, शङ्कित) agreeing with a subject names
+    the one who fears; a तृतीया beside it is the cause of the fear (2.3.23 हेतौ), labelled करण, not an agent. A
+    neuter singular may be भावे (तेन शङ्कितम्) and is left to the general rule."""
+    from mayur.karaka_rules import BHI_ARTHA
+
+    if m.krt != "क्त" or (m.root or "") not in BHI_ARTHA:
+        return False
+    return not (m.linga == "नपुंसकलिङ्ग" and m.vacana == "एकवचन")
+
+
 def _connective_head(words: list[Word], i: int, near: list[int], verbs: list[int], verbals: list[int]) -> list[int]:
     """ततः, अथ: the next event of the narrative is the main action, not an absolutive that precedes it
     (3.4.21 पूर्वकाले) nor a participle qualifying the agent. Main action: a finite verb of the half-verse;
@@ -130,11 +141,12 @@ def _connective_head(words: list[Word], i: int, near: list[int], verbs: list[int
     return finite or with_agent or ([_pick(later, words, i)] if later else near)
 
 
-def chain_absolutives(words: list[Word], notes: list[str]) -> None:
+def chain_absolutives(words_in: list[Word], notes: list[str]) -> list[Word]:
     """An absolutive left without a main action (no finite verb or kṛt predicate took it: the sentence goes on in
     the next verse) depends on the next absolutive or infinitive after it: क्त्वा names the earlier of two actions
     of one agent (3.4.21 समानकर्तृकयोः पूर्वकाले), and the later one here is that verbal: … इष्ट्वा … दत्त्वा. The
-    last of the chain keeps no head. In place."""
+    last of the chain keeps no head. Returns a new list."""
+    words = list(words_in)
     for i, w in enumerate(words):
         if w.head is not None or w.role != "पूर्वकालक्रिया" or w.morph is None:
             continue
@@ -143,26 +155,32 @@ def chain_absolutives(words: list[Word], notes: list[str]) -> None:
         if later:
             words[i] = replace(w, head=later[0])
             notes.append(f"{w.form}: earlier action of {words[later[0]].form} (3.4.21); no main verb in the text")
+    return words
 
 
 def _attach_orphans(words: list[Word], orphans: list[tuple[list[int], int]], verbs: list[int], has_karma: set[int],
-                    notes: list[str]) -> None:
+                    notes: list[str]) -> list[Word]:
     """Accusative phrases left without a governor in their clause: कर्म of a verb in another half-verse
     that still wants one (vakya_clause.wanting_object); a phrase joined by च/वा may also be a further कर्म of a
-    verb that has one (शमीकम् च … तान् च ददर्श: A च B च, the objects share the verb); else unlinked."""
+    verb that has one (शमीकम् च … तान् च ददर्श: A च B च, A B च, the objects share the verb); else unlinked.
+    Returns a new list (``has_karma`` is the caller's local set and grows)."""
+    from mayur.vakya_object import coordinated
+
+    out = list(words)
     for group, head in orphans:
-        verb = wanting_object(words, head, verbs, has_karma)
-        if verb is None and any(k + 1 < len(words) and words[k + 1].form in ("च", "वा") for k in group):
-            verb = wanting_object(words, head, verbs, set())
+        verb = wanting_object(out, head, verbs, has_karma)
+        if verb is None and coordinated(out, group):
+            verb = wanting_object(out, head, verbs, set())
         if verb is None:
-            notes.append(f"{words[head].form}: accusative with no verb left to govern it")
+            notes.append(f"{out[head].form}: accusative with no verb left to govern it")
         else:
             has_karma.add(verb)
-            notes.append(f"{words[head].form}: कर्म of {words[verb].form} in the other half-verse (1.4.49, 2.3.2)")
-        words[head] = replace(words[head], role="कर्म" if verb is not None else "", head=verb)
+            notes.append(f"{out[head].form}: कर्म of {out[verb].form} in the other half-verse (1.4.49, 2.3.2)")
+        out[head] = replace(out[head], role="कर्म" if verb is not None else "", head=verb)
         for j in group:
             if j != head:
-                words[j] = replace(words[j], role="विशेषण", head=head)
+                out[j] = replace(out[j], role="विशेषण", head=head)
+    return out
 
 
 QUOTE_PARTICLES = {"च", "वा", "एव", "अपि", "हि", "तु", "वै"}
@@ -182,12 +200,14 @@ def quoted_krt(words: list[Word], group: list[int]) -> Optional[int]:
     return preds[0] if len(preds) == 1 else None  # (several kṛt: a list of sentences, not one)
 
 
-def quote_clause(words: list[Word], group: list[int], pred: int, verbs: list[int], notes: list[str]) -> None:
-    """Links of a reported kṛt sentence (``quoted_krt``), in place: the kṛt is its predicate (क्रिया), attached
+def quote_clause(words_in: list[Word], group: list[int], pred: int, verbs: list[int],
+                 notes: list[str]) -> list[Word]:
+    """Links of a reported kṛt sentence (``quoted_krt``), a new list: the kṛt is its predicate (क्रिया), attached
     to the nearest finite verb; the noun it agrees with is its subject (कर्ता, which ``karaka_links`` turns into
     कर्म for a transitive क्त, 3.4.70); other words qualify that noun."""
     from mayur.vakya_nominal import can_be_subject
 
+    words = list(words_in)
     nouns = [k for k in group if k != pred and can_be_subject(words, k)]
     subject = _pick(nouns, words, pred) if nouns else None
     words[pred] = replace(words[pred], role="क्रिया", head=_pick(verbs, words, pred))
@@ -197,3 +217,4 @@ def quote_clause(words: list[Word], group: list[int], pred: int, verbs: list[int
                                head=pred if k == subject or subject is None else subject)
     notes.append(f"{words[pred].form} … इति: reported words, a sentence of their own with {words[pred].form} "
                  f"as predicate")
+    return words

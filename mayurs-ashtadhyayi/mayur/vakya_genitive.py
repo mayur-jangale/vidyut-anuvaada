@@ -54,16 +54,17 @@ def genitive_after(words: list[Word], g: int, group: list[int]) -> Optional[int]
 PRESENT_KTA_ROOTS = frozenset({"मन्", "इष्", "बुध्", "ज्ञा", "विद्", "पूज्", "पूजि", "अर्च्", "अर्चि"})  # (पूजि, अर्चि: चुरादि)
 
 
-def _passed_over(words: list[Word], j: int, over_verb: bool) -> bool:
+def _passed_over(words: list[Word], j: int, over_verb: bool, g: int) -> bool:
     """Words a genitive reaches across to its owner: particles, compound members (a compound is reached at
-    its final member), an address (it stands outside the clause, 2.3.47 / 8.1.19: नाघम् प्रजेश बालानाम्), with
+    its final member), an address (it stands outside the clause, 2.3.47 / 8.1.19: नाघम् प्रजेश बालानाम्; not
+    the word of selection of the genitive ``g``, see ``_address``), with
     ``over_verb`` a finite verb, and the words that do not own it (see attach_genitives): a pronoun (तस्य सा
     प्रिया, धनुषः अहम् अनृणः) and a participle qualifying a noun (अस्य सम्भूतं नेत्रम्): 2.3.69 denies such a kṛt
     the genitive of its agent and object (2.3.65), and the owner the reference sets give is the noun. Not a क्त
     of present sense (3.2.188), which takes the genitive of its agent (2.3.67: राज्ञां पूजितः ब्राह्मणः)."""
     w = words[j]
     m = w.morph
-    return m.kind == "avyaya" or (over_verb and is_finite(m)) or w.in_compound or _address(m) \
+    return m.kind == "avyaya" or (over_verb and is_finite(m)) or w.in_compound or _address(words, j, g) \
         or m.lemma in PRONOUNS or (m.krt in NO_GENITIVE and w.role in ("विशेषण", "विधेय") and w.head is not None
                                    and words[w.head].morph is not None and words[w.head].morph.kind == "subanta"
                                    and not (m.krt == "क्त" and (m.root or "") in PRESENT_KTA_ROOTS))
@@ -74,9 +75,22 @@ def _passed_over(words: list[Word], j: int, over_verb: bool) -> bool:
 SELECTION = frozenset({"वर", "श्रेष्ठ", "उत्तम", "सत्तम", "प्रवर", "वरिष्ठ", "श्रेष्ठतम", "अग्र्य"})
 
 
-def _address(m) -> bool:
-    """A vocative that stands outside the clause (passed over by a genitive), not one of SELECTION."""
-    return m.vibhakti == SAMBODHANA and m.lemma not in SELECTION and (m.stem or m.lemma) not in SELECTION
+def _address(words: list[Word], j: int, g: int) -> bool:
+    """Word ``j`` is a vocative that stands outside the clause, which the genitive ``g`` passes over; not when
+    ``j`` is the word of selection of ``g`` (``_selects``)."""
+    return words[j].morph.vibhakti == SAMBODHANA and not _selects(words, j, g)
+
+
+def _selects(words: list[Word], j: int, g: int) -> bool:
+    """2.3.41 यतश्च निर्धारणम्: the vocative ``j`` singles one out of the class that the genitive ``g`` names
+    (शिल्पवताम् वर). The class is a group (the Kāśikā: समुदायादेकदेशस्य पृथक्करणं निर्धारणम्), so ``g`` is plural; a
+    singular genitive beside the vocative is taken as an owner (तस्य … पुत्रम्: a choice). And ``j`` is a word of
+    SELECTION standing by itself: at the end of a compound (राज-श्रेष्ठ, नृप-उत्तम) the compound names its class
+    already, and a genitive beside it is no class."""
+    m = words[j].morph
+    return m.vibhakti == SAMBODHANA and bool({m.lemma, m.stem or m.lemma} & SELECTION) \
+        and not (j > 0 and words[j - 1].in_compound) and words[g].morph is not None \
+        and words[g].morph.vacana == "बहुवचन"
 
 
 def _adjacent_nominal(words: list[Word], g: int, over_verb: bool = False,
@@ -89,7 +103,7 @@ def _adjacent_nominal(words: list[Word], g: int, over_verb: bool = False,
         j = (last if step == 1 else first) + step
         crossed = False
         while 0 <= j < len(words) and words[j].line == words[g].line and words[j].morph is not None \
-                and _passed_over(words, j, over_verb):
+                and _passed_over(words, j, over_verb, g):
             crossed = crossed or is_finite(words[j].morph)
             j += step
         if crossed and step == 1 and 0 <= j < len(words) and words[j].morph is not None \
@@ -98,7 +112,7 @@ def _adjacent_nominal(words: list[Word], g: int, over_verb: bool = False,
         # (कालः गच्छति धीमताम्: with nothing after it, a verse-final genitive reaches back over the verb)
         if 0 <= j < len(words) and words[j].line == words[g].line and not words[j].in_compound \
                 and words[j].morph is not None and words[j].morph.kind == "subanta" \
-                and words[j].morph.vibhakti != SHASHTHI and not _address(words[j].morph):
+                and words[j].morph.vibhakti != SHASHTHI and not _address(words, j, g):
             return j
     return None
 
@@ -173,14 +187,16 @@ def _as_dative(word: Word, verb: int) -> Word:
     return replace(word, analyses=analyses, chosen=k, role="सम्प्रदान", head=verb, proof=None)
 
 
-def attach_genitives(words: list[Word], genitives: list[list[int]], verb_of: Callable[[int], Optional[int]]) -> None:
+def attach_genitives(words_in: list[Word], genitives: list[list[int]],
+                     verb_of: Callable[[int], Optional[int]]) -> list[Word]:
     """Each genitive phrase: सम्बन्ध of the adjacent nominal (2.3.50), else an argument of its clause's verb
-    (``verb_of``); in place, like its caller vakya.assign_roles. Taken over by a genitive's owner: a pronoun
+    (``verb_of``); returns a new list. Taken over by a genitive's owner: a pronoun
     (it stands for one already named: the speaker, the one addressed, one pointed at) and a participle
     qualifying a noun (2.3.69 न लोकाव्ययनिष्ठाखलर्थतृनाम् denies it a genitive): the reference sets never give
     a genitive either as owner."""
     from mayur import vakya
 
+    words = list(words_in)
     for group in _apart(words, genitives):
         head = max(group, key=lambda i: vakya._head_priority(words, i, []))
         verb = verb_of(head)
@@ -204,6 +220,7 @@ def attach_genitives(words: list[Word], genitives: list[list[int]], verb_of: Cal
         b = joined_genitive(words, a)
         if b is not None and words[a].head != b:
             words[a] = replace(words[a], head=words[b].head)
+    return words
 
 
 CONJUNCTION = {"च", "वा"}

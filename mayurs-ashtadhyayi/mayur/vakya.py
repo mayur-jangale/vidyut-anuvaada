@@ -299,7 +299,7 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
         verb, sub_role, role = None, "विशेषण", ""
         conjuncts = _conjuncts(words, group, head)
         if case == PRATHAMA and quoted_krt(words, group) is not None:  # दृष्टा सीता इति (vakya_clause)
-            quote_clause(words, group, quoted_krt(words, group), verbs, notes)
+            words = quote_clause(words, group, quoted_krt(words, group), verbs, notes)
             continue
         if case == PRATHAMA:
             agreeing = [v for v in rverbs if karta_agrees(words[head].morph, words[v].morph)
@@ -380,7 +380,8 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
             verb = kta if kta is not None else near if near is not None else _pick(rverbs, words, head)
             passive = verb is not None and (kta is not None or words[verb].morph.prayoga in ("कर्मणि", "भावे"))
             furnished = kta is not None and ((words[kta].morph.stem or words[kta].form).startswith(FURNISHED)
-                                             or agent_expressed(words[kta].morph))  # 3.4.72: समागतः कर्तरि
+                                             or agent_expressed(words[kta].morph)  # 3.4.72: समागतः कर्तरि
+                                             or fearing(words[kta].morph))  # 1.4.25, 2.3.23: वीर्येण शङ्कितः
             role = "कर्ता" if passive and not furnished else "करण"  # मुदा युक्तास्: joy is no agent
         elif case == SAMBODHANA:
             role, verb = "सम्बोधन", _pick(rverbs or verbs, words, head)
@@ -405,17 +406,17 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
         if conjuncts and role:
             notes.append(f"{words[head].form} and {', '.join(words[j].form for j in conjuncts)}: joined by च/वा, "
                          f"the same {role}")
-    place_all(words, objects, has_karma, orphans, notes)
-    _attach_orphans(words, orphans, verbs, has_karma, notes)
-    attach_genitives(words, genitives, lambda h: _pick(in_region[region[words[h].line]] or verbs, words, h))
+    words, has_karma, orphans = place_all(words, objects, has_karma, orphans, notes)
+    words = _attach_orphans(words, orphans, verbs, has_karma, notes)
+    words = attach_genitives(words, genitives, lambda h: _pick(in_region[region[words[h].line]] or verbs, words, h))
     for i, w in enumerate(words):
         if w.morph is not None and w.morph.kind == "avyaya" and not w.role:
             _set(words, i, "अव्यय", _particle_head(words, i, verbs, verbals, region))
     words = pronoun_subject_of_copula(words, notes)
     _attach_verbless(words, region, in_region, notes)
-    oblique_governors(words, notes)  # vakya_oblique
-    postposition_objects(words, notes)  # वालिवधम् प्रति: the accusative of a कर्मप्रवचनीय (vakya_avyaya)
-    chain_absolutives(words, notes)
+    words = oblique_governors(words, notes)  # vakya_oblique
+    words = postposition_objects(words, notes)  # वालिवधम् प्रति: the accusative of a कर्मप्रवचनीय (vakya_avyaya)
+    words = chain_absolutives(words, notes)
     from mayur.vakya_personal import qualify_personal
 
     qualify_personal(words, _QUALIFYING, notes)
@@ -430,7 +431,7 @@ def assign_roles(words_in: list[Word], qualifying: frozenset = frozenset()) -> t
 
 from mayur.vakya_nominal import _attach_verbless, _determiner, can_be_subject  # noqa: E402,F401
 from mayur.vakya_clause import (_attach_orphans, agent_expressed, chain_absolutives,  # noqa: E402
-                                kta_near, line_predicate, quote_clause, quoted_krt)
+                                fearing, kta_near, line_predicate, quote_clause, quoted_krt)
 from mayur.vakya_genitive import _adjacent_nominal, attach_genitives, enclitic_owner, genitive_after  # noqa: E402,F401
 from mayur.vakya_oblique import nearer_verbal, oblique_governors  # noqa: E402
 from mayur.vakya_head import following, head_bonus, pointer_stays, substantive  # noqa: E402

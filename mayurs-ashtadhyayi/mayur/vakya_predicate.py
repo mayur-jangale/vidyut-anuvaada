@@ -70,16 +70,31 @@ def _names(words: list[Word], j: int) -> bool:
 def _other_agent(words: list[Word], i: int, prev: int) -> bool:
     """A nominative besides ``i``, not of its phrase, that names the agent of ``prev``: before ``prev`` in its
     clause, also in an earlier half-verse when no finite verb stands between (… यदुकुलोद्वहः । आमन्त्र्य दारुकं
-    प्राह), or between ``prev`` and ``i``."""
+    प्राह) and that half-verse says nothing of it (``_own_predicate``), or between ``prev`` and ``i``."""
     vm, m = words[prev].morph, words[i].morph
     for j in range(len(words)):
         if j == i or not _names(words, j) or not karta_agrees(words[j].morph, vm):
             continue
-        if j < prev and not any(is_finite(words[k].morph) for k in range(j + 1, prev)):
+        if j < prev and not any(is_finite(words[k].morph) for k in range(j + 1, prev)) \
+                and (words[j].line == words[prev].line or not _own_predicate(words, j)):
             return True
         if prev < j < i and not agrees(words[j].morph, m):
             return True
     return False
+
+
+def _own_predicate(words: list[Word], j: int) -> bool:
+    """The verbless half-verse of the nominative ``j`` is a clause of its own about it: it holds a kṛt predicate
+    (vakya_clause.line_predicate: रामः वनम् गतः) or an adjective agreeing with ``j`` (सीता सुन्दरी: with the copula
+    understood, 2.3.46). Then ``j`` is the subject of that clause, not the agent of a later verb."""
+    from mayur.shabdabodha import lemma_class
+    from mayur.vakya_clause import line_predicate
+
+    if line_predicate(words, j) is not None:
+        return True
+    return any(k != j and words[k].line == words[j].line and _free_nominative(words, k)
+               and agrees(words[k].morph, words[j].morph) and lemma_class(words[k].morph.lemma) == "adjective"
+               and words[k].morph.lemma not in PRONOUNS for k in range(len(words)))
 
 
 def _free_nominative(words: list[Word], i: int) -> bool:

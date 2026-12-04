@@ -12,8 +12,9 @@
    Not with the क्त of a root of motion or an intransitive root, which may express the agent itself (3.4.72
    गत्यर्थाकर्मक…: कर्मणा तुष्टम्, सुग्रीवेण समागतः), nor with a क्त of being furnished or parted (युक्त, हीन:
    vakya.FURNISHED), whose तृतीया is the means, nor with a क्त of a root of fearing (1.4.25 भीत्रार्थानाम्: शङ्कित
-   'apprehensive', भीत 'afraid' name the one who fears), whose तृतीया is the cause (2.3.23 हेतौ). It is run
-   again after step 4, so a क्त takes its agent alike with and without the copula.
+   'apprehensive', भीत 'afraid' name the one who fears), whose तृतीया is the cause (2.3.23 हेतौ;
+   vakya_clause.fearing, which vakya.assign_roles applies as well). It is run again after step 4, so a क्त takes
+   its agent alike with and without the copula.
 4. ``copula_obliques``: सुग्रीवः शङ्कितः आसीत् … राघवे — with अस् / भू as copula and a कृत् predicate the action
    is the कृत्'s (शङ्क्); the copula states only being (सत्ता), so the oblique कारक of the clause are the कृत्'s.
 5. ``salutation``: नमस्, स्वस्ति … (2.3.16) with a dative अस्मद् / युष्मद् in its half-verse — see that function.
@@ -38,14 +39,14 @@ OWN_KARAKA_KRT = {"क्त्वा", "ल्यप्", "तुमुन्",
 PERSONAL = {"अस्मद्", "युष्मद्"}
 
 
-def oblique_governors(words: list[Word], notes: list[str]) -> None:
-    """The steps of the module doc, in order (in place)."""
-    own_line_verbal(words, notes)
-    attach_unlinked(words, notes)
-    kta_agents(words, notes)
-    copula_obliques(words, notes)
-    kta_agents(words, notes)  # (again: the obliques the copula handed to its क्त predicate)
-    salutation(words, notes)
+def oblique_governors(words: list[Word], notes: list[str]) -> list[Word]:
+    """The steps of the module doc, in order; each returns a new list."""
+    words = own_line_verbal(words, notes)
+    words = attach_unlinked(words, notes)
+    words = kta_agents(words, notes)
+    words = copula_obliques(words, notes)
+    words = kta_agents(words, notes)  # (again: the obliques the copula handed to its क्त predicate)
+    return salutation(words, notes)
 
 
 def nearer_verbal(words: list[Word], i: int, near: Optional[int], kta: Optional[int]) -> bool:
@@ -55,11 +56,12 @@ def nearer_verbal(words: list[Word], i: int, near: Optional[int], kta: Optional[
     return kta is not None and near is not None and words[near].line == words[i].line and abs(near - i) < abs(kta - i)
 
 
-def own_line_verbal(words: list[Word], notes: list[str]) -> None:
+def own_line_verbal(words_in: list[Word], notes: list[str]) -> list[Word]:
     """सुग्रीवाय च तत्सर्वं शंसन्: an oblique कारक followed in its half-verse by a verbal form of its own goes to
     the nearest such form, when the governor it has is no finite verb: the predicate of a verbless clause or a
     form of another half-verse (a finite verb keeps its कारक). Only a form after the word counts (कुक्कुटेन
-    आगत्य … शरीरे … कृतः: the कारक stands before its governor, the order of prose). In place."""
+    आगत्य … शरीरे … कृतः: the कारक stands before its governor, the order of prose). Returns a new list."""
+    words = list(words_in)
     for i, w in enumerate(words):
         h = w.head
         if w.role not in OBLIQUE_KARAKA or h is None or w.in_compound or words[h].morph is None:
@@ -71,10 +73,12 @@ def own_line_verbal(words: list[Word], notes: list[str]) -> None:
                 and not is_finite(words[h].morph):
             words[i] = replace(w, head=v)
             notes.append(f"{w.form}: {w.role} of {words[v].form}, the nearest verbal form of its half-verse")
+    return words
 
 
-def attach_unlinked(words: list[Word], notes: list[str]) -> None:
-    """Oblique कारक with no governor: the nearest verbal form of the verse (1.4.23; in place)."""
+def attach_unlinked(words_in: list[Word], notes: list[str]) -> list[Word]:
+    """Oblique कारक with no governor: the nearest verbal form of the verse (1.4.23); a new list."""
+    words = list(words_in)
     verbals = [j for j, w in enumerate(words) if not w.in_compound and w.morph is not None and w.role in VERBAL_ROLES
                and (is_finite(w.morph) or w.morph.krt is not None)]
     for i, w in enumerate(words):
@@ -83,24 +87,28 @@ def attach_unlinked(words: list[Word], notes: list[str]) -> None:
         v = min(verbals, key=lambda j: (abs(j - i), j < i))
         words[i] = replace(w, head=v)
         notes.append(f"{w.form}: {w.role} of {words[v].form}, the nearest action of the verse (1.4.23 कारके)")
+    return words
 
 
-def kta_agents(words: list[Word], notes: list[str]) -> None:
-    """A तृतीया governed by a क्त is its agent (2.3.18, 3.4.70), save the exceptions of the module doc."""
-    from mayur.karaka_rules import BHI_ARTHA, GATI_AKARMAKA
+def kta_agents(words_in: list[Word], notes: list[str]) -> list[Word]:
+    """A तृतीया governed by a क्त is its agent (2.3.18, 3.4.70), save the exceptions of the module doc; a new
+    list."""
+    from mayur.karaka_rules import GATI_AKARMAKA
     from mayur.vakya import FURNISHED
-    from mayur.vakya_clause import AKARMAKA
+    from mayur.vakya_clause import AKARMAKA, fearing
 
+    words = list(words_in)
     for i, w in enumerate(words):
         h = w.head
         if w.role != "करण" or h is None or w.in_compound or w.morph is None or w.morph.vibhakti != "तृतीया":
             continue
         m = words[h].morph
-        if m is None or m.kind != "subanta" or m.krt != "क्त" or (m.root or "") in GATI_AKARMAKA | AKARMAKA | BHI_ARTHA \
-                or (m.stem or words[h].form).startswith(FURNISHED):
+        if m is None or m.kind != "subanta" or m.krt != "क्त" or (m.root or "") in GATI_AKARMAKA | AKARMAKA \
+                or fearing(m) or (m.stem or words[h].form).startswith(FURNISHED):
             continue
         words[i] = replace(w, role="कर्ता")
         notes.append(f"{w.form}: कर्ता of the क्त {words[h].form}, which expresses the कर्म (3.4.70, 2.3.18)")
+    return words
 
 
 def _krt_predicate(words: list[Word], v: int) -> Optional[int]:
@@ -112,8 +120,9 @@ def _krt_predicate(words: list[Word], v: int) -> Optional[int]:
     return min(preds, key=lambda p: abs(p - v)) if preds else None
 
 
-def copula_obliques(words: list[Word], notes: list[str]) -> None:
-    """शङ्कितः आसीत् … राघवे: the oblique कारक of a copula with a कृत् predicate go to the कृत् (in place)."""
+def copula_obliques(words_in: list[Word], notes: list[str]) -> list[Word]:
+    """शङ्कितः आसीत् … राघवे: the oblique कारक of a copula with a कृत् predicate go to the कृत् (a new list)."""
+    words = list(words_in)
     for v, w in enumerate(words):
         if w.role != "क्रिया" or not is_finite(w.morph) or (w.morph.root or "") not in COPULA:
             continue
@@ -124,9 +133,10 @@ def copula_obliques(words: list[Word], notes: list[str]) -> None:
             if o.head == v and o.role in OBLIQUE_KARAKA:
                 words[i] = replace(o, head=p)
                 notes.append(f"{o.form}: {o.role} of {words[p].form}, the action; {w.form} is the copula")
+    return words
 
 
-def salutation(words: list[Word], notes: list[str]) -> None:
+def salutation(words_in: list[Word], notes: list[str]) -> list[Word]:
     """तुभ्यं सर्वात्मने नमः: with नमस्, स्वस्ति … (2.3.16) the one saluted is one person; when a dative अस्मद् /
     युष्मद् names him, it is the सम्प्रदान of the salutation (karaka.UPAPADA_ROLE) and the other datives of its
     number in its clause are his epithets (समानाधिकरण: विशेषण of the pronoun, which has no gender of its own).
@@ -134,13 +144,14 @@ def salutation(words: list[Word], notes: list[str]) -> None:
     महते … । … तुभ्यं सर्वात्मने नमः), not a half-verse with a verb of its own. Only datives not yet linked
     elsewhere (no head, or the salutation or the pronoun as head) are taken, and not a verbal noun, whose dative
     is the purpose (जगतः रक्षणाय: तादर्थ्य). The reading of the datives as one person follows the reference sets'
-    convention. In place."""
+    convention. Returns a new list."""
+    words = list(words_in)
     said = [k for k, w in enumerate(words) if not w.in_compound and w.morph is not None
             and {w.morph.lemma, w.form, w.morph.stem} & SALUTATION]
     pron = [k for k, w in enumerate(words) if not w.in_compound and w.morph is not None and w.morph.lemma in PERSONAL
             and w.morph.vibhakti == "चतुर्थी"]
     if not said or len(pron) != 1:
-        return
+        return words
     p = pron[0]
     s = min(said, key=lambda k: abs(k - p))
     words[p] = replace(words[p], role="सम्प्रदान", head=s)
@@ -152,6 +163,7 @@ def salutation(words: list[Word], notes: list[str]) -> None:
         if words[j].head in (None, s, p) or words[j].head in datives:
             words[j] = replace(words[j], role="विशेषण", head=p)
             notes.append(f"{words[j].form}: epithet of {words[p].form}, the one saluted (2.3.16)")
+    return words
 
 
 def _clause_lines(words: list[Word], line: int) -> set[int]:

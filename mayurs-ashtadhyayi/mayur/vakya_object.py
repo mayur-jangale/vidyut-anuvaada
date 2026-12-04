@@ -20,8 +20,12 @@ Phrases are placed in four tiers, each with the verbals the earlier ones left fr
    adverbially, so it never takes a verbal from a noun (a pronoun standing alone, तान् आदाय, names what it
    refers to and is placed with the nouns);
 3. a noun of time or distance (2.3.5 कालाध्वनोरत्यन्तसंयोगे: दशयोजनम्), an accusative of extent, not a कर्म.
-A phrase left over is handled as before: a further कर्म of the nearest verbal when it is joined by च/वा or
-the verbal is द्विकर्मक (1.4.51), else an orphan that a verb of another half-verse may take
+Phrases joined by च/वा (A B च, A च B च) are one coordination, whatever the gender of each (which keeps them
+apart as agreement groups): a conjunct left without a governor takes the role and the governor of its conjunct
+(रामः सीताम् लक्ष्मणम् च ददर्श: both are the कर्म of ददर्श). Where each conjunct found a verbal of its own, both
+links stand (निवेदयित्वा अभिज्ञानम् प्रवृत्तिम् च निवेद्य च: च joins the two absolutive clauses). A phrase left
+over is handled as before: a further कर्म of the nearest verbal when it is joined by च/वा (then its conjuncts
+with it) or the verbal is द्विकर्मक (1.4.51), else an orphan that a verb of another half-verse may take
 (``vakya_clause.wanting_object``).
 """
 
@@ -150,9 +154,58 @@ def _beside_noun(words: list[Word], i: int) -> bool:
     return False
 
 
-def _fallback(words: list[Word], phrase: Phrase) -> Optional[int]:
-    """A phrase with no free verbal: a further कर्म of the nearest one when joined by च/वा (A च B च) or when
-    that verbal is द्विकर्मक (1.4.51 अकथितं च), else None (an orphan)."""
+CONJUNCTION = ("च", "वा")
+
+
+def _accusative_noun(w: Word) -> bool:
+    m = w.morph
+    return m is not None and m.kind == "subanta" and m.vibhakti == "द्वितीया" and not m.krt
+
+
+def coordinated(words: list[Word], group: list[int]) -> bool:
+    """The phrase is a conjunct of a च/वा coordination: च/वा follows a word of it (A च B च), or follows a run of
+    accusative words right after it in its half-verse, compound members included (A B च: सीताम् लक्ष्मणम् च)."""
+    if any(k + 1 < len(words) and words[k + 1].form in CONJUNCTION for k in group):
+        return True
+    last = max(group)
+    j = last + 1
+    while j < len(words) and words[j].line == words[last].line and (words[j].in_compound
+                                                                     or _accusative_noun(words[j])):
+        j += 1
+    return j < len(words) and words[j].line == words[last].line and words[j].form in CONJUNCTION
+
+
+def _adjacent(words: list[Word], a: list[int], b: list[int]) -> bool:
+    """Phrase ``b`` follows ``a`` in its half-verse with only compound members or च/वा between."""
+    lo, hi = max(a), min(b)
+    return lo < hi and words[lo].line == words[hi].line and all(
+        words[j].in_compound or words[j].form in CONJUNCTION for j in range(lo + 1, hi))
+
+
+def _units(words: list[Word], phrases: list[Phrase]) -> list[list[int]]:
+    """Phrases (indices) of one coordination: a run of adjacent phrases that name things (tiers 0 and 1, see
+    ``_tier``) whose last one is followed by च/वा (A B च, A च B च); every other phrase stands alone. In text
+    order."""
+    order = sorted(range(len(phrases)), key=lambda k: min(phrases[k][0]))
+    units: list[list[int]] = []
+    for k in order:
+        run = units[-1] if units else []
+        if run and _tier(words, phrases[k]) <= 1 and _tier(words, phrases[run[-1]]) <= 1 \
+                and _adjacent(words, phrases[run[-1]][0], phrases[k][0]):
+            units[-1] = run + [k]
+        else:
+            units.append([k])
+    out: list[list[int]] = []
+    for run in units:
+        last = phrases[run[-1]][0]
+        closed = max(last) + 1 < len(words) and words[max(last) + 1].form in CONJUNCTION
+        out += [run] if len(run) > 1 and closed else [[k] for k in run]
+    return out
+
+
+def _fallback(words: list[Word], phrase: Phrase, joined: bool) -> Optional[int]:
+    """A phrase with no free verbal: a further कर्म of the nearest one when joined by च/वा (``joined``: A च B च)
+    or when that verbal is द्विकर्मक (1.4.51 अकथितं च), else None (an orphan)."""
     from mayur.anvaya import pick
     from mayur.karaka_rules import DVIKARMAKA
 
@@ -160,40 +213,70 @@ def _fallback(words: list[Word], phrase: Phrase) -> Optional[int]:
     if not govs:
         return None
     near = pick(govs, words, head)
-    coordinated = any(k + 1 < len(words) and words[k + 1].form in ("च", "वा") for k in group)
-    return near if coordinated or words[near].morph.root in DVIKARMAKA else None
+    return near if joined or coordinated(words, group) or words[near].morph.root in DVIKARMAKA else None
 
 
-def _link(words: list[Word], phrase: Phrase, verb: int, notes: list[str]) -> None:
+def _link(words: list[Word], phrase: Phrase, verb: int, notes: list[str]) -> list[Word]:
+    """The phrase as कर्म of ``verb``: a new list."""
     group, head, _, conjuncts = phrase
-    words[head] = replace(words[head], role="कर्म", head=verb)
+    out = list(words)
+    out[head] = replace(out[head], role="कर्म", head=verb)
     for j in group:  # रामम् लक्ष्मणम् च: a conjunct shares the governor; other members qualify the head
         if j != head:
-            words[j] = replace(words[j], role="कर्म", head=verb) if j in conjuncts else \
-                replace(words[j], role="विशेषण", head=head)
+            out[j] = replace(out[j], role="कर्म", head=verb) if j in conjuncts else \
+                replace(out[j], role="विशेषण", head=head)
     if conjuncts:
-        notes.append(f"{words[head].form} and {', '.join(words[j].form for j in conjuncts)}: joined by च/वा, "
+        notes.append(f"{out[head].form} and {', '.join(out[j].form for j in conjuncts)}: joined by च/वा, "
                      f"the same कर्म")
+    return out
+
+
+def _choose(words: list[Word], phrases: list[Phrase], taken: set[int]) -> list[Optional[int]]:
+    """The governor of each phrase, tier by tier (``_tier``), each with the verbals earlier tiers left free;
+    ``taken`` (a local set) grows."""
+    chosen: list[Optional[int]] = [None] * len(phrases)
+    for level in range(4):
+        tier = [k for k, p in enumerate(phrases) if _tier(words, p) == level]
+        got = place_objects(words, [phrases[k][1] for k in tier], [[g for g in phrases[k][2] if g not in taken]
+                                                                   for k in tier])
+        for k, g in zip(tier, got):
+            chosen[k] = g
+        taken.update(g for g in got if g is not None)
+    return chosen
+
+
+def _unit_verbs(words: list[Word], phrases: list[Phrase], unit: list[int], chosen: list[Optional[int]],
+                taken: set[int], notes: list[str]) -> list[Optional[int]]:
+    """The governor of each conjunct of ``unit``: its own; else that of its nearest conjunct that has one; with
+    none placed, a further governor of the last conjunct (``_fallback``) for all."""
+    placed = [k for k in unit if chosen[k] is not None]
+    if placed:
+        return [chosen[k] if chosen[k] is not None else
+                chosen[min(placed, key=lambda p: abs(phrases[p][1] - phrases[k][1]))] for k in unit]
+    rep = phrases[unit[-1]]
+    verb = _fallback(words, rep, len(unit) > 1)
+    if verb is not None:
+        notes.append(f"{words[rep[1]].form}: further कर्म of {words[verb].form} (choice: nearest governor)")
+        taken.add(verb)
+    return [verb] * len(unit)
 
 
 def place_all(words: list[Word], phrases: list[Phrase], has_karma: set[int], orphans: list[tuple[list[int], int]],
-              notes: list[str]) -> None:
-    """Link every accusative phrase to its governor (in place; see module doc). Governors already holding a
-    कर्म (``has_karma``) are not free; those taken here are added to it. Unplaced phrases go to ``orphans``."""
-    chosen: list[Optional[int]] = [None] * len(phrases)
-    for level in range(4):  # see _tier
-        tier = [k for k, p in enumerate(phrases) if _tier(words, p) == level]
-        got = place_objects(words, [phrases[k][1] for k in tier],
-                            [[g for g in phrases[k][2] if g not in has_karma] for k in tier])
-        for k, g in zip(tier, got):
-            chosen[k] = g
-        has_karma.update(g for g in got if g is not None)
-    for phrase, verb in zip(phrases, chosen):
-        if verb is None:
-            verb = _fallback(words, phrase)
+              notes: list[str]) -> tuple[list[Word], set[int], list[tuple[list[int], int]]]:
+    """Link every accusative phrase to its governor (see module doc). Governors already holding a कर्म
+    (``has_karma``) are not free. Returns the new words, the governors holding a कर्म after it, and the
+    orphans (``orphans`` and the phrases left unplaced here)."""
+    taken, left = set(has_karma), list(orphans)
+    chosen = _choose(words, phrases, taken)
+    out = list(words)
+    for unit in _units(words, phrases):
+        verbs = _unit_verbs(out, phrases, unit, chosen, taken, notes)
+        for k, verb in zip(unit, verbs):
             if verb is None:
-                orphans.append((phrase[0], phrase[1]))
-                continue
-            notes.append(f"{words[phrase[1]].form}: further कर्म of {words[verb].form} (choice: nearest governor)")
-            has_karma.add(verb)
-        _link(words, phrase, verb, notes)
+                left.append((phrases[k][0], phrases[k][1]))
+            else:
+                out = _link(out, phrases[k], verb, notes)
+        if len(unit) > 1 and any(chosen[k] is None and v is not None for k, v in zip(unit, verbs)):
+            notes.append(f"{', '.join(out[phrases[k][1]].form for k in unit)}: joined by च/वा, each the कर्म of "
+                         f"{', '.join(dict.fromkeys(out[v].form for v in verbs if v is not None))}")
+    return out, taken, left

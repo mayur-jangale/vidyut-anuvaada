@@ -348,12 +348,13 @@ CLASS_RULES = (nama_head, compared_head, quote_head, companion_head, likewise_he
                contrast_head, connective_head, copula_head)
 
 
-def postposition_objects(words: list[Word], notes: list[str]) -> None:
+def postposition_objects(words_in: list[Word], notes: list[str]) -> list[Word]:
     """वैरानुकथनम् प्रति, वालिवधम् प्रति: प्रति and अनु standing after an accusative are कर्मप्रवचनीय (1.4.90) and
     govern it (2.3.8 कर्मप्रवचनीययुक्ते द्वितीया); the reference marks that accusative कर्म of the particle and
-    the particle अव्यय of the verb. The particle's own head is left as the general rule set it."""
+    the particle अव्यय of the verb. The particle's own head is left as the general rule set it. A new list."""
     from mayur.karaka_rules import KARMAPRAVACANIYA
 
+    words = list(words_in)
     for i in _particles(words):
         j = i - 1
         if words[i].form not in KARMAPRAVACANIYA or j < 0 or words[j].line != words[i].line or words[j].in_compound \
@@ -362,6 +363,7 @@ def postposition_objects(words: list[Word], notes: list[str]) -> None:
             continue
         words[j] = replace(words[j], role="कर्म", head=i)
         notes.append(f"{words[j].form}: द्वितीया with the कर्मप्रवचनीय {words[i].form} (1.4.90, 2.3.8)")
+    return words
 
 
 def _below(words: list[Word], j: int, i: int) -> bool:

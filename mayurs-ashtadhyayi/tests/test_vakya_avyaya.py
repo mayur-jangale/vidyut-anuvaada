@@ -292,5 +292,5 @@ def test_postposition_makes_no_cycle():
 
     words = hand([("वनम्", False, [nom("वनम्", "वन", ACC, N)]), ("प्रति", False, [avyaya("प्रति")])]).words
     words = [replace(words[0], role="कर्म"), replace(words[1], role="अव्यय", head=0)]
-    postposition_objects(words, [])
-    assert words[0].head != 1  # प्रति already depends on वनम्
+    out = postposition_objects(words, [])
+    assert out[0].head != 1  # प्रति already depends on वनम्
